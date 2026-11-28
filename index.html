@@ -95,15 +95,19 @@ details>summary{padding:2px 0;list-style:none}details>summary::-webkit-details-m
 
 .foot{margin-top:28px;border-top:1px solid var(--ln);padding-top:14px}.foot a{color:var(--ac)}
 @media print{body{background:#fff;color:#000}.noprint,#bird,.flow,#work .tabs,#work .panel,.vbar,.wr,.zpick,details.adv,.sh2+p.mu,#sec1{display:none!important}section{box-shadow:none;border:0;padding:0}main{padding:0}.work{display:block}.cw canvas{display:block;max-width:100%}.card,.tile{break-inside:avoid}body[data-stage] #evbody{display:block!important}}
+
+input.fi[type=file]{position:absolute;left:0;top:0;opacity:0;width:1px;height:1px;margin:0;overflow:hidden}.files label{position:relative}.fbtn{display:inline-block;margin-top:6px;font-weight:600;background:var(--ac);color:var(--card);border-radius:8px;padding:8px 14px;cursor:pointer}.files label.opt .fbtn{background:var(--card);color:var(--fg);border:1px solid var(--ln)}.files label:focus-within .fbtn{box-shadow:var(--ring)}.fname{font-size:13px;margin-left:6px;overflow-wrap:anywhere}
+@media (pointer:coarse),(max-width:640px){button,select,input[type=number]{min-height:44px}.tab{min-height:40px}.fbtn{padding:11px 16px}#vchips button{min-height:40px}}
+@media print{.fbtn,.fname{display:none}}
 </style></head><body data-stage="0"><main>
 <header><div class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-8"/><path d="M12 13c-4 0-6.5-2.6-6.5-6 4 0 6.500 2.600 6.500 6z"/><path d="M12 11c0-3.500 2.500-6 6.500-6 0 3.500-2.500 6-6.500 6z"/><path d="M8 21h8"/></svg></div><div><h1>Wie zukunftsfähig ist der Straßenraum?</h1><p class="sub"><b>GIS-Funktionen unkompliziert:</b> Entwurfsplan in der Draufsicht laden. Das Tool berechnet Kronendeckungsgrad, Versiegelung und Grünflächen des <b>Straßenraums</b>.</p></div></header>
 <div class="flow"><div><i>1</i><span><b>Bestand als Plan laden</b> (Plangrundlage oder Masterplan).</span></div><div><i>2</i><span><b>Selbst nachprüfen</b>, ob Bäume, Straße und Flächen richtig erkannt wurden. Falls nicht, mit einem Klick korrigieren.</span></div><div><i>3</i><span>Als Bestand speichern, dann <b>deinen Entwurf laden</b>. Die Ergebnisse zeigen, was sich ändert.</span></div></div>
 
 <section id="sec1"><div class="sh"><i>1</i><h2>Plan laden</h2></div>
-<div class="files"><label class="req"><b>Plan <em class="tag t1">Pflicht</em></b>Plan in der Draufsicht (PNG oder JPG)<input type="file" id="fb" accept="image/*"></label>
+<div class="files"><label class="req"><b>Plan <em class="tag t1">Pflicht</em></b>Plan in der Draufsicht (PNG oder JPG)<input type="file" id="fb" accept="image/*" class="fi"><span class="fbtn" aria-hidden="true">Plan auswählen</span> <span class="fname mu" id="fbn">Keine Datei gewählt</span></label>
 </div>
 <p class="mu" style="margin-top:12px">Kein Plan zur Hand? <button id="ex" type="button">Beispielplan ausprobieren</button> Erfundene Straße, nur zum Ausprobieren der Bedienung.</p>
-<details class="adv"><summary>Weitere Angaben (optional)</summary><div class="files"><label class="opt"><b>Kronenplan</b>Nur Baumkronen, gleicher Ausschnitt<input type="file" id="fk" accept="image/*"></label>
+<details class="adv"><summary>Weitere Angaben (optional)</summary><div class="files"><label class="opt"><b>Kronenplan</b>Nur Baumkronen, gleicher Ausschnitt<input type="file" id="fk" accept="image/*" class="fi"><span class="fbtn" aria-hidden="true">Kronenplan auswählen</span> <span class="fname mu" id="fkn">Keine Datei gewählt</span></label>
 <label class="opt"><b>Straßenfläche in m²</b>Für Flächenangaben in m²<input type="number" id="area" min="0" step="1" placeholder="z. B. 2296"></label></div></details></section>
 <section id="work"><div class="sh"><i>2</i><h2>Plan prüfen und korrigieren</h2></div>
 <div class="work"><div class="wl">
@@ -249,7 +253,8 @@ g.fillStyle="#9ccf7a";g.fillRect(0,120,1000,10);
 const T=EXT;
 T.forEach(p=>{g.fillStyle="#2f8f4e";g.beginPath();g.arc(p[0],p[1],34,0,7);g.fill()});
 return c.toDataURL("image/png")}
-$("#ex").onclick=()=>{const i=new Image();i.onerror=()=>{$("#out").textContent="Beispielplan konnte nicht erzeugt werden."};i.onload=()=>{try{im.b=i;im.k=null;init();recompute();runDet();setTimeout(()=>{try{circ=EXT.map(p=>({x:p[0],y:p[1],r:34,man:true}));areas=[[[0,120],[W,120],[W,440],[0,440]]];sel=null;buildArea();summary();draw();drawOv()}catch(e){$("#out").textContent="Fehler: "+e.message}},1200)}catch(e){$("#out").textContent="Fehler: "+e.message}};i.src=exampleImage()};
+$("#ex").onclick=()=>{const i=new Image();i.onerror=()=>{$("#out").textContent="Beispielplan konnte nicht erzeugt werden."};i.onload=()=>{try{$("#fbn").textContent="Beispielplan";im.b=i;im.k=null;init();recompute();runDet();setTimeout(()=>{try{circ=EXT.map(p=>({x:p[0],y:p[1],r:34,man:true}));areas=[[[0,120],[W,120],[W,440],[0,440]]];sel=null;buildArea();summary();draw();drawOv()}catch(e){$("#out").textContent="Fehler: "+e.message}},1200)}catch(e){$("#out").textContent="Fehler: "+e.message}};i.src=exampleImage()};
+document.querySelectorAll("input.fi").forEach(e=>e.addEventListener("change",()=>{const n=$("#"+e.id+"n");if(n)n.textContent=e.files[0]?e.files[0].name:"Keine Datei gewählt"}));
 $("#prt").onclick=()=>window.print();if(location.hash==="#beispiel")setTimeout(()=>$("#ex").click(),200);
 
 function init(){const s=Math.min(1,1200/Math.max(im.b.width,im.b.height));W=Math.round(im.b.width*s);H=Math.round(im.b.height*s);D=px(im.b,W,H);const c=$("#cv");c.width=W;c.height=H;c.style.display="block";$("#ov").style.display="block";view=null;bx=null;areas=[];zones=[];cur=[];am=null;zm=null;bmask=null;circ=[];sel=null;autoA=null;stE=[];stV++;stC=null;TXM=null;try{TXM=findText()}catch(e){TXM=null}features();classify();pal=[];N=24;addColors(topColors(N));prepCrown();document.body.dataset.stage=document.body.dataset.stage==="2"?"2":"1";if(window.birdPlan)birdPlan();try{autoA=PH?findOutline():null}catch(e){autoA=null}buildArea();setTool("#mSel");$("#zinfo").textContent=autoA?"Weiße Umrandung als Straßenfläche übernommen. Unter „Straßenfläche“ zurücksetzen oder eigene Fläche zeichnen.":""}
