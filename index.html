@@ -141,8 +141,29 @@ input.fi[type=file]{position:absolute;left:0;top:0;opacity:0;width:1px;height:1p
 #rep .rq .pie{margin:0;display:grid;grid-template-columns:78mm 1fr;gap:6mm;align-items:center}#rep .rq .pie>svg{width:78mm}#rep .rq .pl svg{width:28px;height:30px}#rep .rq .pm{animation:none}#rep .rq .pl{margin:0}#rep .rq .pl li{font-size:9.5pt}
 #rep .rf{font-size:9pt;color:var(--mu);border-top:1px solid var(--ln);padding-top:2.5mm;margin:3mm 0 0}#rep .rf b{color:var(--fg)}
 #rep .rp2 .cpies{break-inside:avoid}#rep .ctb{width:100%;border-collapse:collapse;font-size:9.5pt}#rep .ctb th,#rep .ctb td{border-top:1px solid var(--ln);padding:1.5mm 2mm;text-align:left}}
-</style></head><body data-stage="0"><main>
-<header><div class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-8"/><path d="M12 13c-4 0-6.5-2.6-6.5-6 4 0 6.500 2.600 6.500 6z"/><path d="M12 11c0-3.500 2.500-6 6.500-6 0 3.500-2.500 6-6.500 6z"/><path d="M8 21h8"/></svg></div><div><h1>Wie zukunftsfähig ist der Straßenraum?</h1><p class="sub"><b>GIS-Funktionen unkompliziert:</b> Entwurfsplan in der Draufsicht laden. Das Tool berechnet Kronendeckungsgrad, Versiegelung und Grünflächen des <b>Straßenraums</b>.</p></div></header>
+
+/* ---- Version 1.49: Modus Basic und Advanced ---- */
+header{flex-wrap:wrap}.mswitch{margin-left:auto;display:inline-flex;border:1px solid var(--ln);border-radius:999px;padding:3px;background:var(--card);gap:2px}.mswitch button{border:0;border-radius:999px;padding:6px 16px;background:none;font-weight:600;color:var(--mu)}.mswitch button:hover{background:var(--ac2)}.mswitch button[aria-pressed=true]{background:var(--ac);color:var(--card)}
+#adv{display:none}body.adv #adv{display:block}body.adv #ev{display:none}
+body.adv{--bg:#e9eef6;--fg:#101a2b;--mu:#566379;--card:#f8faff;--ln:#d3dbea;--ac:#2d4f9e;--ac2:#e0e8f7;--tr:#dfe6f2;--sh:0 1px 2px rgba(16,26,43,.06),0 8px 24px -12px rgba(16,26,43,.2)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body.adv{--bg:#0c1220;--fg:#e6ecf8;--mu:#97a5c0;--card:#151e33;--ln:#26324d;--ac:#8fb0f5;--ac2:#1d2a47;--tr:#1b2540}}
+:root[data-theme="dark"] body.adv{--bg:#0c1220;--fg:#e6ecf8;--mu:#97a5c0;--card:#151e33;--ln:#26324d;--ac:#8fb0f5;--ac2:#1d2a47;--tr:#1b2540}
+#turn{position:fixed;inset:0;z-index:90;pointer-events:none;visibility:hidden;box-shadow:inset 0 0 80px rgba(0,0,0,.18)}
+#turn.fw{transform-origin:100% 50%}#turn.bw{transform-origin:0 50%}
+#turn.go{visibility:visible;animation:pgIn .5s cubic-bezier(.5,0,.3,1) forwards,pgOut .35s .55s ease forwards}
+#turn.fw.go{--from:rotateY(88deg)}#turn.bw.go{--from:rotateY(-88deg)}
+@keyframes pgIn{from{transform:perspective(1800px) var(--from);opacity:.6}to{transform:perspective(1800px) rotateY(0);opacity:1}}
+@keyframes pgOut{to{opacity:0}}
+@media (prefers-reduced-motion:reduce){#turn{display:none}}
+.adv-map{position:relative;height:300px;border:1px solid var(--ln);border-radius:12px;overflow:hidden;background:var(--tr);touch-action:none;cursor:grab}.adv-map img{position:absolute;width:256px;height:256px;user-select:none;-webkit-user-drag:none}.adv-map .cr{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;pointer-events:none}.adv-map .cr:before,.adv-map .cr:after{content:"";position:absolute;background:#d33333}.adv-map .cr:before{left:12px;top:0;width:2px;height:26px}.adv-map .cr:after{top:12px;left:0;height:2px;width:26px}.adv-map .zm{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:4px}.adv-map .zm button{width:34px;height:34px;padding:0;font-size:18px}.adv-map .at{position:absolute;left:6px;bottom:4px;font-size:11px;background:rgba(255,255,255,.8);color:#222;padding:1px 6px;border-radius:6px}
+.advr{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:10px}.advf{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:8px 0}.advf label{font-size:12.5px;color:var(--mu);display:grid;gap:3px}.advf input[type=text],.advf input[type=date]{font:inherit;font-size:13.5px;padding:7px 10px;border:1px solid var(--ln);border-radius:9px;background:var(--card);color:var(--fg)}
+.advt{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px}.advt th,.advt td{text-align:right;padding:5px 8px;border-bottom:1px solid var(--ln)}.advt th:first-child,.advt td:first-child{text-align:left}.advt th{font-weight:600;color:var(--mu);font-size:12px}
+#aSv{width:100%;max-width:100%;height:auto;display:block;border:1px solid var(--ln);border-radius:12px;background:var(--tr)}
+.advk{font:700 22px var(--fd);color:var(--ac)}
+@media (max-width:640px){.mswitch{margin-left:0}.adv-map{height:260px}}
+@media print{#turn,.mswitch,#adv{display:none!important}}
+</style></head><body data-stage="0"><div id="turn" aria-hidden="true"></div><main>
+<header><div class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-8"/><path d="M12 13c-4 0-6.5-2.6-6.5-6 4 0 6.500 2.600 6.500 6z"/><path d="M12 11c0-3.500 2.500-6 6.500-6 0 3.500-2.500 6-6.500 6z"/><path d="M8 21h8"/></svg></div><div><h1>Wie zukunftsfähig ist der Straßenraum?</h1><p class="sub"><b>GIS-Funktionen unkompliziert:</b> Entwurfsplan in der Draufsicht laden. Das Tool berechnet Kronendeckungsgrad, Versiegelung und Grünflächen des <b>Straßenraums</b>.</p></div><div class="mswitch noprint" role="group" aria-label="Modus"><button type="button" id="mB" aria-pressed="true">Basic</button><button type="button" id="mA" aria-pressed="false">Advanced</button></div></header>
 <div class="flow"><div><i>1</i><span><b>Bestand als Plan laden</b> (Plangrundlage oder Masterplan).</span></div><div><i>2</i><span><b>Selbst nachprüfen</b>, ob Bäume, Straße und Flächen richtig erkannt wurden. Falls nicht, mit einem Klick korrigieren.</span></div><div><i>3</i><span>Als Bestand speichern, dann <b>deinen Entwurf laden</b>. Die Ergebnisse zeigen, was sich ändert.</span></div></div>
 
 <section id="sec1"><div class="sh"><i>1</i><h2>Plan laden</h2></div>
@@ -193,6 +214,20 @@ input.fi[type=file]{position:absolute;left:0;top:0;opacity:0;width:1px;height:1p
 <div class="card"><h3><span class="ic" data-ic="o"></span>Natur und Artenvielfalt</h3><div id="k4" class="sumv"></div><details class="dd"><summary>Details, Annahmen und Quellen</summary><p class="pr">Maß: Biotopflächenfaktor am Boden. 0 = komplett versiegelt, 1 = komplett begrünt mit Bodenanschluss</p><div id="c4b"></div><div class="sp"><div class="gt">Was ist wichtig für zwei typische Zielarten?</div><div class="spt" role="group" aria-label="Zielart wählen"><button class="spb on" data-sp="a"><span class="ic" data-ic="a"></span>Amsel</button><button class="spb" data-sp="i"><span class="ic" data-ic="i"></span>Igel</button></div><div class="spc"><div class="spx on" data-sp="a"><ul class="cl"><li><input type="checkbox">Bäume oder dichte Sträucher und Hecken zum Nisten, mit Sichtschutz</li><li><input type="checkbox">Unbefestigter Boden mit Rasen oder Laub, um Regenwürmer und Insekten zu finden</li><li><input type="checkbox">Beerensträucher für Herbst und Winter</li></ul></div><div class="spx" data-sp="i"><ul class="cl"><li><input type="checkbox">Dichte Sträucher, Laub- und Reisighaufen als Versteck und Nistplatz</li><li><input type="checkbox">Durchgänge in Zäunen und Mauern, mindestens 10 × 10 cm</li><li><input type="checkbox">Unversiegelter Boden mit Insekten, Schnecken und Regenwürmern</li></ul></div></div><p class="src">Quellen: <a href="https://www.waldwissen.net/de/lebensraum-wald/tiere-im-wald/voegel/die-amsel-vom-wald-in-die-stadt" target="_blank" rel="noopener">Waldwissen, Amsel</a> · <a href="https://www.nabu.de/tiere-und-pflanzen/voegel/portraets/amsel/" target="_blank" rel="noopener">NABU, Amsel</a> · <a href="https://www.nabu.de/aktiv-werden/naturnah-gaertnern/tiere-im-garten/den-garten-igelfreundlich-gestalten" target="_blank" rel="noopener">NABU, Igel</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10417487" target="_blank" rel="noopener">Nistplätze des Igels</a></p></div><div class="gt">Nicht berücksichtigt, bitte prüfen</div><ul class="cl"><li><input type="checkbox">Räumliche Distanz zu Biotopen, Vernetzung im Umfeld</li><li><input type="checkbox">Standortgerechte, heimische Pflanzenwahl, Strukturvielfalt</li><li><input type="checkbox">Barrieren, Lichtverschmutzung</li></ul><p class="src">Quellen: <a href="https://www.berlin.de/sen/uvk/_assets/natur-gruen/landschaftsplanung/bff-biotopflaechenfaktor/bff-muster_textliche-festsetzungen.pdf" target="_blank" rel="noopener">Berlin, Biotopflächenfaktor, Anrechnungsfaktoren</a></p></details></div>
 </div></div></div></div></section>
 
+
+<section id="adv" class="noprint" aria-label="Advanced"><div class="sh"><i>A</i><h2>Advanced: Ort, Sonne und Schatten</h2></div>
+<p class="mu">Der Plan wird wie in Basic eingelesen und geprüft. Hier kommen Ort und Sonnenstand dazu. Gerechnet wird der Schatten der erkannten Baumkronen auf der Straßenfläche.</p>
+<div class="advr"><div><div class="sh2">1 Plan verorten</div>
+<div class="advf"><label>Ort oder Adresse<input type="text" id="aQ" placeholder="z. B. Brauerstraße, Zürich" autocomplete="off"></label><button type="button" id="aGo">Suchen</button></div>
+<div class="adv-map" id="aMap" role="application" aria-label="Karte, Mitte ist der Planort"><div class="cr"></div><div class="zm"><button type="button" id="aZi" aria-label="Hineinzoomen">+</button><button type="button" id="aZo" aria-label="Herauszoomen">−</button></div><div class="at">© OpenStreetMap-Mitwirkende</div></div>
+<p class="mu" id="aPos" aria-live="polite">Karte verschieben, bis das Kreuz auf der Straße liegt.</p>
+<div class="advf"><label>Norden im Plan, Grad im Uhrzeigersinn von oben<input type="number" id="aN" value="0" min="-180" max="360" step="1"></label><label>Straßenfläche in m² (Maßstab)<input type="number" id="aA" min="0" step="1" placeholder="z. B. 2296"></label><label>Kronenmitte über Boden in m<input type="number" id="aH" value="8" min="1" max="40" step="0.5"></label></div></div>
+<div><div class="sh2">2 Schatten am Stichtag</div>
+<div class="advf"><label>Stichtag<input type="date" id="aD"></label></div>
+<div id="aOut" class="mu" aria-live="polite">Plan laden und verorten.</div>
+<div class="advf"><label>Sonnenzeit der Vorschau<input type="range" id="aT" min="6" max="20" step="0.5" value="12"></label><span class="mu" id="aTv">12:00</span></div>
+<canvas id="aSv" style="display:block"></canvas></div></div>
+<details class="dd"><summary>Methode, Annahmen und Grenzen</summary><p class="pr">Sonnenstand: Deklination nach Spencer (1971), Stundenwinkel aus der wahren Sonnenzeit. Sonnenzeit ist nicht die Uhrzeit: Mittag ist, wenn die Sonne im Süden steht. Schatten: Jede erkannte Baumkrone gilt als Scheibe in der angegebenen Höhe, ihr Schatten wird mit Sonnenhöhe und Azimut auf den Boden projiziert. Der Maßstab folgt aus der Straßenfläche in m². Der Anteil bezieht sich auf die ausgewertete Straßenfläche. Nicht enthalten: Gebäude und Masten, Baumstämme, Kronentransparenz, Bäume außerhalb der Straßenfläche, Hangneigung. Noch nicht gerechnet: Oberflächentemperatur, Strahlungsbilanz, Regenabfluss, Lärmausbreitung. Das ist eine Schattenrechnung und noch keine Temperaturprognose. Kartendaten und Ortssuche: OpenStreetMap, die Anfragen gehen erst beim Öffnen dieses Modus an openstreetmap.org. Der Plan bleibt im Browser.</p></details></section>
 <footer class="foot noprint"><p class="mu">Rückmeldung, Fehler oder Ideen: <a href="https://github.com/Urban-Paul/strassenraum_tool/issues/new" target="_blank" rel="noopener">hier melden</a>. Die Auswertung läuft vollständig im Browser, der Plan wird nicht hochgeladen. Besucher werden ohne Cookies und ohne personenbezogene Daten gezählt (GoatCounter). <a href="start.html">Zur Startseite</a></p></footer></main><div id="rep" aria-hidden="true"></div><div id="bird" aria-hidden="true"><svg viewBox="0 0 48 38"><g class="legs"><path d="M22 28v7M27 28v7" stroke="#e8a317" stroke-width="2" stroke-linecap="round" fill="none"/></g><path d="M3 19l14-4 2 9z" fill="#232a26"/><ellipse cx="24" cy="21" rx="13" ry="8" transform="rotate(-8 24 21)" fill="#232a26"/><circle cx="36" cy="14" r="6" fill="#232a26"/><path d="M41 12.5l7 2.5-7 2.5z" fill="#e8a317"/><circle cx="38" cy="12.5" r="1.4" fill="#fff"/><g class="wing"><path d="M16 20c6-11 15-12 21-8-3 6-8 10-14 11z" style="fill:var(--ac)"/></g></svg></div>
 <script>
 const $=s=>document.querySelector(s);
@@ -589,4 +624,63 @@ let tk=0;addEventListener("scroll",()=>{if(tk||!S.plan||S.uc)return;tk=requestAn
 if(window.ResizeObserver)new ResizeObserver(()=>{if(!B.fly&&!B.intro&&B.cur&&!B.done&&B.cur!=="logo"){const g=spot[B.cur]();if(g)put(g[0],g[1])}}).observe(document.body);
 intro()})();
 document.onkeydown=e=>{if((e.key==="Delete"||e.key==="Backspace")&&sel&&!/INPUT|SELECT|TEXTAREA/.test(e.target.tagName||"")){delSel();e.preventDefault()}};
+</script><script>
+(function(){
+const q=id=>document.getElementById(id),D2R=Math.PI/180;
+const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+let loc={lat:47.3769,lon:8.5417,z:12,set:false},tiles=null;
+/* Sonnenstand: Deklination nach Spencer (1971), wahre Sonnenzeit */
+function decl(N){const g=2*Math.PI*(N-1)/365;return .006918-.399912*Math.cos(g)+.070257*Math.sin(g)-.006758*Math.cos(2*g)+.000907*Math.sin(2*g)-.002697*Math.cos(3*g)+.00148*Math.sin(3*g)}
+function sun(lat,N,h){const d=decl(N),f=lat*D2R,H=15*(h-12)*D2R,sa=Math.sin(f)*Math.sin(d)+Math.cos(f)*Math.cos(d)*Math.cos(H),alt=Math.asin(Math.max(-1,Math.min(1,sa)));let az=Math.atan2(Math.sin(H),Math.cos(H)*Math.sin(f)-Math.tan(d)*Math.cos(f));az=(az/D2R+180+360)%360;return{alt:alt/D2R,az}}
+function doy(v){const p=v.split("-").map(Number);return Math.round((Date.UTC(p[0],p[1]-1,p[2])-Date.UTC(p[0],0,0))/864e5)}
+/* Schattenanteil auf der Straßenfläche */
+function shade(h,N,north,hc,mpp){const s=sun(loc.lat,N,h);if(s.alt<5)return{...s,f:null};
+const L=hc/Math.tan(s.alt*D2R)/mpp,b=(s.az+180+north)*D2R,sx=Math.round(L*Math.sin(b)),sy=Math.round(-L*Math.cos(b)),SM=window.SMASK||SMASK,CM=window.CMASK||CMASK;let a=0,t=0,m=null;
+const out=new Uint8Array(W*H);
+for(let y=0;y<H;y++)for(let x=0;x<W;x++){const p=y*W+x;if(!SM[p])continue;t++;let sh=CM[p]?1:0;if(!sh){const xx=x-sx,yy=y-sy;if(xx>=0&&yy>=0&&xx<W&&yy<H&&CM[yy*W+xx])sh=1}if(sh){a++;out[p]=1}}
+return{...s,f:t?a/t:null,m:out,sx,sy}}
+function ok(){return typeof SMASK!=="undefined"&&SMASK&&typeof CMASK!=="undefined"&&CMASK&&+q("aH").value>0}
+function mppv(){const A=+(document.getElementById("area").value),n=typeof LAST!=="undefined"&&LAST&&LAST.A;return A>0&&n?Math.sqrt(A/n):0}
+const pc=v=>(100*v).toFixed(0)+" %";
+function calc(){const o=q("aOut");const D=q("aD").value;if(!ok()||!document.body.classList.contains("adv")){return}
+const mpp=mppv();if(!mpp){o.textContent="Für den Maßstab bitte die Straßenfläche in m² angeben (Feld oben).";draw(null);return}
+if(!loc.set){o.textContent="Bitte den Planort auf der Karte festlegen: suchen oder die Karte verschieben.";}
+const N=doy(D),nr=+q("aN").value||0,hc=+q("aH").value;let rows="",sum=0,cnt=0;
+for(let h=8;h<=18;h++){const r=shade(h,N,nr,hc,mpp);rows+=`<tr><td>${String(h).padStart(2,"0")}:00</td><td>${r.alt.toFixed(0)}°</td><td>${r.az.toFixed(0)}°</td><td>${r.f==null?"Sonne zu tief":pc(r.f)}</td></tr>`;if(h>=10&&h<=16&&r.f!=null){sum+=r.f;cnt++}}
+const mean=cnt?sum/cnt:null;
+o.innerHTML=(loc.set?"":'<p class="warn">Ort noch nicht gesetzt, Standardort Zürich.</p>')+`<div class="advk">${mean==null?"–":pc(mean)}</div><div>mittlerer Schattenanteil 10 bis 16 Uhr Sonnenzeit</div><table class="advt"><thead><tr><th>Sonnenzeit</th><th>Sonnenhöhe</th><th>Azimut</th><th>beschattet</th></tr></thead><tbody>${rows}</tbody></table>`;
+draw(shade(+q("aT").value,N,nr,hc,mpp))}
+function draw(r){const c=q("aSv");if(typeof W==="undefined"||!W){c.width=10;c.height=10;return}c.width=W;c.height=H;const x=c.getContext("2d"),im=x.createImageData(W,H),d=im.data,st=getComputedStyle(document.body),tr=[0xdd,0xe4,0xf0];
+for(let p=0;p<W*H;p++){const i=p*4;if(!SMASK||!SMASK[p]){d[i]=tr[0];d[i+1]=tr[1];d[i+2]=tr[2];d[i+3]=60;continue}const sh=r&&r.m&&r.m[p];if(sh){d[i]=40;d[i+1]=70;d[i+2]=130;d[i+3]=255}else{d[i]=250;d[i+1]=225;d[i+2]=140;d[i+3]=255}}
+x.putImageData(im,0,0);
+if(r){const nr=(+q("aN").value||0)*D2R;x.save();x.translate(34,34);x.fillStyle="rgba(255,255,255,.85)";x.beginPath();x.arc(0,0,26,0,7);x.fill();x.rotate(nr);x.fillStyle="#d33333";x.beginPath();x.moveTo(0,-22);x.lineTo(6,4);x.lineTo(-6,4);x.fill();x.fillStyle="#222";x.font="bold 14px sans-serif";x.textAlign="center";x.fillText("N",0,19);x.restore()}
+q("aTv").textContent=String(Math.floor(+q("aT").value)).padStart(2,"0")+":"+(+q("aT").value%1?"30":"00")+(r&&r.f==null?" (Sonne zu tief)":r?" · "+pc(r.f)+" beschattet":"")}
+/* Karte: Kacheln von openstreetmap.org, Verschieben und Zoomen */
+const T=256;function px(lat,lon,z){const n=T*2**z,s=Math.sin(lat*D2R);return[(lon+180)/360*n,(.5-Math.log((1+s)/(1-s))/(4*Math.PI))*n]}
+function ll(x,y,z){const n=T*2**z,lon=x/n*360-180,a=Math.PI*(1-2*y/n);return[Math.atan(Math.sinh(a))/D2R,lon]}
+function mapDraw(){const m=q("aMap"),w=m.clientWidth,h=m.clientHeight,[cx,cy]=px(loc.lat,loc.lon,loc.z),z=loc.z,n=2**z;m.querySelectorAll("img").forEach(i=>i.remove());
+for(let ty=Math.floor((cy-h/2)/T);ty<=Math.floor((cy+h/2)/T);ty++)for(let tx=Math.floor((cx-w/2)/T);tx<=Math.floor((cx+w/2)/T);tx++){if(ty<0||ty>=n)continue;const i=new Image();i.alt="";i.draggable=false;i.src=`https://tile.openstreetmap.org/${z}/${((tx%n)+n)%n}/${ty}.png`;i.style.left=Math.round(w/2+tx*T-cx)+"px";i.style.top=Math.round(h/2+ty*T-cy)+"px";m.insertBefore(i,m.firstChild)}
+q("aPos").textContent=`Planort: ${loc.lat.toFixed(5)} N, ${loc.lon.toFixed(5)} O (Zoomstufe ${z}).`+(loc.set?"":" Karte verschieben, bis das Kreuz auf der Straße liegt.")}
+let drag=null;const M=q("aMap");
+M.addEventListener("pointerdown",e=>{if(e.target.closest(".zm"))return;M.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,p:px(loc.lat,loc.lon,loc.z)};M.style.cursor="grabbing"});
+M.addEventListener("pointermove",e=>{if(!drag)return;const[a,b]=ll(drag.p[0]-(e.clientX-drag.x),drag.p[1]-(e.clientY-drag.y),loc.z);loc.lat=Math.max(-80,Math.min(80,a));loc.lon=b;loc.set=true;mapDraw()});
+const end=()=>{if(drag){drag=null;M.style.cursor="";calc()}};M.addEventListener("pointerup",end);M.addEventListener("pointercancel",end);
+M.addEventListener("wheel",e=>{e.preventDefault();zoom(e.deltaY<0?1:-1)},{passive:false});
+function zoom(d){loc.z=Math.max(3,Math.min(19,loc.z+d));mapDraw()}
+q("aZi").onclick=()=>zoom(1);q("aZo").onclick=()=>zoom(-1);
+async function search(){const t=q("aQ").value.trim();if(!t)return;q("aPos").textContent="Ort wird gesucht …";try{const r=await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&q="+encodeURIComponent(t),{headers:{"Accept":"application/json"}});const j=await r.json();if(!j.length){q("aPos").textContent="Ort nicht gefunden. Anderen Namen versuchen.";return}loc.lat=+j[0].lat;loc.lon=+j[0].lon;loc.z=17;loc.set=true;mapDraw();calc()}catch(e){q("aPos").textContent="Ortssuche nicht erreichbar. Karte von Hand verschieben."}}
+q("aGo").onclick=search;q("aQ").addEventListener("keydown",e=>{if(e.key==="Enter")search()});
+["aN","aH","aD","aT"].forEach(i=>q(i).addEventListener("input",calc));
+const AR=document.getElementById("area");AR.addEventListener("input",()=>{q("aA").value=AR.value;setTimeout(calc,0)});q("aA").addEventListener("input",()=>{AR.value=q("aA").value;AR.dispatchEvent(new Event("input",{bubbles:true}))});
+/* Datum */
+{const y=new Date().getFullYear();q("aD").value=y+"-06-21"}
+/* Umschalten */
+function setMode(a){document.body.classList.toggle("adv",a);q("mA").setAttribute("aria-pressed",a);q("mB").setAttribute("aria-pressed",!a);if(a){q("aA").value=document.getElementById("area").value;mapDraw();calc()}window.scrollTo(0,0)}
+function flip(a){if(document.body.classList.contains("adv")===a)return;if(RM){setMode(a);return}const t=q("turn");t.className=a?"fw":"bw";t.style.background=a?(matchMedia("(prefers-color-scheme:dark)").matches?"#0c1220":"#e9eef6"):(matchMedia("(prefers-color-scheme:dark)").matches?"#0f1512":"#f3f6f4");void t.offsetWidth;t.classList.add("go");setTimeout(()=>setMode(a),450);setTimeout(()=>{t.className=""},950)}
+q("mA").onclick=()=>flip(true);q("mB").onclick=()=>flip(false);
+window.__adv={sun,decl,doy,shade,setLoc:(a,b)=>{loc.lat=a;loc.lon=b;loc.set=true}};
+/* Ergebnisse neu rechnen, wenn Basic neu auswertet */
+const _s=window.summary;if(typeof _s==="function"){}
+new MutationObserver(()=>{if(document.body.classList.contains("adv"))calc()}).observe(q("out"),{childList:true,subtree:true,characterData:true});
+})();
 </script><script data-goatcounter="https://urban-paul.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>
