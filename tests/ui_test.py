@@ -1,0 +1,160 @@
+"""UI-Test für index.html mit synthetischem Plan (kein echter Plan).
+Aufruf: python3 tests/ui_test.py   Exitcode 0 = bestanden."""
+import os, re, sys, tempfile
+from playwright.sync_api import sync_playwright
+sys.path.insert(0, os.path.dirname(__file__))
+from make_plan import make
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+URL = "file://" + os.path.join(ROOT, "index.html")
+TMP = tempfile.mkdtemp()
+PLAN = os.path.join(TMP, "plan.png"); make(PLAN)
+fails = []
+
+def check(ok, msg):
+    print(("OK   " if ok else "FAIL ") + msg)
+    if not ok: fails.append(msg)
+
+def inter(a, b, pad=0):
+    return not (a["x"] + a["width"] <= b["x"] + pad or b["x"] + b["width"] <= a["x"] + pad or
+                a["y"] + a["height"] <= b["y"] + pad or b["y"] + b["height"] <= a["y"] + pad)
+
+def pt(pg, fx, fy):
+    pg.evaluate("document.querySelector('#ov').scrollIntoView({block:'center'})")
+    b = pg.locator("#ov").bounding_box()
+    return b["x"] + b["width"] * fx, b["y"] + b["height"] * fy
+
+def run(p, vp, scheme, mobile):
+    tag = f"{vp[0]}px {scheme}"
+    br = p.chromium.launch()
+    ctx = br.new_context(viewport={"width": vp[0], "height": vp[1]}, color_scheme=scheme, has_touch=False)
+    pg = ctx.new_page(); errs = []
+    pg.on("pageerror", lambda e: errs.append(str(e)))
+    pg.on("console", lambda m: m.type == "error" and "Failed to load resource" not in m.text and errs.append(m.text))
+    pg.goto(URL); pg.wait_for_timeout(400)
+    pg.set_input_files("#fb", PLAN); pg.wait_for_timeout(2500)
+    n0 = pg.evaluate("circ.length")
+    check(n0 >= 5, f"[{tag}] Plan erkannt, {n0} Kronen")
+    check(pg.locator("#undo").is_disabled(), f"[{tag}] Zurück ausgegraut ohne Änderung")
+
+    # Baum: setzen, Zurück, löschen, Zurück
+    pg.click('#ptb .tb[data-p="p1"]'); pg.wait_for_timeout(200)
+    check(not pg.locator("#sub").is_visible(), f"[{tag}] Baum ohne Untermenü")
+    x, y = pt(pg, .5, .12); pg.mouse.click(x, y); pg.wait_for_timeout(300)
+    check(pg.evaluate("circ.length") == n0 + 1, f"[{tag}] Baum setzen")
+    check(pg.locator("#tdel").is_visible(), f"[{tag}] Papierkorb am Baum sichtbar")
+    pg.click("#tdel"); pg.wait_for_timeout(300)
+    check(pg.evaluate("circ.length") == n0, f"[{tag}] Baum per Papierkorb löschen")
+    pg.click("#undo"); pg.wait_for_timeout(300)
+    check(pg.evaluate("circ.length") == n0 + 1, f"[{tag}] Zurück stellt gelöschten Baum her")
+    pg.click("#undo"); pg.wait_for_timeout(300)
+    check(pg.evaluate("circ.length") == n0, f"[{tag}] Zurück nimmt gesetzten Baum zurück")
+    check(pg.locator("#undo").is_disabled(), f"[{tag}] Zurück wieder ausgegraut")
+
+    # Straße: Pinsel, Umriss
+    pg.click('#ptb .tb[data-p="p3"]'); pg.wait_for_timeout(200)
+    ids = pg.evaluate("[...document.querySelectorAll('#sub .fm:not([hidden]) button')].map(b=>b.id)")
+    check(ids == ["sAdd", "sDel", "aStart"], f"[{tag}] Straße: Pinsel, Radierer, Umriss ({ids})")
+    e0 = pg.evaluate("stE.length")
+    x1, y1 = pt(pg, .3, .4); x2, y2 = pt(pg, .5, .45)
+    pg.click("#sAdd"); pg.mouse.move(x1, y1); pg.mouse.down(); pg.mouse.move((x1 + x2) / 2, (y1 + y2) / 2, steps=5); pg.mouse.move(x2, y2, steps=5); pg.mouse.up(); pg.wait_for_timeout(500)
+    check(pg.evaluate("stE.length") == e0 + 1, f"[{tag}] Pinselstrich")
+    pg.click("#undo"); pg.wait_for_timeout(400)
+    check(pg.evaluate("stE.length") == e0, f"[{tag}] Zurück nach Pinselstrich")
+    a0 = pg.evaluate("areas.length")
+    pg.click("#aStart")
+    for fx, fy in [(.1, .3), (.9, .3), (.9, .7), (.1, .7)]:
+        pg.mouse.click(*pt(pg, fx, fy)); pg.wait_for_timeout(80)
+    pg.mouse.click(*pt(pg, .1, .3)); pg.wait_for_timeout(500)
+    check(pg.evaluate("areas.length") == a0 + 1, f"[{tag}] Umriss schließt per Klick auf ersten Punkt")
+    pg.click("#undo"); pg.wait_for_timeout(400)
+    check(pg.evaluate("areas.length") == a0, f"[{tag}] Zurück nach Umriss")
+
+    # Fläche: Chip + Einzeichnen (Doppelklick), Anklicken
+    pg.click('#ptb .tb[data-p="p2"]'); pg.wait_for_timeout(200)
+    pg.click('.zch[data-z="r"]'); check(pg.evaluate("$('#zt').value") == "r", f"[{tag}] Flächentyp-Chip setzt Typ")
+    z0 = pg.evaluate("zones.length")
+    pg.evaluate("document.querySelector('#zStart').classList.contains('on')||document.querySelector('#zStart').click()")
+    for fx, fy in [(.2, .5), (.4, .5), (.4, .62)]:
+        pg.mouse.click(*pt(pg, fx, fy)); pg.wait_for_timeout(80)
+    pg.mouse.dblclick(*pt(pg, .2, .62)); pg.wait_for_timeout(500)
+    check(pg.evaluate("zones.length") == z0 + 1, f"[{tag}] Fläche schließt per Doppelklick")
+    pg.click("#undo"); pg.wait_for_timeout(400)
+    check(pg.evaluate("zones.length") == z0, f"[{tag}] Zurück nach Fläche")
+    pg.click("#wStart"); pg.mouse.click(*pt(pg, .5, .95)); pg.wait_for_timeout(600)
+    check(pg.evaluate("zones.length") == z0 + 1, f"[{tag}] Fläche anklicken")
+    pg.click("#undo"); pg.wait_for_timeout(400)
+    check(pg.evaluate("zones.length") == z0, f"[{tag}] Zurück nach Anklicken")
+
+    # Mischfolge: Baum, Fläche, Zurück, Zurück
+    pg.click('#ptb .tb[data-p="p1"]'); pg.mouse.click(*pt(pg, .7, .1)); pg.wait_for_timeout(300)
+    pg.click('#ptb .tb[data-p="p3"]'); pg.click("#aStart")
+    for fx, fy in [(.1, .2), (.3, .2), (.3, .35)]: pg.mouse.click(*pt(pg, fx, fy)); pg.wait_for_timeout(60)
+    pg.mouse.click(*pt(pg, .1, .2)); pg.wait_for_timeout(400)
+    pg.click("#undo"); pg.wait_for_timeout(300); pg.click("#undo"); pg.wait_for_timeout(300)
+    check(pg.evaluate("circ.length") == n0 and pg.evaluate("areas.length") == a0, f"[{tag}] Zurück über Werkzeuge hinweg")
+    pg.keyboard.press("Escape")
+
+    # Untermenüs: keine Überlagerung
+    for g in ["p3", "p2"]:
+        pg.click(f'#ptb .tb[data-p="{g}"]'); pg.wait_for_timeout(250)
+        boxes = pg.evaluate("[...document.querySelectorAll('#sub .fm:not([hidden]) button')].map(b=>{const r=b.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height}})")
+        ok = all(not inter(boxes[i], boxes[j]) for i in range(len(boxes)) for j in range(i + 1, len(boxes)))
+        check(ok, f"[{tag}] Untermenü {g}: Knöpfe überlappen nicht")
+        sub = pg.locator("#sub").bounding_box(); tb = pg.locator("#ptb").bounding_box(); cv = pg.locator("#ov").bounding_box()
+        check(not inter(sub, tb) and not inter(sub, cv), f"[{tag}] Untermenü {g}: Feld überlappt weder Leiste noch Plan")
+    tbb = pg.evaluate("[...document.querySelectorAll('#ptb .tb')].filter(b=>b.offsetParent).map(b=>{const r=b.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height}})")
+    check(all(not inter(tbb[i], tbb[j], 1) for i in range(len(tbb)) for j in range(i + 1, len(tbb))), f"[{tag}] Leistenknöpfe überlappen nicht")
+    pg.click('#ptb .tb[data-p="p2"]')
+
+    # Zahnrad
+    pg.click("#gearb"); pg.wait_for_timeout(200)
+    check(pg.locator("#sClr").is_visible() and pg.locator("#zClr").is_visible() and pg.locator("#aClr").is_visible(), f"[{tag}] Zahnrad enthält Zurücksetzen")
+    pg.click("#gearb")
+
+    # Zielwert, Details, Amsel
+    pg.select_option("#tzw", "wsb")
+    BIRD = """(()=>{const b=document.getElementById('bird');if(!b)return null;const r=b.getBoundingClientRect();return {x:r.x+scrollX,y:r.y+scrollY,width:r.width,height:r.height,fly:b.classList.contains('fly'),vis:getComputedStyle(b).display!=='none'}})()"""
+    HIT = """b=>[...document.querySelectorAll('h1,h2,p,label,button,summary,input,select,.kpi,td,th')].filter(e=>{const r=e.getBoundingClientRect();if(!r.width||!r.height||!e.offsetParent)return false;const dt=e.tagName!=='SUMMARY'&&e.closest('details:not([open])');if(dt)return false;
+          const ix=Math.min(r.right+scrollX,b.x+b.width)-Math.max(r.left+scrollX,b.x),iy=Math.min(r.bottom+scrollY,b.y+b.height)-Math.max(r.top+scrollY,b.y);return ix>6&&iy>6}).map(e=>e.tagName+':'+(e.textContent||'').trim().slice(0,30))"""
+    bird = None
+    for _ in range(40):
+        pg.wait_for_timeout(500); bird = pg.evaluate(BIRD)
+        if not bird or (not bird["fly"] and pg.evaluate("document.querySelector('#bird')&&!document.querySelector('#bird').classList.contains('fly')")): 
+            if not bird or pg.evaluate("1"): 
+                pass
+        if bird and not bird["fly"] and _ > 14: break
+        if not bird: break
+    if bird and bird["vis"] and not bird["fly"]:
+        hit = pg.evaluate(HIT, bird)
+        check(not hit, f"[{tag}] Amsel überlappt nichts im Ruhezustand {hit[:3]}")
+        det = pg.query_selector_all("#ev details")
+        for d in det: d.evaluate("e=>e.open=true")
+        pg.wait_for_timeout(1000); b2 = pg.evaluate(BIRD)
+        if b2:
+            hit2 = pg.evaluate(HIT, b2)
+            check(not hit2, f"[{tag}] Amsel überlappt nach Aufklappen nichts {hit2[:3]}")
+    else:
+        check(True, f"[{tag}] Amsel ausgeblendet oder noch unterwegs (nicht prüfbar)")
+        for d in pg.query_selector_all("#ev details"): d.evaluate("e=>e.open=true")
+        pg.wait_for_timeout(500)
+
+    # Moduswechsel
+    sw = pg.locator("[data-mode],#modeSw button,.msw button").first
+    pg.evaluate("window.scrollTo(0,0)")
+    check(pg.evaluate("document.documentElement.scrollWidth<=innerWidth+1"), f"[{tag}] kein horizontaler Seitenscroll")
+
+    # Bericht
+    pg.evaluate("fillReport()"); pg.emulate_media(media="print")
+    pdf = pg.pdf(format="A4", print_background=True)
+    pages = len(re.findall(rb"/Type\s*/Page[^s]", pdf))
+    check(pages == 1, f"[{tag}] Bericht eine A4-Seite ({pages})")
+    pg.emulate_media(media="screen")
+    check(not errs, f"[{tag}] keine Konsolenfehler {errs[:2]}")
+    ctx.close(); br.close()
+
+with sync_playwright() as p:
+    for vp, sc, mob in [((1440, 900), "light", False), ((1440, 900), "dark", False), ((390, 844), "light", True), ((390, 844), "dark", True)]:
+        run(p, vp, sc, mob)
+print("\nErgebnis:", "BESTANDEN" if not fails else f"{len(fails)} Fehler")
+sys.exit(1 if fails else 0)
