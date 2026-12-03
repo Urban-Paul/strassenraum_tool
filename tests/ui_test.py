@@ -237,6 +237,18 @@ def run(p, vp, scheme, mobile):
     check(pg.evaluate("LAST.A") == A0 and pg.inner_text("#urp") == up0, f"[{tag}] Zurück auf Straßenraum stellt Werte wieder her")
     pg.evaluate("zones.pop();circ.pop();buildArea();summary()")
 
+    # Park neben Straße: Radierer über den Grünstreifen, Ganzer Ausschnitt muss Fläche, Rasen und Kronen mehren
+    pg.click('#ptb .tb[data-p="p3"]'); pg.wait_for_timeout(200)
+    e1 = pg.evaluate("stE.length"); xa, ya = pt(pg, .05, .41); xb, yb = pt(pg, .95, .41)
+    pg.click("#sDel"); pg.mouse.move(xa, ya); pg.mouse.down(); pg.mouse.move(xb, yb, steps=20); pg.mouse.up(); pg.wait_for_timeout(500)
+    s1 = pg.evaluate("[LAST.A,LAST.S.r+LAST.S.s,LAST.K]")
+    pg.click("#urA"); pg.wait_for_timeout(500)
+    s2 = pg.evaluate("[LAST.A,LAST.S.r+LAST.S.s,LAST.K]")
+    check(s2[0] > s1[0] and s2[1] > s1[1] and s2[2] >= s1[2], f"[{tag}] Ganzer Ausschnitt mit Park neben Straße: Fläche {s1[0]}->{s2[0]}, Grün {s1[1]}->{s2[1]}, Krone {s1[2]}->{s2[2]}")
+    pg.click("#urS"); pg.wait_for_timeout(400)
+    pg.click("#undo"); pg.wait_for_timeout(400)
+    check(pg.evaluate("stE.length") == e1, f"[{tag}] Zurück nach Radierer")
+
     # Bericht
     pg.evaluate("fillReport()"); pg.emulate_media(media="print")
     pdf = pg.pdf(format="A4", print_background=True)
