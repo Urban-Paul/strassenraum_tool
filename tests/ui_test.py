@@ -173,8 +173,20 @@ def run(p, vp, scheme, mobile):
     check(pg.evaluate("document.querySelectorAll('#ctab .cmr .bg').length")==6, f"[{tag}] Small Multiples: 3 Kennwerte x 2 Pläne")
     cm = pg.evaluate("[...document.querySelectorAll('#ctab .cmr')].every(r=>{const a=r.getBoundingClientRect(),c=r.parentElement.getBoundingClientRect();return a.right<=c.right+1&&r.scrollWidth<=r.clientWidth+1})")
     check(cm, f"[{tag}] Small Multiples ohne Überlauf")
-    check(pg.evaluate("document.documentElement.scrollWidth<=innerWidth+1"), f"[{tag}] Vergleich ohne horizontalen Scroll")
+    if os.environ.get("DBG"): print(pg.evaluate("""(()=>{let e=document.querySelector('#cmpl'),o=[];while(e&&e!==document.documentElement){const r=e.getBoundingClientRect();o.push(e.tagName+'.'+e.className+' '+Math.round(r.left)+'-'+Math.round(r.right)+' '+getComputedStyle(e).display);e=e.parentElement}return o})()"""))
+    off = pg.evaluate("[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1&&!e.closest('.ctw,#bird,.adv-map')&&getComputedStyle(e).position!=='fixed').slice(0,5).map(e=>e.tagName+'.'+e.className+' '+Math.round(e.getBoundingClientRect().right))")
+    check(pg.evaluate("document.documentElement.scrollWidth<=innerWidth+1"), f"[{tag}] Vergleich ohne horizontalen Scroll {off}")
     if os.environ.get("SHOTS"): pg.locator("#cmpl").screenshot(path=os.path.join(os.environ["SHOTS"], f"cmp_{vp[0]}_{scheme}.png"))
+    ks = pg.evaluate("[...document.querySelectorAll('#ctab .ctb thead .cmk')].map(e=>e.textContent)")
+    check(ks == ["A", "B"], f"[{tag}] Kennungen A/B in der Vergleichstabelle {ks}")
+    g = pg.evaluate("(()=>{const r=q=>document.querySelector(q).getBoundingClientRect();return{k1:r('#k1').top,cm:r('#cmpl').top,bs:r('.bsv').top,pr:r('#prt').top,rl:r('.resl').right,cl:r('#cmpl').left,ou:r('#out').top}})()")
+    if mobile: check(g["ou"] < g["k1"] < g["bs"] < g["cm"] < g["pr"], f"[{tag}] Handy-Reihenfolge: Kennzahl, Karten, Bestand, Vergleich, Bericht")
+    else: check(g["cl"] >= g["rl"] - 1, f"[{tag}] Vergleich liegt in der rechten Spalte")
+    def lum(c):
+        v = [x / 255 for x in c]; v = [x / 12.92 if x <= .03928 else ((x + .055) / 1.055) ** 2.4 for x in v]; return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]
+    cc = pg.evaluate("(()=>{const s=getComputedStyle(document.querySelector('#cadd'));const p=x=>x.match(/\\d+/g).slice(0,3).map(Number);return[p(s.color),p(s.backgroundColor)]})()")
+    l1, l2 = lum(cc[0]), lum(cc[1]); cr = (max(l1, l2) + .05) / (min(l1, l2) + .05)
+    check(cr >= 4.5, f"[{tag}] Knopf Vergleichsliste Kontrast {cr:.1f}:1")
     pg.evaluate("fillReport()"); pg.emulate_media(media="print")
     pdf2 = pg.pdf(format="A4", print_background=True)
     if os.environ.get("SHOTS"): open(os.path.join(os.environ["SHOTS"], f"rep_{vp[0]}_{scheme}.pdf"), "wb").write(pdf2)
@@ -185,7 +197,7 @@ def run(p, vp, scheme, mobile):
     ctx.close(); br.close()
 
 with sync_playwright() as p:
-    for vp, sc, mob in [((1440, 900), "light", False), ((1440, 900), "dark", False), ((390, 844), "light", True), ((390, 844), "dark", True)]:
+    for vp, sc, mob in [c for c in [((1440, 900), "light", False), ((1440, 900), "dark", False), ((390, 844), "light", True), ((390, 844), "dark", True)] if not os.environ.get("ONLY") or str(c[0][0])==os.environ["ONLY"]]:
         run(p, vp, sc, mob)
 print("\nErgebnis:", "BESTANDEN" if not fails else f"{len(fails)} Fehler")
 sys.exit(1 if fails else 0)
