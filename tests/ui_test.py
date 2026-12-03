@@ -159,6 +159,62 @@ def run(p, vp, scheme, mobile):
     pg.evaluate("window.scrollTo(0,0)")
     check(pg.evaluate("document.documentElement.scrollWidth<=innerWidth+1"), f"[{tag}] kein horizontaler Seitenscroll")
 
+    # Regenzeile
+    rt = pg.evaluate("document.querySelector('#k2').innerText")
+    check(re.search(r"Von 100 Litern Regen müssen \d+ Liter in die Kanalisation abgeleitet werden", rt) is not None, f"[{tag}] Regenzeile neu: {rt[:80]!r}")
+    check("alles versickert" in rt and "alles im Kanal" in rt, f"[{tag}] Regenskala mit Endbeschriftung")
+    check(pg.evaluate("!!document.querySelector('#k2 .bgl b')"), f"[{tag}] Regenzahl fett")
+    ob = pg.evaluate("[...document.querySelectorAll('#k2 .bgb')].map(e=>+e.style.opacity)")
+    check(len(ob) == 4 and ob == sorted(ob) and ob[0] < ob[-1], f"[{tag}] Regenbänder hell bei 0, dunkel bei 100 {ob}")
+
+    # Kronen außerhalb der Straße werden ganz gezeichnet
+    pg.click('#ptb .tb[data-p="p3"]'); pg.click("#aStart")
+    for fx, fy in [(.05, .3), (.45, .3), (.45, .7), (.05, .7)]:
+        pg.mouse.click(*pt(pg, fx, fy)); pg.wait_for_timeout(80)
+    pg.mouse.click(*pt(pg, .05, .3)); pg.wait_for_timeout(600)
+    ue0 = pg.evaluate("metrics().ue")
+    arcs = pg.evaluate("""()=>{let n=0;const o=CanvasRenderingContext2D.prototype.arc;CanvasRenderingContext2D.prototype.arc=function(x,y,r,...a){if(circ.some(c=>Math.abs(c.r-r)<1e-6&&Math.abs(c.x-x)<1e-6&&Math.abs(c.y-y)<1e-6))n++;return o.call(this,x,y,r,...a)};drawOv();CanvasRenderingContext2D.prototype.arc=o;return [n,circ.length,vis().length]}""")
+    check(arcs[1] > arcs[2] and arcs[0] >= arcs[1], f"[{tag}] Kronen außerhalb der Straße gezeichnet (Bögen {arcs[0]}, Kronen {arcs[1]}, gerechnet {arcs[2]})")
+    check(abs(pg.evaluate("metrics().ue") - ue0) < 1e-12, f"[{tag}] Kennwert unverändert durch Zeichnen")
+    pg.click("#undo"); pg.wait_for_timeout(400); pg.keyboard.press("Escape")
+
+    # Randstreifen Basic/Advanced
+    eA = pg.locator("#eA").bounding_box()
+    check(pg.locator("#eA").is_visible() and eA["height"] >= vp[1] - 2 and eA["x"] + eA["width"] >= vp[0] - 1, f"[{tag}] Basic: Streifen rechts, volle Höhe, sichtbar")
+    check(not pg.locator("#eB").is_visible(), f"[{tag}] Basic: kein Streifen links")
+    check(pg.evaluate("document.getElementById('eA').getAttribute('aria-label')").startswith("Zu Advanced"), f"[{tag}] Streifen mit Screenreader-Name")
+    pg.focus("#eA"); pg.keyboard.press("Enter"); pg.wait_for_timeout(1500)
+    check(pg.evaluate("document.body.classList.contains('adv')"), f"[{tag}] Streifen rechts (Tastatur) wechselt zu Advanced")
+    eB = pg.locator("#eB").bounding_box()
+    check(pg.locator("#eB").is_visible() and eB["height"] >= vp[1] - 2 and eB["x"] <= 1 and not pg.locator("#eA").is_visible(), f"[{tag}] Advanced: Streifen links, volle Höhe")
+    # Karte: Plan fest in der Mitte, Radzoom stufenlos
+    pg.evaluate("document.querySelector('#aMap').scrollIntoView({block:'center'})"); pg.wait_for_timeout(500)
+    def cen():
+        return pg.evaluate("(()=>{const m=document.getElementById('aMap').getBoundingClientRect(),p=document.getElementById('aPl').getBoundingClientRect();return [p.x+p.width/2-(m.x+m.width/2),p.y+p.height/2-(m.y+m.height/2),p.width,document.getElementById('aPl').hidden]})()")
+    c0 = cen()
+    check(not c0[3] and abs(c0[0]) < 2 and abs(c0[1]) < 2, f"[{tag}] Plan liegt in der Kartenmitte {c0[:2]}")
+    z0 = pg.evaluate("__adv.getZ()")
+    pg.evaluate("(()=>{const m=document.getElementById('aMap');for(let i=0;i<10;i++)m.dispatchEvent(new WheelEvent('wheel',{deltaY:-10,bubbles:true,cancelable:true}))})()")
+    z1 = pg.evaluate("__adv.getZ()")
+    check(0 < z1 - z0 < 1, f"[{tag}] 10 kleine Radereignisse ändern Zoom um weniger als 1 Stufe ({z1 - z0:.2f})")
+    pg.wait_for_timeout(600)
+    mb = pg.locator("#aMap").bounding_box(); L0 = pg.evaluate("__adv.getLoc()")
+    pg.mouse.move(mb["x"] + mb["width"] / 2, mb["y"] + mb["height"] / 2); pg.mouse.down(); pg.mouse.move(mb["x"] + mb["width"] / 2 + 60, mb["y"] + mb["height"] / 2 + 30, steps=6)
+    mv = pg.evaluate("[document.getElementById('aMap').classList.contains('mv'),+getComputedStyle(document.getElementById('aPl')).opacity]")
+    pg.wait_for_timeout(350)
+    mv2 = pg.evaluate("+getComputedStyle(document.getElementById('aPl')).opacity")
+    c1 = cen(); pg.mouse.up(); pg.wait_for_timeout(600)
+    L1 = pg.evaluate("__adv.getLoc()")
+    check(mv[0] and abs(mv2 - .4) < .05, f"[{tag}] Plan beim Ziehen halbtransparent ({mv2:.2f})")
+    check(abs(c1[0]) < 2 and abs(c1[1]) < 2 and (L1["lat"] != L0["lat"] or L1["lon"] != L0["lon"]), f"[{tag}] Plan bleibt beim Kartenziehen in der Mitte, Karte bewegt sich")
+    check(abs(pg.evaluate("+getComputedStyle(document.getElementById('aPl')).opacity") - .6) < .05, f"[{tag}] Deckkraft danach wie eingestellt")
+    pg.fill("#aRot", "0"); pg.evaluate("(()=>{const r=document.getElementById('aRot');r.value=40;r.dispatchEvent(new Event('input',{bubbles:true}))})()")
+    ar = pg.evaluate("document.getElementById('aArr').getAttribute('transform')")
+    check(ar == "rotate(320)", f"[{tag}] Nordpfeil folgt Drehung ({ar})")
+    pg.evaluate("document.getElementById('aRot').value=0;document.getElementById('aRot').dispatchEvent(new Event('input',{bubbles:true}))")
+    pg.focus("#eB"); pg.keyboard.press("Enter"); pg.wait_for_timeout(1500)
+    check(not pg.evaluate("document.body.classList.contains('adv')"), f"[{tag}] Streifen links wechselt zurück zu Basic")
+
     # Bericht
     pg.evaluate("fillReport()"); pg.emulate_media(media="print")
     pdf = pg.pdf(format="A4", print_background=True)
