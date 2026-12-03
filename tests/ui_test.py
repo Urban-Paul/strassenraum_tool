@@ -227,6 +227,11 @@ def run(p, vp, scheme, mobile):
     dbl = pg.evaluate("[LAST.S.r/LAST.A*100, LAST.P.r/LAST.A*100]")
     check(dbl[0] > dbl[1] + 0.2, f"[{tag}] Beet unter Krone zählt nicht doppelt (Begrünung {dbl[0]:.1f} > Draufsicht {dbl[1]:.1f})")
     check(not pg.evaluate("!!document.querySelector('#vchips [data-w=street],#vchips [data-w=h]')"), f"[{tag}] Straßenfläche und Außerhalb nicht mehr als Chips")
+    check(pg.locator("#urA").is_disabled() and "einzeichnen" in (pg.get_attribute("#urA", "title") or ""), f"[{tag}] Ganzer Ausschnitt ohne Eingriff ausgegraut mit Hinweis")
+    pg.click('#ptb .tb[data-p="p3"]'); pg.click("#sAdd")
+    x1, y1 = pt(pg, .3, .4); x2, y2 = pt(pg, .5, .45)
+    pg.mouse.move(x1, y1); pg.mouse.down(); pg.mouse.move(x2, y2, steps=8); pg.mouse.up(); pg.wait_for_timeout(500)
+    check(not pg.locator("#urA").is_disabled(), f"[{tag}] Ganzer Ausschnitt nach Pinselstrich aktiv")
     up0 = pg.inner_text("#urp"); A0 = pg.evaluate("LAST.A")
     pg.click("#urA"); pg.wait_for_timeout(500)
     A1 = pg.evaluate("LAST.A"); ch2 = chips()
@@ -238,7 +243,7 @@ def run(p, vp, scheme, mobile):
     pg.evaluate("zones.pop();circ.pop();buildArea();summary()")
 
     # Park neben Straße: Radierer über den Grünstreifen, Ganzer Ausschnitt muss Fläche, Rasen und Kronen mehren
-    pg.click('#ptb .tb[data-p="p3"]'); pg.wait_for_timeout(200)
+    if not pg.locator("#sDel").is_visible(): pg.click('#ptb .tb[data-p="p3"]'); pg.wait_for_timeout(200)
     e1 = pg.evaluate("stE.length"); xa, ya = pt(pg, .05, .41); xb, yb = pt(pg, .95, .41)
     pg.click("#sDel"); pg.mouse.move(xa, ya); pg.mouse.down(); pg.mouse.move(xb, yb, steps=20); pg.mouse.up(); pg.wait_for_timeout(500)
     s1 = pg.evaluate("[LAST.A,LAST.S.r+LAST.S.s,LAST.K]")
