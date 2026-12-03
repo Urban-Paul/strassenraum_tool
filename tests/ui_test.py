@@ -297,4 +297,29 @@ with sync_playwright() as p:
     for vp, sc, mob in [c for c in [((1440, 900), "light", False), ((1440, 900), "dark", False), ((390, 844), "light", True), ((390, 844), "dark", True)] if not os.environ.get("ONLY") or str(c[0][0])==os.environ["ONLY"]]:
         run(p, vp, sc, mob)
 print("\nErgebnis:", "BESTANDEN" if not fails else f"{len(fails)} Fehler")
+def leak_test(p):
+    """Anklicken darf nicht durch dünne Brücken in Nachbarflächen laufen (Version 1.66)."""
+    from PIL import Image, ImageDraw
+    lp = os.path.join(TMP, "leak.png")
+    im = Image.new("RGB", (600, 300), (236, 232, 222)); d = ImageDraw.Draw(im)
+    roof = (190, 170, 150)
+    d.rectangle([20, 20, 140, 120], fill=roof)            # Dach
+    d.rectangle([150, 150, 560, 280], fill=roof)          # Platz in Dachfarbe
+    d.rectangle([80, 120, 81, 150], fill=roof)            # 2 px breite Brücke
+    d.rectangle([80, 149, 152, 150], fill=roof)
+    im.save(lp)
+    br = p.chromium.launch(); pg = br.new_page(viewport={"width": 1440, "height": 900}); pg.goto(URL)
+    pg.set_input_files("#fb", lp); pg.wait_for_timeout(2500)
+    r = pg.evaluate("""()=>{const m=wand(60,60,30);let a=0,o=0;for(let p=0;p<m.length;p++)if(m[p]){a++;const x=p%W,y=(p/W)|0;if(!(x>=18&&x<=142&&y>=18&&y<=122))o++}return [a,o]}""")
+    check(r[0] > 8000 and r[1] / max(r[0], 1) < .05, f"[Anklicken] Dach gefüllt ({r[0]} px), außerhalb {r[1]} px (< 5 %)")
+    sh = pg.evaluate("parseFloat($('#urp').textContent.replace(',','.'))")
+    check(pg.evaluate("$('#urh').hidden") == (not sh > 75), f"[Hinweis Dächer] Untersuchungsraum {sh} %, Hinweis {'sichtbar' if sh > 75 else 'versteckt'} korrekt")
+    check(pg.get_attribute('.zch[data-z="h"]', "title") == "Außerhalb, z. B. Gebäude", "[Chip] Außerhalb, z. B. Gebäude")
+    pg.click("#urh") if sh > 75 else None
+    if sh > 75: check(pg.evaluate("document.querySelector('.zch[data-z=\"h\"]').getAttribute('aria-checked')") == "true", "[Hinweis] Klick wählt Außerhalb")
+    br.close()
+
+with sync_playwright() as p:
+    leak_test(p)
+
 sys.exit(1 if fails else 0)
