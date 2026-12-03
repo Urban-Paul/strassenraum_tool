@@ -171,6 +171,8 @@ def run(p, vp, scheme, mobile):
     pg.click('#ptb .tb[data-p="p1"]'); pg.mouse.click(*pt(pg, .6, .1)); pg.wait_for_timeout(300)
     pg.click("#cadd"); pg.wait_for_timeout(400)
     check(pg.evaluate("document.querySelectorAll('#ctab .cmr .bg').length")==6, f"[{tag}] Small Multiples: 3 Kennwerte x 2 Pläne")
+    gl = pg.evaluate("[...document.querySelectorAll('#ctab .cmg')].map(g=>[...g.querySelectorAll('.bgs')].map(b=>Math.round(b.getBoundingClientRect().width)))")
+    check(all(len(set(w))==1 for w in gl) and len(gl)>0, f"[{tag}] Small Multiples: alle Spuren je Kennwert gleich lang {gl}")
     cm = pg.evaluate("[...document.querySelectorAll('#ctab .cmr')].every(r=>{const a=r.getBoundingClientRect(),c=r.parentElement.getBoundingClientRect();return a.right<=c.right+1&&r.scrollWidth<=r.clientWidth+1})")
     check(cm, f"[{tag}] Small Multiples ohne Überlauf")
     if os.environ.get("DBG"): print(pg.evaluate("""(()=>{let e=document.querySelector('#cmpl'),o=[];while(e&&e!==document.documentElement){const r=e.getBoundingClientRect();o.push(e.tagName+'.'+e.className+' '+Math.round(r.left)+'-'+Math.round(r.right)+' '+getComputedStyle(e).display);e=e.parentElement}return o})()"""))
