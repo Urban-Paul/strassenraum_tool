@@ -215,6 +215,28 @@ def run(p, vp, scheme, mobile):
     pg.focus("#eB"); pg.keyboard.press("Enter"); pg.wait_for_timeout(1500)
     check(not pg.evaluate("document.body.classList.contains('adv')"), f"[{tag}] Streifen links wechselt zurück zu Basic")
 
+    # Draufsicht-Logik und Untersuchungsraum (Pauls Anmerkung Teil 2)
+    pg.evaluate("""(()=>{const c={x:W*.5,y:H*.5,r:50,man:true};circ.push(c);const r=c.r*1.6;zones.push({t:'r',p:[[c.x-r,c.y-r],[c.x+r,c.y-r],[c.x+r,c.y+r],[c.x-r,c.y+r]]});buildArea();summary()})()""")
+    def chips():
+        return pg.evaluate("Object.fromEntries([...document.querySelectorAll('#vchips small[data-k]')].map(e=>[e.dataset.k,parseFloat(e.textContent.replace(',','.'))]))")
+    def legend():
+        return pg.evaluate("Object.fromEntries([...document.querySelectorAll('#out .pl li')].map(e=>[e.dataset.k,parseFloat(e.querySelector('b').textContent.replace(',','.'))]))")
+    ch = chips(); lg = legend()
+    check(abs(sum(ch.values()) - 100) <= 0.2, f"[{tag}] Chips Draufsicht summieren auf 100 % ({sum(ch.values()):.1f})")
+    ml = {"b": "k"}; check(all(abs(ch[k] - lg.get(ml.get(k, k), 0)) <= 0.11 for k in ch), f"[{tag}] Chips und Torte gleich {ch} {lg}")
+    dbl = pg.evaluate("[LAST.S.r/LAST.A*100, LAST.P.r/LAST.A*100]")
+    check(dbl[0] > dbl[1] + 0.2, f"[{tag}] Beet unter Krone zählt nicht doppelt (Begrünung {dbl[0]:.1f} > Draufsicht {dbl[1]:.1f})")
+    check(not pg.evaluate("!!document.querySelector('#vchips [data-w=street],#vchips [data-w=h]')"), f"[{tag}] Straßenfläche und Außerhalb nicht mehr als Chips")
+    up0 = pg.inner_text("#urp"); A0 = pg.evaluate("LAST.A")
+    pg.click("#urA"); pg.wait_for_timeout(500)
+    A1 = pg.evaluate("LAST.A"); ch2 = chips()
+    check(A1 >= A0 and abs(sum(ch2.values()) - 100) <= 0.2, f"[{tag}] Ganzer Ausschnitt: Raum {A0}->{A1}, Summe {sum(ch2.values()):.1f}")
+    check("ganzer ausschnitt" in pg.inner_text("#out .kl").lower() and pg.evaluate("document.querySelector('#urA').getAttribute('aria-pressed')") == "true", f"[{tag}] Ergebnis nennt gewählten Raum")
+    pg.evaluate("fillReport()"); check("Ganzer Ausschnitt" in pg.evaluate("document.getElementById('rep').innerText"), f"[{tag}] Bericht nennt Untersuchungsraum")
+    pg.click("#urS"); pg.wait_for_timeout(400)
+    check(pg.evaluate("LAST.A") == A0 and pg.inner_text("#urp") == up0, f"[{tag}] Zurück auf Straßenraum stellt Werte wieder her")
+    pg.evaluate("zones.pop();circ.pop();buildArea();summary()")
+
     # Bericht
     pg.evaluate("fillReport()"); pg.emulate_media(media="print")
     pdf = pg.pdf(format="A4", print_background=True)
