@@ -139,6 +139,19 @@ def run(p, vp, scheme, mobile):
         for d in pg.query_selector_all("#ev details"): d.evaluate("e=>e.open=true")
         pg.wait_for_timeout(500)
 
+
+    # Ergebniskarten, Spalte, Flächentyp-Name
+    check(pg.evaluate("document.querySelectorAll('#ev .bg').length")==3, f"[{tag}] Bullet Graphs für Kühlung, Regen, Natur (Lärm ohne Aussage ausgeblendet)")
+    check(pg.evaluate("!document.getElementById('bhint').hidden"), f"[{tag}] Hinweis Bestand speichern einmal über den Karten")
+    check("Versiegelungsgrad" not in pg.evaluate("document.querySelector('#ev').innerText"), f"[{tag}] nur eine Versiegelungszahl")
+    pg.evaluate("document.querySelector('#ev .resgrid').scrollIntoView()")
+    dy = pg.evaluate("document.querySelector('.resl').getBoundingClientRect().top-document.querySelector('.resgrid').getBoundingClientRect().top")
+    check(abs(dy) < 2, f"[{tag}] Kennzahlen-Spalte oben ausgerichtet ({dy:.0f})")
+    pg.click('#ptb .tb[data-p="p2"]')
+    nm = pg.evaluate("(document.querySelector('.zname')||{}).textContent||''")
+    check(len(nm) > 3, f"[{tag}] Flächentyp-Name neben Chips: {nm}")
+    pg.click('#ptb .tb[data-p="p2"]')
+
     # Moduswechsel
     sw = pg.locator("[data-mode],#modeSw button,.msw button").first
     pg.evaluate("window.scrollTo(0,0)")
