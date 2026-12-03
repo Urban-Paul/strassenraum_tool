@@ -117,29 +117,31 @@ def run(p, vp, scheme, mobile):
     BIRD = """(()=>{const b=document.getElementById('bird');if(!b)return null;const r=b.getBoundingClientRect();return {x:r.x+scrollX,y:r.y+scrollY,width:r.width,height:r.height,fly:b.classList.contains('fly'),vis:getComputedStyle(b).display!=='none'}})()"""
     HIT = """b=>[...document.querySelectorAll('h1,h2,p,label,button,summary,input,select,.kpi,td,th')].filter(e=>{const r=e.getBoundingClientRect();if(!r.width||!r.height||!e.offsetParent)return false;const dt=e.tagName!=='SUMMARY'&&e.closest('details:not([open])');if(dt)return false;
           const ix=Math.min(r.right+scrollX,b.x+b.width)-Math.max(r.left+scrollX,b.x),iy=Math.min(r.bottom+scrollY,b.y+b.height)-Math.max(r.top+scrollY,b.y);return ix>6&&iy>6}).map(e=>e.tagName+':'+(e.textContent||'').trim().slice(0,30))"""
-    bird = None
-    for _ in range(40):
-        pg.wait_for_timeout(500); bird = pg.evaluate(BIRD)
-        if not bird or (not bird["fly"] and pg.evaluate("document.querySelector('#bird')&&!document.querySelector('#bird').classList.contains('fly')")): 
-            if not bird or pg.evaluate("1"): 
-                pass
-        if bird and not bird["fly"] and _ > 14: break
-        if not bird: break
-    if bird and bird["vis"] and not bird["fly"]:
-        hit = pg.evaluate(HIT, bird)
-        check(not hit, f"[{tag}] Amsel überlappt nichts im Ruhezustand {hit[:3]}")
-        det = pg.query_selector_all("#ev details")
-        for d in det: d.evaluate("e=>e.open=true")
-        pg.wait_for_timeout(1000); b2 = pg.evaluate(BIRD)
-        if b2:
-            hit2 = pg.evaluate(HIT, b2)
-            check(not hit2, f"[{tag}] Amsel überlappt nach Aufklappen nichts {hit2[:3]}")
+    # Amsel: warten bis sie gelandet ist, Schnitt mit allen Textknoten muss leer sein, auch nach Aufklappen
+    TXT = """b=>{const hits=[],w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(!n.textContent.trim())continue;const p=n.parentElement;if(!p||p.id==='bird'||p.closest('#bird,script,style,[hidden]')||!p.offsetParent&&getComputedStyle(p).position!=='fixed')continue;if(p.closest('details:not([open])')&&p.tagName!=='SUMMARY'&&!p.closest('summary'))continue;const r=document.createRange();r.selectNodeContents(n);for(const q of r.getClientRects()){if(!q.width||!q.height)continue;const ix=Math.min(q.right+scrollX,b.x+b.width)-Math.max(q.left+scrollX,b.x),iy=Math.min(q.bottom+scrollY,b.y+b.height)-Math.max(q.top+scrollY,b.y);if(ix>4&&iy>4){hits.push(n.textContent.trim().slice(0,25));break}}}return hits}"""
+    pg.evaluate("window.scrollTo(0,0)")
+    landed = False
+    try:
+        pg.wait_for_function("(()=>{const b=document.getElementById('bird');return !b||getComputedStyle(b).display==='none'||(!b.classList.contains('fly'))})()", timeout=25000)
+        pg.wait_for_timeout(1200); landed = True
+    except Exception: pass
+    bird = pg.evaluate(BIRD)
+    if bird and bird["vis"]:
+        check(landed, f"[{tag}] Amsel gelandet")
+        check(not pg.evaluate(TXT, bird), f"[{tag}] Amsel schneidet keinen Textknoten {pg.evaluate(TXT, bird)[:3]}")
+        for d in pg.query_selector_all("#ev details"): d.evaluate("e=>e.open=true")
+        pg.wait_for_timeout(1200); b2 = pg.evaluate(BIRD)
+        if b2: check(not pg.evaluate(TXT, b2), f"[{tag}] Amsel schneidet nach Aufklappen keinen Textknoten {pg.evaluate(TXT, b2)[:3]}")
     else:
-        check(True, f"[{tag}] Amsel ausgeblendet oder noch unterwegs (nicht prüfbar)")
+        check(True, f"[{tag}] Amsel ausgeblendet (Handy oder fertig)")
         for d in pg.query_selector_all("#ev details"): d.evaluate("e=>e.open=true")
         pg.wait_for_timeout(500)
 
-
+    # Lärmkarte schlank, Bestand in Kühlzeile, Was fehlt
+    check(pg.evaluate("document.querySelector('#k3').closest('.card').classList.contains('slim')"), f"[{tag}] Lärmkarte ohne Aussage schlank")
+    pg.evaluate("document.querySelectorAll('#ev details').forEach(d=>d.open=false)"); pg.wait_for_timeout(200)
+    check(pg.evaluate("document.querySelector('#k3').closest('.card').getBoundingClientRect().height")<(150 if mobile else 110), f"[{tag}] Lärmkarte niedrig")
+    check("bis ziel fehlen" in pg.evaluate("document.querySelector('#k1').innerText").lower(), f"[{tag}] Was fehlt bis zum Ziel sichtbar")
     # Ergebniskarten, Spalte, Flächentyp-Name
     check(pg.evaluate("document.querySelectorAll('#ev .bg').length")==3, f"[{tag}] Bullet Graphs für Kühlung, Regen, Natur (Lärm ohne Aussage ausgeblendet)")
     check(pg.evaluate("!document.getElementById('bhint').hidden"), f"[{tag}] Hinweis Bestand speichern einmal über den Karten")
