@@ -66,7 +66,7 @@ def run(p, vp, scheme, mobile):
     # Straße: Pinsel, Umriss
     pg.click('#ptb .tb[data-p="p3"]'); pg.wait_for_timeout(200)
     ids = pg.evaluate("[...document.querySelectorAll('#sub .fm:not([hidden]) button')].map(b=>b.id)")
-    check(ids == ["sAdd", "sDel", "aStart"], f"[{tag}] Straße: Pinsel, Radierer, Umriss ({ids})")
+    check(ids == ["sAdd", "sDel", "sWand", "aStart"], f"[{tag}] Straße: Pinsel, Radierer, Anklicken, Umriss ({ids})")
     e0 = pg.evaluate("stE.length")
     x1, y1 = pt(pg, .3, .4); x2, y2 = pt(pg, .5, .45)
     pg.click("#sAdd"); pg.mouse.move(x1, y1); pg.mouse.down(); pg.mouse.move((x1 + x2) / 2, (y1 + y2) / 2, steps=5); pg.mouse.move(x2, y2, steps=5); pg.mouse.up(); pg.wait_for_timeout(500)
@@ -352,7 +352,7 @@ def run(p, vp, scheme, mobile):
     ctx.close(); br.close()
 
 with sync_playwright() as p:
-    for vp, sc, mob in [c for c in [((1440, 900), "light", False), ((1440, 900), "dark", False), ((390, 844), "light", True), ((390, 844), "dark", True)] if not os.environ.get("ONLY") or str(c[0][0])==os.environ["ONLY"]]:
+    for vp, sc, mob in [] if os.environ.get("LEAK") else [c for c in [((1440, 900), "light", False), ((1440, 900), "dark", False), ((390, 844), "light", True), ((390, 844), "dark", True)] if not os.environ.get("ONLY") or str(c[0][0])==os.environ["ONLY"]]:
         run(p, vp, sc, mob)
 print("\nErgebnis:", "BESTANDEN" if not fails else f"{len(fails)} Fehler")
 def leak_test(p):
@@ -377,8 +377,23 @@ def leak_test(p):
     sh = pg.evaluate("parseFloat($('#urp').textContent.replace(',','.'))")
     check(pg.evaluate("$('#urh').hidden") == (not sh > 75), f"[Hinweis Dächer] Untersuchungsraum {sh} %, Hinweis {'sichtbar' if sh > 75 else 'versteckt'} korrekt")
     check(pg.get_attribute('.zch[data-z="h"]', "title") == "Außerhalb, z. B. Gebäude", "[Chip] Außerhalb, z. B. Gebäude")
-    pg.click("#urh") if sh > 75 else None
-    if sh > 75: check(pg.evaluate("document.querySelector('.zch[data-z=\"h\"]').getAttribute('aria-checked')") == "true", "[Hinweis] Klick wählt Außerhalb")
+    if sh > 75:
+        pg.click("#urh2")
+        check(pg.evaluate("document.querySelector('.zch[data-z=\"h\"]').getAttribute('aria-checked')") == "true", "[Hinweis] zweite Möglichkeit wählt Außerhalb")
+        pg.click("#urh")
+        check(pg.evaluate("document.querySelector('#sWand').classList.contains('on')"), "[Hinweis] Klick startet Straße › Anklicken")
+    # Straße › Anklicken: Klick fügt Fläche zur Straße hinzu, Zurück macht es rückgängig, Ziehen füllt nicht doppelt
+    pg.evaluate("setTool('#sWand')")
+    box = pg.locator("#ov").bounding_box(); k = box["width"] / pg.evaluate("W")
+    pg.evaluate("document.querySelector('#ov').scrollIntoView({block:'center'})"); box = pg.locator("#ov").bounding_box()
+    pg.evaluate("()=>{const b=[];for(let y=0;y<H;y+=6)for(let x=0;x<W;x+=6)b.push([x,y]);stE.push({a:false,b});stV++;summary()}"); pg.wait_for_timeout(600)
+    e0 = pg.evaluate("stE.length"); a0 = pg.evaluate("(()=>{const m=stGet();let a=0;for(let i=0;i<m.length;i++)a+=m[i];return a})()")
+    pg.mouse.click(box["x"] + 60 * k, box["y"] + 60 * k); pg.wait_for_timeout(600)
+    a1 = pg.evaluate("(()=>{const m=stGet();let a=0;for(let i=0;i<m.length;i++)a+=m[i];return a})()")
+    check(pg.evaluate("stE.length") == e0 + 1 and a1 - a0 > 11000, f"[Straße Anklicken] Dach als Straße gefüllt (+{a1 - a0} px)")
+    check(pg.evaluate("()=>{const n=stE.length;wdg={s:true};wdgAdd(60,60);const d=stE.length-n;wdg=null;return d}") == 0, "[Straße Anklicken] Ziehen: bereits gefüllte Stelle wird nicht doppelt gefüllt")
+    pg.click("#undo"); pg.wait_for_timeout(400)
+    check(pg.evaluate("stE.length") == e0, "[Straße Anklicken] Zurück")
     br.close()
 
 with sync_playwright() as p:
