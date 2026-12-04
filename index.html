@@ -175,11 +175,11 @@ body.adv{--bg:#e9eef6;--fg:#101a2b;--mu:#566379;--card:#f8faff;--ln:#d3dbea;--ac
 @keyframes pgIn{from{transform:perspective(1800px) var(--from);opacity:.6}to{transform:perspective(1800px) rotateY(0);opacity:1}}
 @keyframes pgOut{to{opacity:0}}
 @media (prefers-reduced-motion:reduce){#turn{display:none}}
-.adv-map{position:relative;height:300px;border:1px solid var(--ln);border-radius:12px;overflow:hidden;background:var(--tr);touch-action:none;cursor:grab}.adv-map img{position:absolute;user-select:none;-webkit-user-drag:none;max-width:none;transition:opacity .25s}.adv-map #aPl{left:50%;top:50%;transform-origin:50% 50%;transition:opacity .2s;pointer-events:none;box-shadow:0 0 0 1px rgba(0,0,0,.35)}.adv-map.mv #aPl{opacity:.4!important}.adv-map .cmp{position:absolute;left:8px;top:8px;width:44px;height:44px;pointer-events:none;background:rgba(255,255,255,.85);border-radius:50%}.adv-map .cmp svg{width:100%;height:100%;display:block}.adv-map .cr{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;pointer-events:none}.adv-map .cr:before,.adv-map .cr:after{content:"";position:absolute;background:#d33333}.adv-map .cr:before{left:12px;top:0;width:2px;height:26px}.adv-map .cr:after{top:12px;left:0;height:2px;width:26px}.adv-map .zm{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:4px}.adv-map .zm button{width:34px;height:34px;padding:0;font-size:18px}.adv-map .at{position:absolute;left:6px;bottom:4px;font-size:11px;background:rgba(255,255,255,.8);color:#222;padding:1px 6px;border-radius:6px}
+.adv-map{position:relative;height:300px;border:1px solid var(--ln);border-radius:12px;overflow:hidden;background:var(--tr);touch-action:none;cursor:grab}.adv-map img{position:absolute;user-select:none;-webkit-user-drag:none;max-width:none;transition:opacity .25s}.adv-map #aPl{left:50%;top:50%;transform-origin:50% 50%;transition:opacity .2s;pointer-events:none;box-shadow:0 0 0 1px rgba(0,0,0,.35)}.adv-map.mv #aPl,.adv-map.mv #aSh{opacity:.4!important}.adv-map #aSh{left:50%;top:50%;transform-origin:50% 50%;pointer-events:none;transition:opacity .2s}.adv-map .cmp{position:absolute;left:8px;top:8px;width:44px;height:44px;pointer-events:none;background:rgba(255,255,255,.85);border-radius:50%}.adv-map .cmp svg{width:100%;height:100%;display:block}.adv-map .cr{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;pointer-events:none}.adv-map .cr:before,.adv-map .cr:after{content:"";position:absolute;background:#d33333}.adv-map .cr:before{left:12px;top:0;width:2px;height:26px}.adv-map .cr:after{top:12px;left:0;height:2px;width:26px}.adv-map .zm{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:4px}.adv-map .zm button{width:34px;height:34px;padding:0;font-size:18px}.adv-map .at{position:absolute;left:6px;bottom:4px;font-size:11px;background:rgba(255,255,255,.8);color:#222;padding:1px 6px;border-radius:6px}
 .advr{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:10px}.advf{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:8px 0}.advf label{font-size:12.5px;color:var(--mu);display:grid;gap:3px}.advf input[type=text],.advf input[type=date]{font:inherit;font-size:13.5px;padding:7px 10px;border:1px solid var(--ln);border-radius:9px;background:var(--card);color:var(--fg)}
 .advt{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px}.advt th,.advt td{text-align:right;padding:5px 8px;border-bottom:1px solid var(--ln)}.advt th:first-child,.advt td:first-child{text-align:left}.advt th{font-weight:600;color:var(--mu);font-size:12px}
 #aSv{width:100%;max-width:100%;height:auto;display:block;border:1px solid var(--ln);border-radius:12px;background:var(--tr)}
-.advk{font:700 22px var(--fd);color:var(--ac)}
+.advk{font:700 22px var(--fd);color:var(--ac)}.advg label b{color:var(--fg);font-weight:600}.advk{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.advk small{font:500 13px/1.3 inherit;color:var(--mu)}.advg.adv2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.advg.adv2{align-items:start}.advg.adv2 input[type=range]{height:38px}.acv{display:block;width:100%;max-width:440px;height:auto;margin:8px 0 2px}.acv text{fill:var(--mu);font:11px sans-serif}.acv .gl{stroke:var(--ln);stroke-width:1}.acv .ln{fill:none;stroke:var(--ac);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}.acv .ar{fill:var(--ac);opacity:.14}.acv .mk{fill:var(--ac);stroke:var(--card);stroke-width:2}.advd{margin-top:6px}
 @media (max-width:640px){.mswitch{margin-left:0}.adv-map{height:260px}}
 @media print{#turn,.mswitch,#adv{display:none!important}}
 /* ---- Version 1.51 ---- */
@@ -213,7 +213,7 @@ body.adv #eA{display:none}body.adv #eB{display:block}
 @media (max-width:640px){.edge{width:8px}.edge:hover,.edge:focus-visible{width:12px}}
 @media print{.edge{display:none!important}}
 .bge{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mu);margin-top:1px}
-.fitw{display:flex;align-items:end}.fitw button{width:100%;white-space:normal;line-height:1.3;padding:8px 12px;min-height:38px}
+.fitw{display:flex;align-items:end}.fitw button{width:100%;white-space:normal;line-height:1.3;padding:8px 12px;min-height:38px;height:auto}
 .howw{margin:0 0 12px}.howb{display:inline-flex;align-items:center;gap:6px;height:auto;min-height:32px;padding:4px 10px 4px 2px;border:0;background:none;color:var(--mu);font:600 13.5px Inter,sans-serif;border-radius:999px;cursor:pointer}.howb:hover{background:none;border-color:transparent;color:var(--fg)}.howb:focus-visible{outline:2px solid var(--ac);outline-offset:2px}.howb svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}.howw.open .howb svg{transform:rotate(180deg)}
 .howp{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .32s cubic-bezier(.2,.7,.2,1),opacity .25s,visibility 0s .32s}.howw.open .howp{grid-template-rows:1fr;opacity:1;visibility:visible;transition:grid-template-rows .32s cubic-bezier(.2,.7,.2,1),opacity .25s,visibility 0s}.howi{overflow:hidden;min-height:0}.howi .flow{margin:4px 0 6px}
 @media (prefers-reduced-motion:reduce){.howp,.howw.open .howp,.howb svg{transition:none}}
@@ -274,16 +274,15 @@ body.adv #eA{display:none}body.adv #eB{display:block}
 <section id="adv" class="noprint" aria-label="Advanced"><div class="sh"><i>A</i><h2>Advanced: Ort, Sonne und Schatten</h2></div>
 <div class="advr"><div><div class="sh2">1 Plan verorten</div>
 <div class="advf"><label>Ort oder Adresse<input type="text" id="aQ" placeholder="z. B. Brauerstraße, Zürich" autocomplete="off"></label><button type="button" id="aGo">Suchen</button></div>
-<div class="adv-map" id="aMap" role="application" aria-label="Karte mit Plan in der Mitte"><img id="aPl" alt="" hidden><div class="cr"></div><div class="cmp" aria-hidden="true"><svg viewBox="-22 -22 44 44"><g id="aArr"><path d="M0 -17L5 4L0 1L-5 4Z" fill="#d33333"/><text y="15" text-anchor="middle" font-size="9" font-weight="700" fill="#222" font-family="sans-serif">N</text></g></svg></div><div class="zm"><button type="button" id="aZi" aria-label="Hineinzoomen">+</button><button type="button" id="aZo" aria-label="Herauszoomen">−</button></div><div class="at">© OpenStreetMap-Mitwirkende</div></div>
+<div class="adv-map" id="aMap" role="application" aria-label="Karte mit Plan in der Mitte"><img id="aPl" alt="" hidden><img id="aSh" alt="" hidden><div class="cr"></div><div class="cmp" aria-hidden="true"><svg viewBox="-22 -22 44 44"><g id="aArr"><path d="M0 -17L5 4L0 1L-5 4Z" fill="#d33333"/><text y="15" text-anchor="middle" font-size="9" font-weight="700" fill="#222" font-family="sans-serif">N</text></g></svg></div><div class="zm"><button type="button" id="aZi" aria-label="Hineinzoomen">+</button><button type="button" id="aZo" aria-label="Herauszoomen">−</button></div><div class="at">© OpenStreetMap-Mitwirkende</div></div>
 <div class="advg"><label>Drehung des Plans <span id="aRotv">0°</span><input type="range" id="aRot" min="-180" max="180" step="1" value="0"></label><label>Deckkraft<input type="range" id="aOp" min="0.2" max="1" step="0.05" value="0.6"></label><div class="fitw"><button type="button" id="aFit">Zoom passend zur Fläche</button></div></div>
 <p class="mu" id="aPos" aria-live="polite">Karte unter dem Plan verschieben und zoomen, bis der Plan auf der Straße liegt.</p>
-<div class="advg"><label title="Grad im Uhrzeigersinn von oben">Norden im Plan (°)<input type="number" id="aN" value="0" min="0" max="360" step="1"></label><label>Straßenfläche (m²)<input type="number" id="aA" min="0" step="1" placeholder="z. B. 2296"></label><label>Kronenhöhe (m)<input type="number" id="aH" value="8" min="1" max="40" step="0.5"></label></div></div>
-<div><div class="sh2">2 Schatten am Stichtag</div>
-<div class="advf"><label>Stichtag<input type="date" id="aD"></label></div>
-<div id="aOut" class="mu" aria-live="polite">Plan laden und verorten.</div>
-<div class="advf"><label>Sonnenzeit der Vorschau<input type="range" id="aT" min="6" max="20" step="0.5" value="12"></label><span class="mu" id="aTv">12:00</span></div>
-<canvas id="aSv" style="display:block"></canvas></div></div>
-<details class="dd"><summary>Methode, Annahmen und Grenzen</summary><p class="pr">Sonnenstand: Deklination nach Spencer (1971), Stundenwinkel aus der wahren Sonnenzeit. Sonnenzeit ist nicht die Uhrzeit: Mittag ist, wenn die Sonne im Süden steht. Schatten: Jede erkannte Baumkrone gilt als Scheibe in der angegebenen Höhe, ihr Schatten wird mit Sonnenhöhe und Azimut auf den Boden projiziert. Der Maßstab folgt aus der Straßenfläche in m². Der Anteil bezieht sich auf die ausgewertete Straßenfläche. Nicht enthalten: Gebäude und Masten, Baumstämme, Kronentransparenz, Bäume außerhalb der Straßenfläche, Hangneigung. Noch nicht gerechnet: Oberflächentemperatur, Strahlungsbilanz, Regenabfluss, Lärmausbreitung. Das ist eine Schattenrechnung und noch keine Temperaturprognose. Kartendaten und Ortssuche: OpenStreetMap, die Anfragen gehen erst beim Öffnen dieses Modus an openstreetmap.org. Der Plan bleibt im Browser.</p></details></section>
+<div class="advg"><label title="Grad im Uhrzeigersinn von oben">Norden im Plan (°)<input type="number" id="aN" value="0" min="0" max="360" step="1"></label><label>Straßenfläche (m²)<input type="number" id="aA" min="0" step="1" placeholder="z. B. 2296"></label><label title="Höhe der Kronenmitte über dem Boden (Annahme)"><span>Kronenhöhe <b id="aHv">8 m</b></span><input type="range" id="aH" value="8" min="5" max="15" step="0.5"></label></div></div>
+<div><div class="sh2">2 Schatten der Baumkronen</div>
+<div class="advg adv2"><label>Stichtag<input type="date" id="aD"></label><label><span>Uhrzeit <b id="aTv">15:00</b></span><input type="range" id="aT" min="6" max="20" step="0.25" value="15"></label></div>
+<div id="aOut" class="mu" aria-live="polite">Erst Plan auf der Karte verorten.</div>
+<canvas id="aSv" style="display:none"></canvas></div></div>
+<details class="dd"><summary>Methode, Annahmen und Grenzen</summary><p class="pr">Sonnenstand: Rechenweg des NOAA Solar Calculators (Meeus), aus Breite, Länge, Datum und Uhrzeit, ohne Refraktion. Zeitzone in Europa MEZ/MESZ, sonst Länge ÷ 15°. Schatten: Jede erkannte Baumkrone gilt als Scheibe in der eingestellten Höhe der Kronenmitte. Der Standardwert 8 m ist eine Annahme, kein belegter Wert. Ihr Schatten wird mit Sonnenhöhe und Azimut auf den Boden projiziert. Der Maßstab folgt aus der Straßenfläche in m². Der Anteil bezieht sich auf die ausgewertete Straßenfläche, Kronendeckung bleibt die Senkrechtprojektion. Nicht enthalten: Gebäude und Masten, Baumstämme, Kronentransparenz, Bäume außerhalb der Straßenfläche, Hangneigung. Noch nicht gerechnet: Oberflächentemperatur, Strahlungsbilanz, Regenabfluss, Lärmausbreitung. Das ist eine Schattenrechnung und keine Temperaturprognose. Kartendaten und Ortssuche: OpenStreetMap, die Anfragen gehen erst beim Öffnen dieses Modus an openstreetmap.org. Der Plan bleibt im Browser.</p></details></section>
 <footer class="foot noprint"><p class="mu">Rückmeldung, Fehler oder Ideen: <a href="https://github.com/Urban-Paul/strassenraum_tool/issues/new" target="_blank" rel="noopener">hier melden</a>. Die Auswertung läuft vollständig im Browser, der Plan wird nicht hochgeladen. Nur im Modus Advanced werden Kartenkacheln und die Ortssuche von OpenStreetMap geladen. Besucher werden ohne Cookies und ohne personenbezogene Daten gezählt (GoatCounter). <a href="start.html">Zur Startseite</a></p></footer></main><div id="rep" aria-hidden="true"></div><div id="bird" aria-hidden="true"><svg viewBox="0 0 48 38"><g class="legs"><path d="M22 28v7M27 28v7" stroke="#e8a317" stroke-width="2" stroke-linecap="round" fill="none"/></g><path d="M3 19l14-4 2 9z" fill="#232a26"/><ellipse cx="24" cy="21" rx="13" ry="8" transform="rotate(-8 24 21)" fill="#232a26"/><circle cx="36" cy="14" r="6" fill="#232a26"/><path d="M41 12.5l7 2.5-7 2.5z" fill="#e8a317"/><circle cx="38" cy="12.5" r="1.4" fill="#fff"/><g class="wing"><path d="M16 20c6-11 15-12 21-8-3 6-8 10-14 11z" style="fill:var(--ac)"/></g></svg></div>
 <script>
 const $=s=>document.querySelector(s);
@@ -396,7 +395,7 @@ T.forEach(p=>{g.fillStyle="#2f8f4e";g.beginPath();g.arc(p[0],p[1],34,0,7);g.fill
 return c.toDataURL("image/png")}
 $("#ex").onclick=()=>{const i=new Image();i.onerror=()=>{$("#out").textContent="Beispielplan konnte nicht erzeugt werden."};i.onload=()=>{try{$("#fbn").textContent="Beispielplan";im.b=i;im.k=null;init();recompute();runDet();setTimeout(()=>{try{circ=EXT.map(p=>({x:p[0],y:p[1],r:34,man:true}));areas=[[[0,120],[W,120],[W,440],[0,440]]];sel=null;buildArea();summary();draw();drawOv()}catch(e){$("#out").textContent="Fehler: "+e.message}},1200)}catch(e){$("#out").textContent="Fehler: "+e.message}};i.src=exampleImage()};
 document.querySelectorAll("input.fi").forEach(e=>e.addEventListener("change",()=>{const n=$("#"+e.id+"n");if(n)n.textContent=e.files[0]?e.files[0].name:"Keine Datei gewählt"}));
-const VER="1.69";
+const VER="1.70";
 function repImg(){const sv={view,stTab,TXM,sel};view=null;stTab=true;TXM=null;sel=null;let u="";try{draw();const c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");x.drawImage($("#cv"),0,0);x.drawImage($("#ov"),0,0);u=c.toDataURL("image/jpeg",.88)}finally{view=sv.view;stTab=sv.stTab;TXM=sv.TXM;sel=sv.sel;draw()}return u}
 const citySym=k=>k[0]==="w"?'<svg class="csy" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#fff" stroke="#c9d1cc"/><path d="M1 20a19 19 0 0 1 38 0z" fill="#d52b1e"/></svg>':'<svg class="csy" viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="zc3"><circle cx="20" cy="20" r="19"/></clipPath></defs><circle cx="20" cy="20" r="19" fill="#fff" stroke="#c9d1cc"/><path d="M0 40L40 0V40z" fill="#0f5fb8" clip-path="url(#zc3)"/></svg>';
 function fillReport(){const R=$("#rep"),m=metrics();if(!m){R.innerHTML='<div class="rp"><p>Kein Plan ausgewertet.</p></div>';return}
@@ -778,32 +777,50 @@ hbtn();
 const q=id=>document.getElementById(id),D2R=Math.PI/180;
 const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
 let loc={lat:47.3769,lon:8.5417,z:12,set:false},tiles=null;
-/* Sonnenstand: Deklination nach Spencer (1971), wahre Sonnenzeit */
-function decl(N){const g=2*Math.PI*(N-1)/365;return .006918-.399912*Math.cos(g)+.070257*Math.sin(g)-.006758*Math.cos(2*g)+.000907*Math.sin(2*g)-.002697*Math.cos(3*g)+.00148*Math.sin(3*g)}
-function sun(lat,N,h){const d=decl(N),f=lat*D2R,H=15*(h-12)*D2R,sa=Math.sin(f)*Math.sin(d)+Math.cos(f)*Math.cos(d)*Math.cos(H),alt=Math.asin(Math.max(-1,Math.min(1,sa)));let az=Math.atan2(Math.sin(H),Math.cos(H)*Math.sin(f)-Math.tan(d)*Math.cos(f));az=(az/D2R+180+360)%360;return{alt:alt/D2R,az}}
-function doy(v){const p=v.split("-").map(Number);return Math.round((Date.UTC(p[0],p[1]-1,p[2])-Date.UTC(p[0],0,0))/864e5)}
+/* Sonnenstand nach NOAA (Meeus, Solar Calculator): Uhrzeit, Länge und Zeitzone gehen ein */
+function lastSun(y,m){const d=new Date(Date.UTC(y,m,0));return d.getUTCDate()-d.getUTCDay()}
+function tzOff(ds,lat,lon){if(lat>34&&lat<72&&lon>-12&&lon<45){const p=ds.split("-").map(Number),y=p[0],t=Date.UTC(y,p[1]-1,p[2]),a=Date.UTC(y,2,lastSun(y,3)),b=Date.UTC(y,9,lastSun(y,10));return t>=a&&t<b?2:1}return Math.round(lon/15)}
+function sunN(lat,lon,ds,clk){const p=ds.split("-").map(Number),tz=tzOff(ds,lat,lon),jd=Date.UTC(p[0],p[1]-1,p[2])/864e5+2440587.5+(clk-tz)/24,T=(jd-2451545)/36525,
+S=Math.sin,C=Math.cos,L0=(280.46646+T*(36000.76983+T*.0003032))%360,M=357.52911+T*(35999.05029-.0001537*T),e=.016708634-T*(.000042037+1.267e-7*T),
+Cc=S(M*D2R)*(1.914602-T*(.004817+.000014*T))+S(2*M*D2R)*(.019993-.000101*T)+S(3*M*D2R)*.000289,tl=L0+Cc,om=125.04-1934.136*T,lam=tl-.00569-.00478*S(om*D2R),
+ep=23+(26+(21.448-T*(46.815+T*(.00059-T*.001813)))/60)/60+.00256*C(om*D2R),d=Math.asin(S(ep*D2R)*S(lam*D2R)),y=Math.tan(ep*D2R/2)**2,
+eot=4*(y*S(2*L0*D2R)-2*e*S(M*D2R)+4*e*y*S(M*D2R)*C(2*L0*D2R)-.5*y*y*S(4*L0*D2R)-1.25*e*e*S(2*M*D2R))/D2R,
+tst=((clk*60+eot+4*lon-60*tz)%1440+1440)%1440,H=(tst/4-180)*D2R,f=lat*D2R,cz=Math.max(-1,Math.min(1,S(f)*S(d)+C(f)*C(d)*C(H))),z=Math.acos(cz),alt=90-z/D2R;
+let az=180;if(z>1e-6&&Math.abs(C(f))>1e-9){const c2=Math.max(-1,Math.min(1,(S(f)*cz-S(d))/(C(f)*S(z))));az=H>0?(Math.acos(c2)/D2R+180)%360:(540-Math.acos(c2)/D2R)%360}
+return{alt,az,decl:d/D2R,eot,tz}}
+const hhmm=h=>String(Math.floor(h)).padStart(2,"0")+":"+String(Math.round((h%1)*60)).padStart(2,"0");
 /* Schattenanteil auf der Straßenfläche */
-function shade(h,N,north,hc,mpp){const s=sun(ov.on?ov.lat:loc.lat,N,h);if(s.alt<5)return{...s,f:null};
-const L=hc/Math.tan(s.alt*D2R)/mpp,b=(s.az+180+north)*D2R,sx=Math.round(L*Math.sin(b)),sy=Math.round(-L*Math.cos(b)),SM=window.SMASK||SMASK,CM=window.CMASK||CMASK;let a=0,t=0,m=null;
-const out=new Uint8Array(W*H);
-for(let y=0;y<H;y++)for(let x=0;x<W;x++){const p=y*W+x;if(!SM[p])continue;t++;let sh=CM[p]?1:0;if(!sh){const xx=x-sx,yy=y-sy;if(xx>=0&&yy>=0&&xx<W&&yy<H&&CM[yy*W+xx])sh=1}if(sh){a++;out[p]=1}}
+function shade(h,ds,north,hc,mpp,mk){const s=sunN(ov.on?ov.lat:loc.lat,ov.on?ov.lon:loc.lon,ds,h);if(s.alt<5)return{...s,f:null};
+const L=hc/Math.tan(s.alt*D2R)/mpp,b=(s.az+180+north)*D2R,sx=Math.round(L*Math.sin(b)),sy=Math.round(-L*Math.cos(b)),SM=window.SMASK||SMASK,CM=window.CMASK||CMASK;let a=0,t=0;
+const out=mk?new Uint8Array(W*H):null;
+for(let y=0;y<H;y++)for(let x=0;x<W;x++){const p=y*W+x;if(!SM[p])continue;t++;let sh=CM[p]?1:0;if(!sh){const xx=x-sx,yy=y-sy;if(xx>=0&&yy>=0&&xx<W&&yy<H&&CM[yy*W+xx])sh=1}if(sh){a++;if(out)out[p]=1}}
 return{...s,f:t?a/t:null,m:out,sx,sy}}
 function ok(){return typeof SMASK!=="undefined"&&SMASK&&typeof CMASK!=="undefined"&&CMASK&&+q("aH").value>0}
 function mppv(){if(ov.on)return ov.mpp;return areaMpp()}
 const pc=v=>(100*v).toFixed(0)+" %";
-function calc(){const o=q("aOut");const D=q("aD").value;if(!ok()||!document.body.classList.contains("adv")){return}
+let CV=null;
+function curve(ds,nr,hc,mpp){const k=[ds,nr,hc,mpp.toFixed(5),ov.on?ov.lat:loc.lat,ov.on?ov.lon:loc.lon,W,H].join("|"),SM=window.SMASK||SMASK,CM=window.CMASK||CMASK;if(CV&&CV.k===k&&CV.SM===SM&&CV.CM===CM)return CV.pts;
+const pts=[];for(let h=8;h<=20;h+=.5){const r=shade(h,ds,nr,hc,mpp,false);pts.push({h,f:r.f,alt:r.alt,az:r.az})}CV={k,SM,CM,pts};return pts}
+function curveSvg(pts,t){const X=h=>30+(h-8)/12*260,Y=f=>92-82*f;let d="",seg=[];const segs=[];pts.forEach(p=>{if(p.f==null){if(seg.length)segs.push(seg);seg=[]}else seg.push(p)});if(seg.length)segs.push(seg);
+const ln=segs.map(g=>"M"+g.map(p=>X(p.h).toFixed(1)+" "+Y(p.f).toFixed(1)).join("L")).join(""),ar=segs.map(g=>"M"+X(g[0].h).toFixed(1)+" 92L"+g.map(p=>X(p.h).toFixed(1)+" "+Y(p.f).toFixed(1)).join("L")+"L"+X(g[g.length-1].h).toFixed(1)+" 92Z").join("");
+let mk="";if(t>=8&&t<=20){const lo=pts.filter(p=>p.h<=t).pop(),hi=pts.find(p=>p.h>=t);if(lo&&hi&&lo.f!=null&&hi.f!=null){const u=hi.h===lo.h?0:(t-lo.h)/(hi.h-lo.h),f=lo.f+(hi.f-lo.f)*u;mk=`<circle class="mk" cx="${X(t).toFixed(1)}" cy="${Y(f).toFixed(1)}" r="5"/>`}}
+const gl=[0,.5,1].map(v=>`<line class="gl" x1="30" x2="290" y1="${Y(v)}" y2="${Y(v)}"/><text x="26" y="${Y(v)+4}" text-anchor="end">${v*100}</text>`).join(""),xl=[8,10,12,14,16,18,20].map(h=>`<text x="${X(h)}" y="107" text-anchor="middle">${h}</text>`).join("");
+return `<svg class="acv" viewBox="0 0 300 112" role="img" aria-label="Beschatteter Anteil der Straßenfläche von 8 bis 20 Uhr">${gl}${xl}<path class="ar" d="${ar}"/><path class="ln" d="${ln}"/>${mk}</svg>`}
+function calc(){const o=q("aOut");if(!document.body.classList.contains("adv"))return;
+if(!ok()){o.textContent="Erst Entwurf laden und prüfen.";draw(null);return}
+if(!loc.set){o.textContent="Erst Plan auf der Karte verorten.";draw(null);return}
 const mpp=mppv();if(!mpp){o.textContent="Für den Maßstab die Straßenfläche in m² angeben oder den Plan auf der Karte im Maßstab anpassen.";draw(null);return}
-if(!loc.set){o.textContent="Bitte den Planort auf der Karte festlegen: suchen oder die Karte verschieben.";}
-const N=doy(D),nr=+q("aN").value||0,hc=+q("aH").value;let rows="",sum=0,cnt=0;
-for(let h=8;h<=18;h++){const r=shade(h,N,nr,hc,mpp);rows+=`<tr><td>${String(h).padStart(2,"0")}:00</td><td>${r.alt.toFixed(0)}°</td><td>${r.az.toFixed(0)}°</td><td>${r.f==null?"Sonne zu tief":pc(r.f)}</td></tr>`;if(h>=10&&h<=16&&r.f!=null){sum+=r.f;cnt++}}
-const mean=cnt?sum/cnt:null;
-o.innerHTML=(loc.set?"":'<p class="warn">Ort noch nicht gesetzt, Standardort Zürich.</p>')+`<div class="advk">${mean==null?"–":pc(mean)}</div><div>mittlerer Schattenanteil 10 bis 16 Uhr Sonnenzeit</div><table class="advt"><thead><tr><th>Sonnenzeit</th><th>Sonnenhöhe</th><th>Azimut</th><th>beschattet</th></tr></thead><tbody>${rows}</tbody></table>`;
-draw(shade(+q("aT").value,N,nr,hc,mpp))}
-function draw(r){const c=q("aSv");if(typeof W==="undefined"||!W){c.width=10;c.height=10;return}c.width=W;c.height=H;const x=c.getContext("2d"),im=x.createImageData(W,H),d=im.data,st=getComputedStyle(document.body),tr=[0xdd,0xe4,0xf0];
-for(let p=0;p<W*H;p++){const i=p*4;if(!SMASK||!SMASK[p]){d[i]=tr[0];d[i+1]=tr[1];d[i+2]=tr[2];d[i+3]=60;continue}const sh=r&&r.m&&r.m[p];if(sh){d[i]=40;d[i+1]=70;d[i+2]=130;d[i+3]=255}else{d[i]=250;d[i+1]=225;d[i+2]=140;d[i+3]=255}}
-x.putImageData(im,0,0);
-if(r){const nr=(+q("aN").value||0)*D2R;x.save();x.translate(34,34);x.fillStyle="rgba(255,255,255,.85)";x.beginPath();x.arc(0,0,26,0,7);x.fill();x.rotate(nr);x.fillStyle="#d33333";x.beginPath();x.moveTo(0,-22);x.lineTo(6,4);x.lineTo(-6,4);x.fill();x.fillStyle="#222";x.font="bold 14px sans-serif";x.textAlign="center";x.fillText("N",0,19);x.restore()}
-q("aTv").textContent=String(Math.floor(+q("aT").value)).padStart(2,"0")+":"+(+q("aT").value%1?"30":"00")+(r&&r.f==null?" (Sonne zu tief)":r?" · "+pc(r.f)+" beschattet":"")}
+const ds=q("aD").value,nr=+q("aN").value||0,hc=+q("aH").value,t=+q("aT").value;q("aHv").textContent=String(hc).replace(".",",")+" m";
+const r=shade(t,ds,nr,hc,mpp,true),pts=curve(ds,nr,hc,mpp);
+const rows=pts.filter(p=>p.h%1===0).map(p=>`<tr><td>${hhmm(p.h)}</td><td>${p.alt.toFixed(0)}°</td><td>${p.az.toFixed(0)}°</td><td>${p.f==null?"Sonne zu tief":pc(p.f)}</td></tr>`).join("");
+o.innerHTML=`<div class="advk">${r.f==null?"–":pc(r.f)}<small>Beschattete Straßenfläche ${hhmm(t)}</small></div>${curveSvg(pts,t)}<details class="dd advd"><summary>Werte je Stunde</summary><table class="advt"><thead><tr><th>Uhrzeit</th><th>Sonnenhöhe</th><th>Azimut</th><th>beschattet</th></tr></thead><tbody>${rows}</tbody></table></details>`;
+draw(r)}
+function draw(r){const c=q("aSv"),sh=q("aSh");q("aTv").textContent=hhmm(+q("aT").value);
+if(!r||!r.m||typeof W==="undefined"||!W){sh.hidden=true;sh.removeAttribute("src");SHK=null;return}
+c.width=W;c.height=H;const x=c.getContext("2d"),im=x.createImageData(W,H),d=im.data;
+for(let p=0;p<W*H;p++){if(r.m[p]){const i=p*4;d[i]=20;d[i+1]=45;d[i+2]=95;d[i+3]=150}}
+x.putImageData(im,0,0);sh.src=c.toDataURL("image/png");SHK=1;mapDraw()}
+let SHK=null;
 /* Karte: Kacheln von openstreetmap.org. Der Plan liegt fest in der Mitte, bewegt werden Karte (Ziehen, Zoom) und Drehung */
 const T=256;function px(lat,lon,z){const n=T*2**z,s=Math.sin(lat*D2R);return[(lon+180)/360*n,(.5-Math.log((1+s)/(1-s))/(4*Math.PI))*n]}
 function ll(x,y,z){const n=T*2**z,lon=x/n*360-180,a=Math.PI*(1-2*y/n);return[Math.atan(Math.sinh(a))/D2R,lon]}
@@ -825,7 +842,7 @@ if(!t){if(z!==zi)continue;const i=new Image();i.alt="";i.draggable=false;i.style
 t.i.style.left=(w/2+(tx*T-cx)*f).toFixed(2)+"px";t.i.style.top=(h/2+(ty*T-cy)*f).toFixed(2)+"px";t.i.style.width=t.i.style.height=(T*f).toFixed(2)+"px";need.add(k)}});
 TL.forEach((t,k)=>{if(!need.has(k)){t.i.remove();TL.delete(k)}});
 clearTimeout(tlT);tlT=setTimeout(()=>{TL.forEach((t,k)=>{if(t.z!==Math.round(loc.z)){t.i.remove();TL.delete(k)}})},500);
-if(ov.on){ov.lat=loc.lat;ov.lon=loc.lon;ov.mpp=ov.ds*mpx(loc.lat,zf);pl.src!==u&&(pl.src=u);pl.style.width=(W*ov.ds)+"px";pl.style.height=(H*ov.ds)+"px";pl.hidden=false;pl.style.opacity=q("aOp").value;pl.style.transform=`translate(-50%,-50%) rotate(${ov.rot}deg)`}else pl.hidden=true;
+if(ov.on){ov.lat=loc.lat;ov.lon=loc.lon;ov.mpp=ov.ds*mpx(loc.lat,zf);pl.src!==u&&(pl.src=u);pl.style.width=(W*ov.ds)+"px";pl.style.height=(H*ov.ds)+"px";pl.hidden=false;pl.style.opacity=q("aOp").value;pl.style.transform=`translate(-50%,-50%) rotate(${ov.rot}deg)`;const sh=q("aSh");sh.hidden=!SHK;sh.style.width=pl.style.width;sh.style.height=pl.style.height;sh.style.transform=pl.style.transform}else{pl.hidden=true;q("aSh").hidden=true}
 q("aArr").setAttribute("transform","rotate("+(((360-ov.rot)%360+360)%360)+")");info()}
 function info(){const s=ov.on?`Planmitte: ${loc.lat.toFixed(5)} N, ${loc.lon.toFixed(5)} O · Maßstab ${ov.mpp.toFixed(3).replace(".",",")} m je Pixel · Planbreite ${Math.round(ov.mpp*W)} m · Norden im Plan ${((360-ov.rot)%360+360)%360}°.`:`Kartenmitte: ${loc.lat.toFixed(5)} N, ${loc.lon.toFixed(5)} O (Zoomstufe ${loc.z.toFixed(1).replace(".",",")}). Plan laden, dann erscheint er hier in der Mitte.`;q("aPos").textContent=s;q("aFit").hidden=!(ov.on&&areaMpp())}
 function syncUi(){q("aRot").value=ov.rot;q("aRotv").textContent=ov.rot+"°";q("aN").value=((360-ov.rot)%360+360)%360}
@@ -843,7 +860,7 @@ q("aRot").oninput=()=>{ov.rot=+q("aRot").value;ov.touched=true;loc.set=true;sync
 q("aOp").oninput=()=>{q("aPl").style.opacity=q("aOp").value};
 async function search(){const t=q("aQ").value.trim();if(!t)return;q("aPos").textContent="Ort wird gesucht …";try{const r=await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&q="+encodeURIComponent(t),{headers:{"Accept":"application/json"}});const j=await r.json();if(!j.length){q("aPos").textContent="Ort nicht gefunden. Anderen Namen versuchen.";return}loc.lat=+j[0].lat;loc.lon=+j[0].lon;loc.z=18;loc.set=true;mapDraw();calc()}catch(e){q("aPos").textContent="Ortssuche nicht erreichbar. Karte von Hand verschieben."}}
 q("aGo").onclick=search;q("aQ").addEventListener("keydown",e=>{if(e.key==="Enter")search()});
-["aD","aT","aH"].forEach(i=>q(i).addEventListener("input",calc));
+["aD","aT","aH"].forEach(i=>q(i).addEventListener("input",calc));q("aT").value=15;
 q("aN").addEventListener("input",()=>{ov.rot=((360-(+q("aN").value||0))%360+360)%360;if(ov.rot>180)ov.rot-=360;ov.touched=true;syncUi();mapDraw();calc()});
 const AR=document.getElementById("area");AR.addEventListener("input",()=>{q("aA").value=AR.value;setTimeout(()=>{if(ov.on&&!ov.touched&&fitZoom())mapDraw();calc()},0)});q("aA").addEventListener("input",()=>{AR.value=q("aA").value;AR.dispatchEvent(new Event("input",{bubbles:true}))});
 /* Datum */
@@ -852,7 +869,7 @@ const AR=document.getElementById("area");AR.addEventListener("input",()=>{q("aA"
 function setMode(a){document.body.classList.toggle("adv",a);q("mA").setAttribute("aria-pressed",a);q("mB").setAttribute("aria-pressed",!a);if(a){q("aA").value=document.getElementById("area").value;mapDraw();calc()}window.scrollTo(0,0)}
 function flip(a){if(document.body.classList.contains("adv")===a)return;if(RM){setMode(a);return}const t=q("turn");t.className=a?"fw":"bw";t.style.background=a?(matchMedia("(prefers-color-scheme:dark)").matches?"#0c1220":"#e9eef6"):(matchMedia("(prefers-color-scheme:dark)").matches?"#0f1512":"#f3f6f4");void t.offsetWidth;t.classList.add("go");setTimeout(()=>setMode(a),450);setTimeout(()=>{t.className=""},950)}
 q("mA").onclick=()=>flip(true);q("mB").onclick=()=>flip(false);q("eA").onclick=()=>flip(true);q("eB").onclick=()=>flip(false);
-window.__adv={sun,decl,doy,shade,setLoc:(a,b)=>{loc.lat=a;loc.lon=b;loc.set=true},getZ:()=>loc.z,getLoc:()=>({...loc}),getOv:()=>({...ov})};
+window.__adv={sun:sunN,shade,setLoc:(a,b)=>{loc.lat=a;loc.lon=b;loc.set=true;mapDraw()},getZ:()=>loc.z,getLoc:()=>({...loc}),getOv:()=>({...ov})};
 /* Ergebnisse neu rechnen, wenn Basic neu auswertet */
 const _s=window.summary;if(typeof _s==="function"){}
 new MutationObserver(()=>{if(document.body.classList.contains("adv")){const k0=ov.key;planUrl();if(ov.key!==k0)mapDraw();calc()}}).observe(q("out"),{childList:true,subtree:true,characterData:true});

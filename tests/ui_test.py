@@ -239,6 +239,32 @@ def run(p, vp, scheme, mobile):
     ar = pg.evaluate("document.getElementById('aArr').getAttribute('transform')")
     check(ar == "rotate(320)", f"[{tag}] Nordpfeil folgt Drehung ({ar})")
     pg.evaluate("document.getElementById('aRot').value=0;document.getElementById('aRot').dispatchEvent(new Event('input',{bubbles:true}))")
+    # Advanced: Sonnenstand und Kronenschatten (Version 1.70)
+    pg.evaluate("__adv.setLoc(48.2082,16.3738)")
+    sn = pg.evaluate("""(()=>{const A=__adv,R={};let b=null;for(let h=12;h<14.5;h+=.005){const s=A.sun(48.2082,16.3738,'2026-06-21',h);if(!b||s.alt>b.alt)b={h,...s}}R.max=b;
+      R.eN=A.sun(48,15,'2026-11-03',12).eot;R.eF=A.sun(48,15,'2026-02-11',12).eot;R.d1=A.sun(48,15,'2026-06-21',12).decl;R.d2=A.sun(48,15,'2026-12-21',12).decl;
+      R.am=A.sun(48.2,16.37,'2026-06-21',9).az;R.pm=A.sun(48.2,16.37,'2026-06-21',18).az;R.tw=A.sun(48,16,'2026-01-15',12).tz;R.ts=A.sun(48,16,'2026-07-15',12).tz;return R})()""")
+    check(abs(sn["max"]["alt"] - (90 - 48.2082 + 23.44)) < 0.15 and abs(sn["max"]["az"] - 180) < 0.5, f"[{tag}] Sonnenstand Wien 21.06.: Mittagshöhe {sn['max']['alt']:.2f}° (erwartet 65,23°), Azimut {sn['max']['az']:.1f}°")
+    check(abs(sn["max"]["h"] - 12.94) < 0.03, f"[{tag}] Sonnenmittag Wien 21.06. um {sn['max']['h']:.2f} h Uhrzeit (MESZ)")
+    check(abs(sn["eN"] - 16.4) < 0.3 and abs(sn["eF"] + 14.2) < 0.3, f"[{tag}] Zeitgleichung 03.11. {sn['eN']:.1f} min, 11.02. {sn['eF']:.1f} min")
+    check(abs(sn["d1"] - 23.44) < 0.05 and abs(sn["d2"] + 23.44) < 0.05, f"[{tag}] Deklination Sonnenwenden ±23,44°")
+    check(sn["am"] < 120 and sn["pm"] > 240 and sn["tw"] == 1 and sn["ts"] == 2, f"[{tag}] Azimut morgens Ost, abends West; MEZ/MESZ")
+    pg.evaluate("""(()=>{circ.length=0;[[300,300],[700,350],[900,300]].forEach(([x,y])=>circ.push({x,y,r:40,man:true}));buildArea();summary()})()""")
+    pg.wait_for_timeout(500)
+    sh = pg.evaluate("""(()=>{const A=__adv,m=.1,ds='2026-06-21',R={};const r0=A.shade(12.94,ds,0,8,m,false),r90=A.shade(12.94,ds,90,8,m,false);R.s0=[r0.sx,r0.sy];R.s90=[r90.sx,r90.sy];
+      R.h5=A.shade(15,ds,0,5,m,false).f;R.h15=A.shade(15,ds,0,15,m,false).f;R.low=A.shade(4,ds,0,8,m,false).f;return R})()""")
+    check(abs(sh["s0"][0]) <= 2 and sh["s0"][1] < -10, f"[{tag}] Sonne im Süden: Schatten liegt nördlich der Krone (oben) {sh['s0']}")
+    check(sh["s90"][0] > 10 and abs(sh["s90"][1]) <= 2, f"[{tag}] Plan um 90° gedreht: Schatten dreht mit {sh['s90']}")
+    check(sh["h15"] is not None and sh["h5"] is not None and sh["h15"] > sh["h5"], f"[{tag}] Schattenanteil steigt mit Kronenhöhe ({sh['h5']:.3f} < {sh['h15']:.3f})")
+    check(sh["low"] is None, f"[{tag}] Sonne unter 5°: kein Schatten gerechnet")
+    pg.evaluate("__adv.setLoc(48.2082,16.3738)"); pg.evaluate("(()=>{const a=document.getElementById('area');a.value=2300;a.dispatchEvent(new Event('input',{bubbles:true}))})()"); pg.wait_for_timeout(900)
+    ao = pg.inner_text("#aOut")
+    check("Beschattete Straßenfläche 15:00" in ao and pg.locator("#aOut svg.acv").count() == 1 and pg.evaluate("!document.getElementById('aSh').hidden"), f"[{tag}] Advanced: Kennzahl 15:00, Tageskurve und Schatten auf dem Plan")
+    pg.evaluate("(()=>{const t=document.getElementById('aT');t.value=10;t.dispatchEvent(new Event('input',{bubbles:true}))})()")
+    check("Straßenfläche 10:00" in pg.inner_text("#aOut"), f"[{tag}] Uhrzeit-Schieber ändert Kennzahl")
+    fb = pg.locator(".fitw button")
+    if fb.is_visible():
+        check(fb.evaluate("e=>e.scrollHeight<=e.clientHeight+1"), f"[{tag}] Knopf 'Zoom passend' ohne überlaufenden Text")
     pg.focus("#eB"); pg.keyboard.press("Enter"); pg.wait_for_timeout(1500)
     check(not pg.evaluate("document.body.classList.contains('adv')"), f"[{tag}] Streifen links wechselt zurück zu Basic")
 
