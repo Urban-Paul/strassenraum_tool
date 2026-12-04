@@ -32,6 +32,17 @@ def run(p, vp, scheme, mobile):
     pg.on("pageerror", lambda e: errs.append(str(e)))
     pg.on("console", lambda m: m.type == "error" and "Failed to load resource" not in m.text and errs.append(m.text))
     pg.goto(URL); pg.wait_for_timeout(400)
+    # Anleitung 1-2-3: eingeklappt, weich aufklappbar, Zustand wird gemerkt
+    check(pg.get_attribute("#howb", "aria-expanded") == "false" and pg.evaluate("document.querySelector('#howp').getBoundingClientRect().height") < 2, f"[{tag}] Anleitung zu Beginn eingeklappt")
+    check(pg.inner_text("#howb").strip().startswith("So geht"), f"[{tag}] Anleitung: Zeile 'So geht's'")
+    check("Entwurf laden" in pg.inner_text("#sec1 h2") and "Entwurf oder Plan in der Draufsicht, PNG oder JPG" in pg.inner_text("label.req"), f"[{tag}] Schritt 1 heißt 'Entwurf laden', Hinweis am Knopf")
+    pg.click("#howb"); pg.wait_for_timeout(700)
+    check(pg.get_attribute("#howb", "aria-expanded") == "true" and pg.evaluate("document.querySelector('#howp').getBoundingClientRect().height") > 20, f"[{tag}] Anleitung klappt auf")
+    pg.reload(); pg.wait_for_timeout(500)
+    check(pg.get_attribute("#howb", "aria-expanded") == "true", f"[{tag}] Anleitung merkt den Zustand (aufgeklappt)")
+    pg.click("#howb"); pg.wait_for_timeout(600)
+    pg.reload(); pg.wait_for_timeout(500)
+    check(pg.get_attribute("#howb", "aria-expanded") == "false", f"[{tag}] Anleitung merkt den Zustand (eingeklappt)")
     pg.set_input_files("#fb", PLAN); pg.wait_for_timeout(2500)
     n0 = pg.evaluate("circ.length")
     check(n0 >= 5, f"[{tag}] Plan erkannt, {n0} Kronen")
@@ -113,7 +124,22 @@ def run(p, vp, scheme, mobile):
     pg.click("#gearb")
 
     # Zielwert, Details, Amsel
-    pg.select_option("#tzw", "wsb")
+    pg.select_option("#tzw", "wsb"); pg.wait_for_timeout(600)
+    # Skalenrichtung: Natur und Kühlung grün nach rechts, Regen grün links
+    def bandcols(sel):
+        return pg.evaluate("(q=>[...document.querySelectorAll(q+' .bgb')].map(e=>{const m=getComputedStyle(e).backgroundColor.match(/[\\d.]+/g).map(Number);return m.slice(0,3)}))", sel)
+    for sel, nm, good_right in [("#k4", "Natur", True), ("#k1", "Kühlung", True), ("#k2", "Regen", False)]:
+        c = bandcols(sel)
+        if len(c) >= 2:
+            gl, gr = c[0][1] - c[0][0], c[-1][1] - c[-1][0]
+            check((gr > gl) if good_right else (gl > gr), f"[{tag}] Skala {nm}: grün {'rechts' if good_right else 'links'} ({c[0]} / {c[-1]})")
+        else:
+            check(pg.evaluate("(q=>/linear-gradient/.test(getComputedStyle(document.querySelector(q+' .bgb')).backgroundImage))", sel), f"[{tag}] Skala {nm}: Verlauf")
+    # Torte: Muster statt Plaketten
+    pp = pg.evaluate("(()=>{const s=document.querySelector('#out .pie svg');return{pat:s.querySelectorAll('pattern').length,badge:s.querySelectorAll('.bd circle[r=\"18\"]').length,fills:[...s.querySelectorAll('.sg')].map(e=>e.getAttribute('stroke')),cars:s.querySelectorAll('.bd g').length,line:s.querySelectorAll('.bd path[stroke-dasharray],.bd circle[stroke-dasharray]').length}})()")
+    check(pp["pat"] == 5 and pp["badge"] == 0, f"[{tag}] Torte: 5 Muster, keine Plaketten ({pp['pat']}/{pp['badge']})")
+    check(any(f.startswith("url(#p") for f in pp["fills"]) and any(f.startswith("url(#pv") for f in pp["fills"]), f"[{tag}] Torte: Segmente mit Muster {pp['fills']}")
+    check(pp["cars"] >= 1 and pp["line"] == 1, f"[{tag}] Torte: Straße mit Mittellinie und {pp['cars']} Autos")
     BIRD = """(()=>{const b=document.getElementById('bird');if(!b)return null;const r=b.getBoundingClientRect();return {x:r.x+scrollX,y:r.y+scrollY,width:r.width,height:r.height,fly:b.classList.contains('fly'),vis:getComputedStyle(b).display!=='none'}})()"""
     HIT = """b=>[...document.querySelectorAll('h1,h2,p,label,button,summary,input,select,.kpi,td,th')].filter(e=>{const r=e.getBoundingClientRect();if(!r.width||!r.height||!e.offsetParent)return false;const dt=e.tagName!=='SUMMARY'&&e.closest('details:not([open])');if(dt)return false;
           const ix=Math.min(r.right+scrollX,b.x+b.width)-Math.max(r.left+scrollX,b.x),iy=Math.min(r.bottom+scrollY,b.y+b.height)-Math.max(r.top+scrollY,b.y);return ix>6&&iy>6}).map(e=>e.tagName+':'+(e.textContent||'').trim().slice(0,30))"""
@@ -260,6 +286,10 @@ def run(p, vp, scheme, mobile):
     if os.environ.get("SHOTS"): open(os.path.join(os.environ["SHOTS"], f"rep1_{vp[0]}_{scheme}.pdf"), "wb").write(pdf)
     pages = len(re.findall(rb"/Type\s*/Page[^s]", pdf))
     check(pages == 1, f"[{tag}] Bericht eine A4-Seite ({pages})")
+    rp = pg.evaluate("(()=>{const r=document.querySelector('#rep .rp'),i=r.querySelector('.ri img'),k=[...r.children].map(e=>e.className);return{nat:i?i.naturalWidth:0,order:k,fazit:(r.querySelector('.rs')||{}).textContent||'',sym:r.querySelectorAll('.rr .csy').length}})()")
+    check(rp["nat"] > 100, f"[{tag}] Bericht enthält Planbild ({rp['nat']} px)")
+    check(rp["order"].index("rs") > rp["order"].index("rq") and rp["order"][1] == "ri", f"[{tag}] Bericht: Planbild oben, Fazit unten {rp['order']}")
+    check("Prozentpunkte" in rp["fazit"] and rp["sym"] == 1, f"[{tag}] Bericht: fazit mit Zielwert, Stadtsymbol ({rp['fazit'][:60]})")
     pg.emulate_media(media="screen")
     # Vergleich: zwei Pläne, Small Multiples, Bericht mit Vergleichsseite (zwei Seiten)
     pg.click("#cadd"); pg.wait_for_timeout(300)
