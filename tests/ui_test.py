@@ -307,11 +307,15 @@ def leak_test(p):
     d.rectangle([150, 150, 560, 280], fill=roof)          # Platz in Dachfarbe
     d.rectangle([80, 120, 81, 150], fill=roof)            # 2 px breite Brücke
     d.rectangle([80, 149, 152, 150], fill=roof)
+    d.line([(100, 20), (100, 120)], fill=(150, 130, 110))  # 1 px First: wird übersprungen
     im.save(lp)
     br = p.chromium.launch(); pg = br.new_page(viewport={"width": 1440, "height": 900}); pg.goto(URL)
     pg.set_input_files("#fb", lp); pg.wait_for_timeout(2500)
     r = pg.evaluate("""()=>{const m=wand(60,60,30);let a=0,o=0;for(let p=0;p<m.length;p++)if(m[p]){a++;const x=p%W,y=(p/W)|0;if(!(x>=18&&x<=142&&y>=18&&y<=122))o++}return [a,o]}""")
-    check(r[0] > 8000 and r[1] / max(r[0], 1) < .05, f"[Anklicken] Dach gefüllt ({r[0]} px), außerhalb {r[1]} px (< 5 %)")
+    check(r[0] > 11500 and r[1] / max(r[0], 1) < .05, f"[Anklicken] Dach gefüllt ({r[0]} px), außerhalb {r[1]} px (< 5 %)")
+    # Ziehen füllt jedes berührte Dach
+    dr = pg.evaluate("()=>{const n0=zones.length;wdgAdd(60,60);wdgAdd(60,60);return zones.length-n0}")
+    check(dr == 1, 'Ziehen: bereits gefüllte Stelle wird nicht doppelt gefüllt')
     sh = pg.evaluate("parseFloat($('#urp').textContent.replace(',','.'))")
     check(pg.evaluate("$('#urh').hidden") == (not sh > 75), f"[Hinweis Dächer] Untersuchungsraum {sh} %, Hinweis {'sichtbar' if sh > 75 else 'versteckt'} korrekt")
     check(pg.get_attribute('.zch[data-z="h"]', "title") == "Außerhalb, z. B. Gebäude", "[Chip] Außerhalb, z. B. Gebäude")
