@@ -137,10 +137,11 @@ def run(p, vp, scheme, mobile):
         else:
             check(pg.evaluate("(q=>/linear-gradient/.test(getComputedStyle(document.querySelector(q+' .bgb')).backgroundImage))", sel), f"[{tag}] Skala {nm}: Verlauf")
     # Torte: Muster statt Plaketten
-    pp = pg.evaluate("(()=>{const s=document.querySelector('#out .pie svg');return{pat:s.querySelectorAll('pattern').length,badge:s.querySelectorAll('.bd circle[r=\"18\"]').length,fills:[...s.querySelectorAll('.sg')].map(e=>e.getAttribute('stroke')),cars:s.querySelectorAll('.bd g').length,line:s.querySelectorAll('.bd path[stroke-dasharray],.bd circle[stroke-dasharray]').length}})()")
+    pp = pg.evaluate("(()=>{const s=document.querySelector('#out .pie svg');return{pat:s.querySelectorAll('pattern').length,badge:s.querySelectorAll('.bd circle[r=\"18\"]').length,fills:[...s.querySelectorAll('.sg')].map(e=>e.getAttribute('stroke')),cars:s.querySelectorAll('.sy[data-k=v]').length,line:s.querySelectorAll('.bd path[stroke=\"#f5d547\"],.bd circle[stroke=\"#f5d547\"]').length,park:s.querySelectorAll('.bd path[stroke=\"#fff\"]').length,sym:s.querySelectorAll('.sy').length,side:s.querySelectorAll('use').length}})()")
     check(pp["pat"] == 5 and pp["badge"] == 0, f"[{tag}] Torte: 5 Muster, keine Plaketten ({pp['pat']}/{pp['badge']})")
     check(any(f.startswith("url(#p") for f in pp["fills"]) and any(f.startswith("url(#pv") for f in pp["fills"]), f"[{tag}] Torte: Segmente mit Muster {pp['fills']}")
-    check(pp["cars"] >= 1 and pp["line"] == 1, f"[{tag}] Torte: Straße mit Mittellinie und {pp['cars']} Autos")
+    check(pp["cars"] >= 1 and pp["line"] == 1 and pp["park"] >= 2, f"[{tag}] Torte: Straße mit Mittellinie, Stellplatzmarkierung und {pp['cars']} stehenden Autos")
+    check(pp["sym"] >= 3 and pp["side"] >= 5, f"[{tag}] Torte 2,5D: {pp['sym']} stehende Symbole, Seitenkante aus {pp['side']} Lagen")
     BIRD = """(()=>{const b=document.getElementById('bird');if(!b)return null;const r=b.getBoundingClientRect();return {x:r.x+scrollX,y:r.y+scrollY,width:r.width,height:r.height,fly:b.classList.contains('fly'),vis:getComputedStyle(b).display!=='none'}})()"""
     HIT = """b=>[...document.querySelectorAll('h1,h2,p,label,button,summary,input,select,.kpi,td,th')].filter(e=>{const r=e.getBoundingClientRect();if(!r.width||!r.height||!e.offsetParent)return false;const dt=e.tagName!=='SUMMARY'&&e.closest('details:not([open])');if(dt)return false;
           const ix=Math.min(r.right+scrollX,b.x+b.width)-Math.max(r.left+scrollX,b.x),iy=Math.min(r.bottom+scrollY,b.y+b.height)-Math.max(r.top+scrollY,b.y);return ix>6&&iy>6}).map(e=>e.tagName+':'+(e.textContent||'').trim().slice(0,30))"""
@@ -396,7 +397,37 @@ def leak_test(p):
     check(pg.evaluate("stE.length") == e0, "[Straße Anklicken] Zurück")
     br.close()
 
+def ur_test(p):
+    """Pauls Ablauf (Version 1.75): Straßenwerkzeuge im Modus 'Ganzer Ausschnitt', Fläche ändert den Untersuchungsraum nie."""
+    br = p.chromium.launch(); pg = br.new_page(viewport={"width": 1440, "height": 900}); pg.goto(URL)
+    pg.set_input_files("#fb", PLAN); pg.wait_for_timeout(2500)
+    urp = lambda: pg.evaluate("parseFloat($('#urp').textContent.replace(',','.'))")
+    pg.evaluate("()=>{const b=[];for(let x=0;x<W;x+=6)for(let y=0;y<H*.3;y+=6)b.push([x,y]);stE.push({a:true,b});stV++;summary()}"); pg.wait_for_timeout(500)
+    pg.click("#urA"); pg.wait_for_timeout(400)
+    check(pg.evaluate("UR") == "a", "[Ganzer Ausschnitt] gewählt")
+    u0 = urp()
+    pg.evaluate("setTool('#sDel')"); pg.evaluate("document.querySelector('#ov').scrollIntoView({block:'center'})")
+    box = pg.locator("#ov").bounding_box()
+    for fy in (.6, .65, .7, .75, .8, .85):
+        pg.mouse.move(box["x"] + box["width"] * .1, box["y"] + box["height"] * fy); pg.mouse.down()
+        pg.mouse.move(box["x"] + box["width"] * .9, box["y"] + box["height"] * fy, steps=8); pg.mouse.up(); pg.wait_for_timeout(200)
+    pg.wait_for_timeout(400)
+    check(pg.evaluate("UR") == "s", "[Radierer] schaltet im Modus 'Ganzer Ausschnitt' auf Straße um")
+    check(pg.evaluate("$('#swn').hidden") is False and "umgestellt" in pg.inner_text("#swn"), "[Radierer] Hinweis 'Auf Straße umgestellt'")
+    u1 = urp()
+    check(u1 < u0 - 1, f"[Radierer] Untersuchungsraum sinkt ({u0} → {u1} %)")
+    pg.click("#urA"); pg.wait_for_timeout(300)
+    pg.evaluate("setTool('#sWand')")
+    pg.mouse.click(box["x"] + box["width"] * .5, box["y"] + box["height"] * .5); pg.wait_for_timeout(600)
+    check(pg.evaluate("UR") == "s", "[Anklicken] schaltet im Modus 'Ganzer Ausschnitt' auf Straße um")
+    # Fläche darf den Untersuchungsraum nie verändern
+    u2 = urp()
+    pg.evaluate("()=>{zones.push({t:'v',p:[[0,0],[W*.25,0],[W*.25,H*.25],[0,H*.25]]});buildArea();summary()}"); pg.wait_for_timeout(500)
+    check(abs(urp() - u2) < .05, f"[Fläche] Versiegelt-Polygon ändert den Untersuchungsraum nicht ({u2} → {urp()} %)")
+    br.close()
+
 with sync_playwright() as p:
+    ur_test(p)
     leak_test(p)
 
 sys.exit(1 if fails else 0)
