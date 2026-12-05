@@ -1,0 +1,32 @@
+[
+ {
+  "stil": "A_flach",
+  "anlernfarbe": [
+   122,
+   170,
+   98
+  ],
+  "iou_auto": 0.73,
+  "iou_angelernt": 0.93
+ },
+ {
+  "stil": "C_bunt",
+  "anlernfarbe": [
+   96,
+   156,
+   96
+  ],
+  "iou_auto": 0.49,
+  "iou_angelernt": 0.93
+ },
+ {
+  "stil": "D_transp",
+  "anlernfarbe": [
+   156,
+   189,
+   156
+  ],
+  "iou_auto": 0.6,
+  "iou_angelernt": 0.78
+ }
+]
