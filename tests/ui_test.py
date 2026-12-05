@@ -142,6 +142,8 @@ def run(p, vp, scheme, mobile):
     check(any(f.startswith("url(#p") for f in pp["fills"]) and any(f.startswith("url(#pv") for f in pp["fills"]), f"[{tag}] Torte: Segmente mit Muster {pp['fills']}")
     check(pp["cars"] >= 1 and pp["line"] == 1 and pp["park"] >= 2, f"[{tag}] Torte: Straße mit Mittellinie, Stellplatzmarkierung und {pp['cars']} stehenden Autos")
     check(pp["sym"] >= 3 and pp["side"] >= 5, f"[{tag}] Torte 2,5D: {pp['sym']} stehende Symbole, Seitenkante aus {pp['side']} Lagen")
+    rr = pg.evaluate("(()=>{const r=document.querySelector('#out .pie svg .sg').getBoundingClientRect();return r.height/r.width})()")
+    check(rr >= 0.75, f"[{tag}] Torte: Seitenverhältnis des Rings {rr:.2f} >= 0,75")
     BIRD = """(()=>{const b=document.getElementById('bird');if(!b)return null;const r=b.getBoundingClientRect();return {x:r.x+scrollX,y:r.y+scrollY,width:r.width,height:r.height,fly:b.classList.contains('fly'),vis:getComputedStyle(b).display!=='none'}})()"""
     HIT = """b=>[...document.querySelectorAll('h1,h2,p,label,button,summary,input,select,.kpi,td,th')].filter(e=>{const r=e.getBoundingClientRect();if(!r.width||!r.height||!e.offsetParent)return false;const dt=e.tagName!=='SUMMARY'&&e.closest('details:not([open])');if(dt)return false;
           const ix=Math.min(r.right+scrollX,b.x+b.width)-Math.max(r.left+scrollX,b.x),iy=Math.min(r.bottom+scrollY,b.y+b.height)-Math.max(r.top+scrollY,b.y);return ix>6&&iy>6}).map(e=>e.tagName+':'+(e.textContent||'').trim().slice(0,30))"""

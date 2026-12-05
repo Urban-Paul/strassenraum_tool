@@ -7,7 +7,7 @@ res=[]
 with sync_playwright() as p:
     b=p.chromium.launch(); pg=b.new_page(viewport={"width":1440,"height":950})
     pg.route("**/gc.zgo.at/**", lambda r: r.abort()); pg.goto(U)
-    for f in sorted(glob.glob("plans/*.png")):
+    for f in sorted(glob.glob("plans/"+__import__("os").environ.get("PAT","*")+"[0-9].png")):
         stem=f[:-4]; t=json.load(open(stem+".json"))
         pg.set_input_files("#fb", f); pg.wait_for_timeout(5000)
         W,H=pg.evaluate("[W,H]")

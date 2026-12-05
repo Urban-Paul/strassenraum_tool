@@ -8,6 +8,12 @@ STYLES={
  "C_bunt":    dict(bg=(245,243,238),bld=(232,205,200),bld_ol=(120,100,100),street=(200,200,205),walk=(225,215,190),lawn=(170,210,120),crown=(60,140,70),crown_ol=(30,80,40),fill=True,alpha=200),
  "D_transp":  dict(bg=(255,255,255),bld=(225,225,225),bld_ol=(110,110,110),street=(190,190,190),walk=(215,215,215),lawn=(205,228,180),crown=(90,160,90),crown_ol=(50,100,50),fill=True,alpha=120),
 }
+STYLES.update({
+ "E_schatten": dict(bg=(250,248,244),bld=(220,214,206),bld_ol=(60,60,60),street=(205,203,198),walk=(228,222,210),lawn=(185,215,150),crown=(98,150,80),crown_ol=(40,80,40),fill=True,alpha=255,shadow=True),
+ "F_dunkel":  dict(bg=(40,42,46),bld=(70,72,78),bld_ol=(20,20,20),street=(95,96,100),walk=(120,120,124),lawn=(70,110,60),crown=(110,170,90),crown_ol=(160,210,140),fill=True,alpha=230),
+ "G_textur":  dict(bg=(246,244,240),bld=(232,228,222),bld_ol=(90,90,90),street=(190,188,184),walk=(214,208,196),lawn=(176,206,140),crown=(85,140,75),crown_ol=(50,90,45),fill=True,alpha=255,noise=18),
+ "H_ma28":    dict(bg=(255,255,255),bld=(255,239,191),bld_ol=(80,80,80),street=(224,224,224),walk=(153,153,153),lawn=(190,210,168),crown=None,crown_ol=(0,76,0),fill=False,alpha=255),
+})
 def make(style,seed,out):
     R=random.Random(seed); S=STYLES[style]
     img=Image.new("RGB",(W,H),S["bg"]); d=ImageDraw.Draw(img)
@@ -59,17 +65,23 @@ def make(style,seed,out):
         for _ in range(R.randint(1,3)):
             trees.append((R.randint(x0+60,x1-60),R.randint(y0+60,y1-60),R.randint(20,40)))
     ov=Image.new("RGBA",(W,H),(0,0,0,0)); od=ImageDraw.Draw(ov)
+    if S.get("shadow"):
+        for (x,y,r) in trees: od.ellipse((x-r+0.35*r,y-r+0.35*r,x+r+0.35*r,y+r+0.35*r),fill=(60,60,60,90))
     for (x,y,r) in trees:
         if S["fill"]:
             c=S["crown"]+(S["alpha"],); od.ellipse((x-r,y-r,x+r,y+r),fill=c,outline=S["crown_ol"]+(255,),width=2)
         else:
             od.ellipse((x-r,y-r,x+r,y+r),outline=S["crown_ol"]+(255,),width=2)
         od.ellipse((x-2,y-2,x+2,y+2),fill=(60,60,60,255))
-    img=Image.alpha_composite(img.convert("RGBA"),ov).convert("RGB"); d=ImageDraw.Draw(img)
+    img=Image.alpha_composite(img.convert("RGBA"),ov).convert("RGB")
+    if S.get("noise"):
+        a=np.array(img).astype(np.int16); a+=np.random.RandomState(seed).randint(-S["noise"],S["noise"]+1,a.shape[:2])[...,None]; img=Image.fromarray(np.clip(a,0,255).astype(np.uint8))
+    d=ImageDraw.Draw(img)
     # Beschriftung
     try: f=ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",22)
     except: f=None
-    d.text((60,hy+hw//2-30),"Musterstraße",fill=(80,80,80),font=f); d.text((vx+vw//2-10,60),"Ring",fill=(80,80,80),font=f)
+    tc=(200,200,200) if style=="F_dunkel" else (80,80,80)
+    d.text((60,hy+hw//2-30),"Musterstraße",fill=tc,font=f); d.text((vx+vw//2-10,60),"Ring",fill=tc,font=f)
     img.save(out+".png")
     yy,xx=np.mgrid[0:H,0:W]; cr=np.zeros((H,W),bool)
     for (x,y,r) in trees: cr|=(xx-x)**2+(yy-y)**2<=r*r
