@@ -12,6 +12,7 @@ STYLES.update({
  "E_schatten": dict(bg=(250,248,244),bld=(220,214,206),bld_ol=(60,60,60),street=(205,203,198),walk=(228,222,210),lawn=(185,215,150),crown=(98,150,80),crown_ol=(40,80,40),fill=True,alpha=255,shadow=True),
  "F_dunkel":  dict(bg=(40,42,46),bld=(70,72,78),bld_ol=(20,20,20),street=(95,96,100),walk=(120,120,124),lawn=(70,110,60),crown=(110,170,90),crown_ol=(160,210,140),fill=True,alpha=230),
  "G_textur":  dict(bg=(246,244,240),bld=(232,228,222),bld_ol=(90,90,90),street=(190,188,184),walk=(214,208,196),lawn=(176,206,140),crown=(85,140,75),crown_ol=(50,90,45),fill=True,alpha=255,noise=18),
+ "I_ringrot": dict(bg=(252,252,250),bld=(235,230,225),bld_ol=(90,90,90),street=(215,215,215),walk=(235,235,235),lawn=(230,240,220),crown=None,crown_ol=(200,40,40),fill=False,alpha=255),
  "H_ma28":    dict(bg=(255,255,255),bld=(255,239,191),bld_ol=(80,80,80),street=(224,224,224),walk=(153,153,153),lawn=(190,210,168),crown=None,crown_ol=(0,76,0),fill=False,alpha=255),
 })
 def make(style,seed,out):
