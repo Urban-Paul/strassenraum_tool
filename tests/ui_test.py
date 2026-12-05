@@ -217,6 +217,12 @@ def run(p, vp, scheme, mobile):
     check(pg.evaluate("document.body.classList.contains('adv')"), f"[{tag}] Streifen rechts (Tastatur) wechselt zu Advanced")
     eB = pg.locator("#eB").bounding_box()
     check(pg.locator("#eB").is_visible() and eB["height"] >= vp[1] - 2 and eB["x"] <= 1 and not pg.locator("#eA").is_visible(), f"[{tag}] Advanced: Streifen links, volle Höhe")
+    pg.evaluate("document.querySelector('#area').value=2000"); pg.evaluate("document.querySelector('#as5').open=true"); pg.wait_for_timeout(500)
+    bo = pg.inner_text("#bOut")
+    check("P411" in bo and "B311" in bo and pg.locator("#as5").is_visible(), f"[{tag}] Advanced: Schritt Biotopwert zeigt Codes P411 und B311")
+    pg.click('.bsb[data-k="a"][data-v="2"]'); pg.click('.bsb[data-k="h"][data-v="1"]'); pg.wait_for_timeout(200)
+    check("B323" in pg.inner_text("#bOut"), f"[{tag}] Biotopwert: alt und gebietsfremd gibt B323")
+    pg.evaluate("document.querySelector('#as1').open=true")
     # Karte: Plan fest in der Mitte, Radzoom stufenlos
     pg.evaluate("document.querySelector('#aMap').scrollIntoView({block:'center'})"); pg.wait_for_timeout(500)
     def cen():
