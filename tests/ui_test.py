@@ -262,6 +262,11 @@ def run(p, vp, scheme, mobile):
     check(sh["low"] is None, f"[{tag}] Sonne unter 5°: kein Schatten gerechnet")
     ee = pg.evaluate("""(()=>{const A=__adv,m=.1,ds='2026-06-21';const a=A.shade(15,ds,0,8,m,false,0).f,b=A.shade(15,ds,0,8,m,false,3).f,c=A.shade(15,ds,0,8,m,false,5).f;return {a,b,c}})()""")
     check(ee["a"] is not None and ee["b"] >= ee["a"] - 1e-9 and ee["c"] >= ee["b"] - 1e-9, f"[{tag}] Ellipsoid-Schatten nie kleiner als Scheibe, wächst mit Kronenhöhe ({ee['a']:.3f} ≤ {ee['b']:.3f} ≤ {ee['c']:.3f})")
+    gr = pg.evaluate("""(()=>{const lat0=48.2,lon0=16.37,mpp=.08,rot=30*Math.PI/180,Wd=W,Hd=H,c=Math.cos(rot),s=Math.sin(rot);
+      const fw=P=>{const vx=(P[0]-Wd/2)*mpp,vy=(P[1]-Hd/2)*mpp,x=c*vx-s*vy,y=s*vx+c*vy;return [lat0-y/111132,lon0+x/(111320*Math.cos(lat0*Math.PI/180))]};
+      const P1=[200,300],P2=[900,500],g=__adv.georef(P1,P2,fw(P1),fw(P2));return {g,mpp}})()""")
+    check(abs(gr["g"]["mpp"] / gr["mpp"] - 1) < .02 and abs(gr["g"]["rot"] - 30) < 1 and abs(gr["g"]["lat"] - 48.2) < 2e-4, f"[{tag}] Passpunkte: Maßstab {gr['g']['mpp']:.4f} (0,08), Drehung {gr['g']['rot']:.2f} (30°), Lage")
+    check(pg.locator("#aGp").count() == 1, f"[{tag}] Passpunkt-Knopf vorhanden")
     check(pg.locator("#aK").count() == 1 and pg.locator("#aH").count() == 1, f"[{tag}] Advanced: Baumhöhe und Kronenansatz einstellbar")
     pg.evaluate("__adv.setLoc(48.2082,16.3738)"); pg.evaluate("(()=>{const a=document.getElementById('area');a.value=2300;a.dispatchEvent(new Event('input',{bubbles:true}))})()"); pg.wait_for_timeout(900)
     ao = pg.inner_text("#aOut")
