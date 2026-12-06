@@ -222,6 +222,16 @@ def run(p, vp, scheme, mobile):
     check("P411" in bo and "B311" in bo and pg.locator("#as5").is_visible(), f"[{tag}] Advanced: Schritt Biotopwert zeigt Codes P411 und B311")
     pg.click('.bsb[data-k="a"][data-v="2"]'); pg.click('.bsb[data-k="h"][data-v="1"]'); pg.wait_for_timeout(200)
     check("B323" in pg.inner_text("#bOut"), f"[{tag}] Biotopwert: alt und gebietsfremd gibt B323")
+    n0 = pg.evaluate("circ.length")
+    if n0 >= 2:
+        pg.evaluate("__adv.ATS.clear();__adv.ATS.add(circ[0]);__adv.atDraw()"); pg.wait_for_timeout(150)
+        check("1 Element gewählt" in pg.inner_text("#btn"), f"[{tag}] Biotopwert: Auswahl zeigt 1 Element")
+        pg.click('.bsb[data-k="t"][data-v="1"]'); pg.wait_for_timeout(200)
+        bo = pg.inner_text("#bOut")
+        check("B112" in bo and "B323" in bo and pg.evaluate("circ[0].bt===1&&circ[1].bt===undefined"), f"[{tag}] Biotopwert: Gebüsch nur für gewählten Baum, Rest B323")
+        pg.click("#btx"); pg.wait_for_timeout(100)
+        pg.click('.bsb[data-k="t"][data-v="0"]'); pg.wait_for_timeout(200)
+        check("B112" not in pg.inner_text("#bOut") and pg.evaluate("circ.every(c=>c.bt===undefined)"), f"[{tag}] Biotopwert: ohne Auswahl gilt Wahl für alle")
     pg.evaluate("document.querySelector('#as1').open=true")
     # Karte: Plan fest in der Mitte, Radzoom stufenlos
     pg.evaluate("document.querySelector('#aMap').scrollIntoView({block:'center'})"); pg.wait_for_timeout(500)
