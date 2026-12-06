@@ -51,7 +51,7 @@ def run(p, vp, scheme, mobile):
 
     # Baum: setzen, Zurück, löschen, Zurück
     pg.click('#ptb .tb[data-p="p1"]'); pg.wait_for_timeout(200)
-    check(pg.locator("#sub #bWand").count()==1 and pg.locator("#sub button:visible").count()==1, f"[{tag}] Baum-Untermenü nur Anklicken")
+    check(pg.locator("#sub #bWand").count()==1 and pg.locator("#sub button:visible").count()==2, f"[{tag}] Baum-Untermenü Anklicken und Alle gleichen")
     x, y = pt(pg, .5, .12); pg.mouse.click(x, y); pg.wait_for_timeout(300)
     check(pg.evaluate("circ.length") == n0 + 1, f"[{tag}] Baum setzen")
     check(pg.locator("#tdel").is_visible(), f"[{tag}] Papierkorb am Baum sichtbar")
