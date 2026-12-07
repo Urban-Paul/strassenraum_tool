@@ -35,7 +35,7 @@ def run(p, vp, scheme, mobile):
     # Anleitung 1-2-3: eingeklappt, weich aufklappbar, Zustand wird gemerkt
     check(pg.get_attribute("#howb", "aria-expanded") == "false" and pg.evaluate("document.querySelector('#howp').getBoundingClientRect().height") < 2, f"[{tag}] Anleitung zu Beginn eingeklappt")
     check(pg.inner_text("#howb").strip().startswith("So geht"), f"[{tag}] Anleitung: Zeile 'So geht's'")
-    check("Entwurf laden" in pg.inner_text("#sec1 h2") and "Entwurf oder Plan in der Draufsicht, PDF, PNG oder JPG" in pg.inner_text("label.req"), f"[{tag}] Schritt 1 heisst 'Entwurf laden', Hinweis am Knopf")
+    check("Entwurf laden" in pg.inner_text("#sec1 h2") and "Vorentwürfe in der Draufsicht, PDF, PNG oder JPG" in pg.inner_text("label.req"), f"[{tag}] Schritt 1 heisst 'Entwurf laden', Hinweis am Knopf")
     check("beta" in pg.inner_text("#mB").lower() and "alpha" in pg.inner_text("#mA").lower() and "Alpha" in pg.get_attribute("#eA", "aria-label") and "Beta" in pg.get_attribute("#eB", "aria-label"), f"[{tag}] Kennzeichen: Basic Beta, Advanced Alpha")
     pg.click("#howb"); pg.wait_for_timeout(700)
     check(pg.get_attribute("#howb", "aria-expanded") == "true" and pg.evaluate("document.querySelector('#howp').getBoundingClientRect().height") > 20, f"[{tag}] Anleitung klappt auf")
@@ -371,9 +371,9 @@ def run(p, vp, scheme, mobile):
     check("Prozentpunkte" in rp["fazit"] and rp["sym"] == 1, f"[{tag}] Bericht: fazit mit Zielwert, Stadtsymbol ({rp['fazit'][:60]})")
     pg.emulate_media(media="screen")
     # Vergleich: zwei Pläne, Small Multiples, Bericht mit Vergleichsseite (zwei Seiten)
+    # Plan A läuft live mit, „Stand festhalten“ friert den Ausgangsstand als B ein, danach ändert sich A
     pg.click("#cadd"); pg.wait_for_timeout(300)
-    pg.click('#ptb .tb[data-p="p1"]'); pg.mouse.click(*pt(pg, .6, .1)); pg.wait_for_timeout(300)
-    pg.click("#cadd"); pg.wait_for_timeout(400)
+    pg.click('#ptb .tb[data-p="p1"]'); pg.mouse.click(*pt(pg, .6, .1)); pg.wait_for_timeout(700)
     check(pg.evaluate("document.querySelectorAll('#ctab .cmr .bg').length")==6, f"[{tag}] Small Multiples: 3 Kennwerte x 2 Pläne")
     pg.evaluate("CL.forEach(c=>c.a=0);cRender()")
     check(pg.evaluate("![...document.querySelectorAll('#ctab th')].some(t=>/ m²$/.test(t.textContent))"), f"[{tag}] Bilanz in m² nur mit Strassenfläche (hier ohne: keine Zeilen)")

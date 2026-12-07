@@ -541,7 +541,15 @@ input[type=number],select,input[type=text],input[type=date]{border-radius:6px}
 /* Advanced: Plan und Schatten liegen über den Kartenkacheln (Kacheln haben z-index = Zoomstufe) */
 .adv-map #aPl,.adv-map #aSh{z-index:30}
 
-/* ---- Version 1.95 ---- */ @media (max-width:520px){.msf{position:static!important;margin-top:8px;flex-wrap:wrap;font-size:13px;box-shadow:none;border:1px solid var(--line)}.msf input{width:64px}.msf button.pri{padding:0 10px}} .msw{display:block;color:var(--measure,#c2410c);font-weight:600} @media (max-width:520px){.ptb{grid-template-columns:repeat(4,1fr)!important;row-gap:4px}.ptb .sep{display:none!important}.ptb .tgp>.tb{grid-row:auto!important}.ptb .tb{font-size:10.5px!important;letter-spacing:0}}
+/* ---- Version 1.95 ---- */ .cmd{margin-top:10px}.cmd summary{cursor:pointer;font-size:14px;color:var(--ink2)} .plst{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;align-items:center}.plst[hidden]{display:none}
+.plw{display:inline-flex;align-items:stretch;border:1px solid var(--line);border-radius:999px;background:var(--sheet);overflow:hidden}
+.plw.on{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.plc,.plx{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:40px;font-size:14px}
+.plc{padding:0 6px 0 14px}.plc b{font-weight:700}.pln{max-width:16ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.plv{font-variant-numeric:tabular-nums;opacity:.75}
+.plx{padding:0 12px 0 6px;font-size:18px;opacity:.6}.plx:hover{opacity:1}
+.plc:focus-visible,.plx:focus-visible,.pla:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.pla{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px dashed var(--line2,var(--line));border-radius:999px;cursor:pointer;font-size:14px}
+@media (max-width:520px){.pln{display:none}} @media (max-width:520px){.msf{position:static!important;margin-top:8px;flex-wrap:wrap;font-size:13px;box-shadow:none;border:1px solid var(--line)}.msf input{width:64px}.msf button.pri{padding:0 10px}} .msw{display:block;color:var(--measure,#c2410c);font-weight:600} @media (max-width:520px){.ptb{grid-template-columns:repeat(4,1fr)!important;row-gap:4px}.ptb .sep{display:none!important}.ptb .tgp>.tb{grid-row:auto!important}.ptb .tb{font-size:10.5px!important;letter-spacing:0}}
 #gebw{display:flex!important;flex-wrap:wrap;align-items:center;gap:8px 12px}#gebw[hidden]{display:none!important}
 .gbb{display:inline-flex;gap:6px;flex-wrap:wrap}.gbb button{height:30px;padding:0 12px;font-size:13.5px;background:var(--sheet);color:var(--ink)}.gbb button:hover{background:var(--paper)}
 .cw .msf{position:absolute;z-index:6;display:flex;align-items:center;gap:6px;padding:8px 8px 8px 12px;border-radius:10px;background:var(--sheet);box-shadow:0 2px 6px rgba(0,0,0,.18),0 12px 30px -12px rgba(0,0,0,.35);font-size:14px}
@@ -555,11 +563,11 @@ input[type=number],select,input[type=text],input[type=date]{border-radius:6px}
 <div class="hero" id="hero">
 <div class="hero-head">
 <h1>Wie zukunftsfähig ist der Strassenraum?</h1>
-<p class="sub"><b>GIS-Funktionen unkompliziert:</b> Entwurfsplan in der Draufsicht laden. Das Tool berechnet Kronendeckungsgrad, Versiegelung und Grünflächen des Strassenraums und vergleicht sie mit den Zielwerten von Wien und Zürich.</p>
+<p class="sub"><b>Für Strassen, in denen Leben stattfindet.</b> Vorentwürfe laden und vergleichen: Baumkronen, Versiegelung und Regenwasser, gemessen an den Zielwerten von Wien und Zürich.</p>
 <p class="sub subA">Plan verorten, Schatten der Baumkronen am Stichtag.</p>
-<div class="hero-cta noprint"><label for="fb" class="btn-load" id="heroLoad">Entwurf laden</label><div class="howw noprint" id="howw"><button type="button" class="howb" id="howb" aria-expanded="false" aria-controls="howp"><span>So geht’s</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div></div>
-<p class="hero-note noprint">PDF, PNG oder JPG, in der Draufsicht. Der Plan bleibt im Browser.</p>
-<div class="howp" id="howp" aria-hidden="true"><div class="howi"><div class="flow"><div><i>1</i><span><b>Entwurf laden</b> (Entwurf, Plangrundlage oder Masterplan).</span></div><div><i>2</i><span><b>Selbst nachprüfen</b>, ob Bäume, Strasse und Flächen richtig erkannt wurden. Falls nicht, mit einem Klick korrigieren. Mit „Massstab“ gibt es die Werte in m².</span></div><div><i>3</i><span>Als Variante speichern, dann <b>den nächsten Plan laden</b>. Die Ergebnisse zeigen, was sich ändert.</span></div></div></div></div>
+<div class="hero-cta noprint"><label for="fb" class="btn-load" id="heroLoad">Entwürfe laden</label><div class="howw noprint" id="howw"><button type="button" class="howb" id="howb" aria-expanded="false" aria-controls="howp"><span>So geht’s</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div></div>
+<p class="hero-note noprint">Bis zu vier Pläne auf einmal, PDF, PNG oder JPG. Die Pläne bleiben im Browser.</p>
+<div class="howp" id="howp" aria-hidden="true"><div class="howi"><div class="flow"><div><i>1</i><span><b>Vorentwürfe laden</b>, bis zu vier auf einmal.</span></div><div><i>2</i><span><b>Selbst nachprüfen</b>, ob Bäume, Strasse und Flächen richtig erkannt wurden. Falls nicht, mit einem Klick korrigieren. Mit „Massstab“ gibt es die Werte in m².</span></div><div><i>3</i><span><b>Vergleichen</b>: Die Tabelle entsteht von selbst. Korrekturen merkt sich das Tool je Plan.</span></div></div></div></div>
 </div>
 <figure class="band noprint" id="band"><svg id="hs" role="img" aria-label="Beispielstrasse in der Draufsicht"></svg></figure>
 <div class="specs noprint" id="strip">
@@ -570,11 +578,11 @@ input[type=number],select,input[type=text],input[type=date]{border-radius:6px}
 <div class="ctl noprint"><div class="seg" role="group" aria-label="Zustand"><button type="button" id="hmH" aria-pressed="false">Heute</button><button type="button" id="hmE" aria-pressed="true">Entwurf</button></div>
 <div class="agw"><label class="agl" for="hage"><span>Alter der neuen Bäume</span><b id="hagev">40 Jahre</b></label><input type="range" id="hage" min="0" max="40" step="1" value="40"></div>
 <button type="button" class="rpl" id="hplay" aria-label="Noch einmal abspielen" title="Noch einmal abspielen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg></button></div>
-<p class="cap noprint">Beispielstrasse, 120 × 20 m, gezeichnet. Alle Werte sind aus der Zeichnung berechnet. Wien bewertet die Überschirmung an etwa 40 Jahre alten Bäumen, Zürich will auf Strassenparzellen bis 2050 von 12,5 auf 25 % kommen.</p>
+<p class="cap noprint">Beispielstrasse, 120 × 20 m, Werte aus der Zeichnung. Wien misst die Kronen an rund 40 Jahre alten Bäumen.</p>
 </div>
 
 <section id="sec1"><div class="sh"><i>1</i><h2>Entwurf laden</h2></div>
-<div class="files"><label class="req"><b>Entwurf <em class="tag t1">Pflicht</em></b>Entwurf oder Plan in der Draufsicht, PDF, PNG oder JPG<input type="file" id="fb" accept="image/*,application/pdf,.pdf" class="fi"><span class="fbtn" aria-hidden="true">Entwurf auswählen</span> <span class="fname mu" id="fbn">Keine Datei gewählt</span></label>
+<div class="files"><label class="req"><b>Entwurf <em class="tag t1">Pflicht</em></b>Ein oder mehrere Vorentwürfe in der Draufsicht, PDF, PNG oder JPG<input type="file" id="fb" multiple accept="image/*,application/pdf,.pdf" class="fi"><span class="fbtn" aria-hidden="true">Pläne auswählen</span> <span class="fname mu" id="fbn">Keine Datei gewählt</span></label>
 </div>
 <button id="ex" type="button" hidden>Beispielplan</button>
 <details class="adv"><summary>Weitere Angaben (optional)</summary><div class="files"><label class="opt"><b>Strassenfläche in m²</b>Für Flächenangaben in m². Einfacher: am Plan „Massstab“ wählen<input type="number" id="area" min="0" step="1" placeholder="z. B. 2296"></label></div></details><input type="file" id="fk" accept="image/*" hidden><span id="fkn" hidden></span></section>
@@ -621,7 +629,7 @@ input[type=number],select,input[type=text],input[type=date]{border-radius:6px}
 <div class="card"><h3><span class="ic" data-ic="l"></span>Lärmpegel</h3><div id="k3" class="sumv"></div><details class="dd"><summary>Details, Annahmen und Quellen</summary><p class="pr">Mass: Tempo, Belag und Verkehrsmenge des Kfz-Verkehrs. Hier lassen sich Variante A und dieser Plan einstellen.</p><div id="c3b"></div><div class="inp"><label for="v0">Tempo Variante A</label><select id="v0"><option value="50">50 km/h</option><option value="40">40 km/h (interpoliert)</option><option value="30">30 km/h</option><option value="20">20 km/h (Begegnungszone, Spannweite)</option><option value="5">Schritttempo (Wohnstrasse, Fussgängerzone)</option></select><label for="v1">Tempo dieser Plan</label><select id="v1"><option value="50" selected>50 km/h</option><option value="40">40 km/h (interpoliert)</option><option value="30">30 km/h</option><option value="20">20 km/h (Begegnungszone, Spannweite)</option><option value="5">Schritttempo (Wohnstrasse, Fussgängerzone)</option></select><label for="b0">Belag Variante A</label><select id="b0"><option value="k">konventionell</option><option value="l">lärmarm</option></select><label for="b1">Belag dieser Plan</label><select id="b1"><option value="k">konventionell</option><option value="l">lärmarm</option></select><label for="q1">Kfz-Verkehr dieser Plan, in % der heutigen Menge<br><span class="mu" style="font-size:12px">100 % = gleich viel wie heute, 50 % = halb so viel (z. B. weniger Durchgangsverkehr), 150 % = anderthalb mal so viel. Eine Schätzung genügt.</span></label><input type="number" id="q1" min="1" max="500" value="100"></div>
 <div class="gt">Nicht berücksichtigt, bitte prüfen</div><ul class="cl"><li><input type="checkbox">Verkehrsfrequenz, Spitzenzeiten, Schwerverkehr</li><li><input type="checkbox">Andere Quellen (Gewerbe, Gastronomie, Bahn)</li><li><input type="checkbox">Reflexion an Fassaden, Abschirmung</li><li><input type="checkbox">Klangqualität (Wasser, Vegetation, Ruhezonen)</li></ul><p class="src">Quellen: <a href="https://www.bafu.admin.ch/de/geschwindigkeitsreduktion" target="_blank" rel="noopener">BAFU, Geschwindigkeitsreduktion</a> · <a href="https://www.bafu.admin.ch/de/leise-strassen" target="_blank" rel="noopener">BAFU, Leise Strassen</a> · <a href="https://www.cerclebruit.ch/studies/vreduktion/2019_T30_auf_HVS.pdf" target="_blank" rel="noopener">Cercle Bruit, Tempo 30 (2019)</a> · <a href="https://www.cerclebruit.ch/studies/vreduktion/0708_1_1_VSS_2012_214_Beurt_Laermwirkung_T30.pdf" target="_blank" rel="noopener">VSS 2012, Lärmwirkung Tempo 30</a></p></details></div>
 <div class="card"><h3><span class="ic" data-ic="o"></span>Artenvielfalt und Habitate</h3><div id="k4" class="sumv"></div><details class="dd"><summary>Details, Annahmen und Quellen</summary><p class="pr">Mass: Biotopflächenfaktor am Boden. 0 = komplett versiegelt, 1 = komplett begrünt mit Bodenanschluss</p><div id="c4b"></div><div class="sp"><div class="gt">Was ist wichtig für zwei typische Zielarten?</div><div class="spt" role="group" aria-label="Zielart wählen"><button class="spb on" data-sp="a"><span class="ic" data-ic="a"></span>Amsel</button><button class="spb" data-sp="i"><span class="ic" data-ic="i"></span>Igel</button></div><div class="spc"><div class="spx on" data-sp="a"><ul class="cl"><li><input type="checkbox">Bäume oder dichte Sträucher und Hecken zum Nisten, mit Sichtschutz</li><li><input type="checkbox">Unbefestigter Boden mit Rasen oder Laub, um Regenwürmer und Insekten zu finden</li><li><input type="checkbox">Beerensträucher für Herbst und Winter</li></ul></div><div class="spx" data-sp="i"><ul class="cl"><li><input type="checkbox">Dichte Sträucher, Laub- und Reisighaufen als Versteck und Nistplatz</li><li><input type="checkbox">Durchgänge in Zäunen und Mauern, mindestens 10 × 10 cm</li><li><input type="checkbox">Unversiegelter Boden mit Insekten, Schnecken und Regenwürmern</li></ul></div></div><p class="src">Quellen: <a href="https://www.waldwissen.net/de/lebensraum-wald/tiere-im-wald/voegel/die-amsel-vom-wald-in-die-stadt" target="_blank" rel="noopener">Waldwissen, Amsel</a> · <a href="https://www.nabu.de/tiere-und-pflanzen/voegel/portraets/amsel/" target="_blank" rel="noopener">NABU, Amsel</a> · <a href="https://www.nabu.de/aktiv-werden/naturnah-gaertnern/tiere-im-garten/den-garten-igelfreundlich-gestalten" target="_blank" rel="noopener">NABU, Igel</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10417487" target="_blank" rel="noopener">Nistplätze des Igels</a></p></div><div class="gt">Nicht berücksichtigt, bitte prüfen</div><ul class="cl"><li><input type="checkbox">Räumliche Distanz zu Biotopen, Vernetzung im Umfeld</li><li><input type="checkbox">Standortgerechte, heimische Pflanzenwahl, Strukturvielfalt</li><li><input type="checkbox">Barrieren, Lichtverschmutzung</li></ul><p class="src">Quellen: <a href="https://www.berlin.de/sen/uvk/_assets/natur-gruen/landschaftsplanung/bff-biotopflaechenfaktor/bff-muster_textliche-festsetzungen.pdf" target="_blank" rel="noopener">Berlin, Biotopflächenfaktor, Anrechnungsfaktoren</a></p></details></div>
-</div><div class="cmpl" id="cmpl"><div class="sh2">Varianten vergleichen</div><p class="mu noprint">Plan speichern, nächsten Plan laden und wieder speichern. Bis zu 4 Varianten, die erste ist der Bezug für alle Differenzen.</p><div class="tg noprint"><button id="cadd" class="pri" type="button">Variante speichern</button><button id="cclr" type="button">Alle Varianten löschen</button><button id="ccopy" type="button" hidden>Tabelle kopieren</button></div><p id="cstat" class="mu noprint" role="status"></p><div id="ctab"></div></div></div></div></div></section>
+</div><div class="cmpl" id="cmpl"><div class="sh2">Varianten vergleichen</div><p class="mu noprint">Jeder geladene Plan kommt hier hinein, A ist der Bezug.</p><div class="tg noprint"><button id="cadd" type="button" title="Aktuellen Stand als eigene Variante festhalten, dann am Plan weiterarbeiten">Stand festhalten</button><button id="cclr" type="button">Vergleich leeren</button><button id="ccopy" type="button" hidden>Tabelle kopieren</button></div><p id="cstat" class="mu noprint" role="status"></p><div id="ctab"></div></div></div></div></div></section>
 
 
 <section id="adv" class="noprint" aria-label="Advanced"><div class="sh"><i>A</i><h2>Advanced: Ort, Sonne und Schatten</h2></div>
@@ -755,7 +763,7 @@ T.forEach(p=>{g.fillStyle="#2f8f4e";g.beginPath();g.arc(p[0],p[1],34,0,7);g.fill
 return c.toDataURL("image/png")}
 $("#ex").onclick=()=>{const i=new Image();i.onerror=()=>{$("#out").textContent="Beispielplan konnte nicht erzeugt werden."};i.onload=()=>{try{$("#fbn").textContent="Beispielplan";im.b=i;im.k=null;init();recompute();runDet();setTimeout(()=>{try{circ=EXT.map(p=>({x:p[0],y:p[1],r:34,man:true}));areas=[[[0,120],[W,120],[W,440],[0,440]]];sel=null;buildArea();summary();draw();drawOv()}catch(e){$("#out").textContent="Fehler: "+e.message}},1200)}catch(e){$("#out").textContent="Fehler: "+e.message}};i.src=exampleImage()};
 document.querySelectorAll("input.fi").forEach(e=>e.addEventListener("change",()=>{const n=$("#"+e.id+"n");if(n)n.textContent=e.files[0]?e.files[0].name:"Keine Datei gewählt"}));
-const VER="2.03";
+const VER="2.04";
 function repImg(){const sv={view,stTab,TXM,sel};view=null;stTab=true;TXM=null;sel=null;let u="";try{draw();const c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");x.drawImage($("#cv"),0,0);x.drawImage($("#ov"),0,0);u=c.toDataURL("image/jpeg",.88)}finally{view=sv.view;stTab=sv.stTab;TXM=sv.TXM;sel=sv.sel;draw()}return u}
 const citySym=k=>k[0]==="w"?'<svg class="csy" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#fff" stroke="#c9d1cc"/><path d="M1 20a19 19 0 0 1 38 0z" fill="#d52b1e"/></svg>':'<svg class="csy" viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="zc3"><circle cx="20" cy="20" r="19"/></clipPath></defs><circle cx="20" cy="20" r="19" fill="#fff" stroke="#c9d1cc"/><path d="M0 40L40 0V40z" fill="#0f5fb8" clip-path="url(#zc3)"/></svg>';
 function fillReport(){const R=$("#rep"),m=metrics();if(!m){R.innerHTML='<div class="rp"><p>Kein Plan ausgewertet.</p></div>';return}
@@ -928,7 +936,7 @@ const tx=TXM&&$("#txo").checked?TXM:null;for(let p=0;p<n;p++){if(am&&!am[p])cont
 if(view==="street"||view==="h")view=null;SMASK=SM;CMASK=CK;draw();if(!A){$("#out").textContent="Keine Fläche erkannt. Bitte Hintergrund zuordnen.";return}
 const tot=+$("#area").value||0,uns=S.s+S.r+S.u,fm=q=>(100*q/A).toFixed(1).replace(".",",")+" %",f=q=>{const p=100*q/A;return `<div class="num">${fm(q)}</div><div class="num mu">${tot?Math.round(p*tot/100)+" m²":""}</div><div class="bar"><i style="width:${Math.min(100,p)}%"></i></div>`};
 const ucv=+$("#uc").value,und=crown?0:K-Kz,sealT=S.v+(1-ucv)*und,unsT=uns+ucv*und,rows=[["Versiegelt, mit Boden unter den Kronen",sealT],["Unversiegelt (Rasen, Beete, Boden)",unsT]];
-LAST={A,K,Kz,Kzs,S:{...S},crown:!!crown,tot,P:{k:PK,...PD}};{const e=$("#stp"),pc=x=>(100*x).toFixed(1).replace(".",",")+" %";{const u=$("#urp");if(u)u.textContent=pc(A/n);const hh=$("#urh"),h2=$("#urh2");if(hh)hh.hidden=!(A/n>.75);if(h2)h2.hidden=!(A/n>.75)}[["v",PD.v/A],["s",PD.s/A],["r",PD.r/A],["u",PD.u/A],["b",PK/A]].forEach(([k,v])=>{const q=document.querySelector(`#vchips small[data-k="${k}"]`);if(q)q.textContent=pc(v)})}$("#live").innerHTML=`Kronendeckungsgrad <b>${fm(K)}</b> · Versiegelt mit Boden unter Kronen <b>${fm(sealT)}</b>`;$("#out").className="";$("#out").innerHTML=`<div class="kpi"><div class="kl">Kronendeckungsgrad · ${UR==="a"?"Ganzer Ausschnitt":"Strassenraum"}</div><div class="kv">${fm(K)}</div><div class="ks">${BASE?`Variante A ${pp(BASE.m.ue)} · Änderung ${(K/A-BASE.m.ue)>=0?"+":"−"}${pf(Math.abs(K/A-BASE.m.ue)*100)} Prozentpunkte<br>`:""}Anteil ${UR==="a"?"des Ausschnitts (alle Freiflächen)":"der Strasse"}, der von Baumkronen überdeckt wird${tot?" · "+Math.round(100*K/A*tot/100)+" m²":""}</div></div>${pieHTML({k:PK,...PD},A,tot)}<details class="how"><summary>So wird gerechnet</summary><p class="mu">Strasse = Fahrbahn und Gehsteige. Innenhöfe, Gebäude und Privatgrün zählen nicht. Kronendeckungsgrad = Fläche der Baumkronen auf der Strasse ÷ Strassenfläche. Die Fläche unter den Kronen gehört zur Strasse.</p></details>`+(S["-"]/A>0.02?`<p class="warn">${fm(S["-"])} der Fläche sind keiner Kategorie zugeordnet. Bitte Farben zuordnen.</p>`:"")+(!crown&&!circ.length&&!K?`<p class="mu">Keine Baumkronen erkannt. Bäume können von Hand gesetzt werden.</p>`:"");evalDims()}
+LAST={A,K,Kz,Kzs,S:{...S},crown:!!crown,tot,P:{k:PK,...PD}};{const e=$("#stp"),pc=x=>(100*x).toFixed(1).replace(".",",")+" %";{const u=$("#urp");if(u)u.textContent=pc(A/n);const hh=$("#urh"),h2=$("#urh2");if(hh)hh.hidden=!(A/n>.75);if(h2)h2.hidden=!(A/n>.75)}[["v",PD.v/A],["s",PD.s/A],["r",PD.r/A],["u",PD.u/A],["b",PK/A]].forEach(([k,v])=>{const q=document.querySelector(`#vchips small[data-k="${k}"]`);if(q)q.textContent=pc(v)})}$("#live").innerHTML=`Kronendeckungsgrad <b>${fm(K)}</b> · Versiegelt mit Boden unter Kronen <b>${fm(sealT)}</b>`;$("#out").className="";$("#out").innerHTML=`<div class="kpi"><div class="kl">Kronendeckungsgrad · ${UR==="a"?"Ganzer Ausschnitt":"Strassenraum"}</div><div class="kv">${fm(K)}</div><div class="ks">${BASE?`Variante A ${pp(BASE.m.ue)} · Änderung ${(K/A-BASE.m.ue)>=0?"+":"−"}${pf(Math.abs(K/A-BASE.m.ue)*100)} Prozentpunkte`:""}${tot?(BASE?" · ":"")+Math.round(100*K/A*tot/100).toLocaleString("de-DE")+" m² Kronenfläche":""}</div></div>${pieHTML({k:PK,...PD},A,tot)}<details class="how"><summary>So wird gerechnet</summary><p class="mu">Strasse = Fahrbahn und Gehsteige. Innenhöfe, Gebäude und Privatgrün zählen nicht. Kronendeckungsgrad = Fläche der Baumkronen auf der Strasse ÷ Strassenfläche. Die Fläche unter den Kronen gehört zur Strasse.</p></details>`+(S["-"]/A>0.02?`<p class="warn">${fm(S["-"])} der Fläche sind keiner Kategorie zugeordnet. Bitte Farben zuordnen.</p>`:"")+(!crown&&!circ.length&&!K?`<p class="mu">Keine Baumkronen erkannt. Bäume können von Hand gesetzt werden.</p>`:"");evalDims()}
 function urInt(){return !!(areas.length||stE.length||bx||PS||PL)}
 function urUpd(){const ok=urInt();if(!ok&&UR==="a")UR="s";const a=UR==="a";{const b=$("#urA");b.disabled=!ok;b.title=ok?"":"Erst Strasse einzeichnen oder Ausschnitt wählen"}$("#urS").setAttribute("aria-pressed",String(!a));$("#urA").setAttribute("aria-pressed",String(a));const w=$("#urw");if(w)w.hidden=!(a&&["wsb","wss","wga","zp"].includes($("#tz").value))}
 {const _s=summary;summary=function(){if(!urInt()&&UR==="a")UR="s";_s();urUpd()}}
@@ -1117,25 +1125,25 @@ const cmLab=c=>`<span class="cmn" data-id="${c.k}" title="${esc(c.n)} (Klick zum
 function cmpMulti(){const mets=[["Mikroklima-Anpassung","Kronendeckung",c=>c.m.ue*100,c=>c.z?c.z[1]:null,v=>pf(v)+" %","PP"],["Regen","Liter von 100 Litern Regen in den Kanal",c=>c.m.psi*100,()=>null,v=>pf(v,0)+" l","l"],["Artenvielfalt und Habitate","Biotopflächenfaktor",c=>c.m.bff*100,()=>null,v=>pf(v/100,2),"BFF"]];
 const dl=(v,b,u)=>{const d=v-b;if(Math.abs(d)<.05)return"";const x=u==="BFF"?pf(Math.abs(d)/100,2):pf(Math.abs(d),u==="l"?0:1);return` <small class="cd">${d>0?"+":"−"}${x} ${u==="BFF"?"":u}</small>`};
 return `<div class="cmv"><div class="sh2">Kennwerte im Vergleich</div>`+mets.map(([t,u,gv,gt,fm,un],mi)=>{let mx;if(mi===0){const T=Math.max(0,...CL.map(c=>gt(c)||0)),V=Math.max(...CL.map(c=>gv(c)));mx=Math.max(40,Math.ceil(T/10)*10,Math.ceil(V/10)*10)}else mx=100;
-return `<div class="cmg"><div class="cmh"><b>${t}</b><span class="mu">${u}, ${mi===1?"0 = alles versickert, 100 = alles im Kanal":"Skala "+(mi===2?"0 bis 1,0":"0 bis "+mx+" %")}</span></div>`+CL.map((c,j)=>{const v=gv(c),tg=gt(c);return `<div class="cmr">${cmLab(c)}${mb(v,mx,{tgt:tg,rev:mi===1,a:"Plan "+c.k+": "+fm(v)+(tg!=null?", Zielwert "+Math.round(tg)+" %":"")})}<b>${fm(v)}${j?dl(v,gv(CL[0]),un):""}</b></div>`}).join("")+`</div>`}).join("")+`<p class="mu">Je Kennwert gleiche Skala wie in den Ergebniskarten. Die orange Marke zeigt den Zielwert des jeweiligen Plans.</p></div>`}
+return `<div class="cmg"><div class="cmh"><b>${t}</b><span class="mu">${u}, ${mi===1?"0 = alles versickert, 100 = alles im Kanal":"Skala "+(mi===2?"0 bis 1,0":"0 bis "+mx+" %")}</span></div>`+CL.map((c,j)=>{const v=gv(c),tg=gt(c);return `<div class="cmr">${cmLab(c)}${mb(v,mx,{tgt:tg,rev:mi===1,a:"Plan "+c.k+": "+fm(v)+(tg!=null?", Zielwert "+Math.round(tg)+" %":"")})}<b>${fm(v)}${j?dl(v,gv(CL[0]),un):""}</b></div>`}).join("")+`</div>`}).join("")+`</div>`}
 function cRender(){const e=$("#ctab");if(!CL.length){e.innerHTML="";return}
 const dl=(v,b)=>b===v?"":` <small class="cd">${v>b?"+":"−"}${pf(Math.abs(v-b)*100)} PP</small>`;
 const row=(l,f)=>`<tr><th scope="row">${l}</th>${CL.map((c,i)=>`<td>${f(c,i)}</td>`).join("")}</tr>`;
 const b=CL[0];
-e.innerHTML=(CL.length>1?cmpMulti():"")+`<div class="ctw"><table class="ctb"><thead><tr><th></th>${CL.map((c,i)=>`<th scope="col">${cmLab(c)}${i===0?" <small>(Bezug)</small>":""}<br><button type="button" class="cx noprint" data-i="${i}" aria-label="Plan ${c.k} entfernen">entfernen</button></th>`).join("")}</tr></thead><tbody>`+
+e.innerHTML=(CL.length>1?cmpMulti():"")+`<div class="ctw"><table class="ctb"><thead><tr><th></th>${CL.map((c,i)=>`<th scope="col">${cmLab(c)}${i===0?" <small>(Bezug)</small>":""}${c.pk?"":`<br><button type="button" class="cx noprint" data-i="${i}" aria-label="Variante ${c.k} entfernen">entfernen</button>`}</th>`).join("")}</tr></thead><tbody>`+
 row("Überschirmung",(c,i)=>pp(c.m.ue)+(i?dl(c.m.ue,b.m.ue):""))+row("Begrünung",(c,i)=>pp(c.m.beg)+(i?dl(c.m.beg,b.m.beg):""))+row("Versiegelung inkl. Boden unter Kronen",(c,i)=>pp(c.m.vers)+(i?dl(c.m.vers,b.m.vers):""))+
 (CL.length>1&&CL.every(c=>c.a>0)?[["Krone m²","ue"],["Versiegelt m²","vers"],["Grün m²","beg"]].map(([l,k])=>row(l,(c,i)=>{const q=Math.round(c.m[k]*c.a),d=q-Math.round(b.m[k]*b.a);return q.toLocaleString("de-DE")+(i&&d?` <small class="cd">${d>0?"+":"−"}${Math.abs(d).toLocaleString("de-DE")} m²</small>`:"")})).join(""):"")+
-row("Zielwert",c=>c.z?esc(c.z[0])+": Überschirmung "+c.z[1]+" %"+(c.z[2]!=null?", Begrünung "+c.z[2]+" %":""):"keiner")+
+(new Set(CL.map(c=>JSON.stringify(c.z))).size>1?row("Zielwert",c=>c.z?esc(c.z[0])+": Überschirmung "+c.z[1]+" %"+(c.z[2]!=null?", Begrünung "+c.z[2]+" %":""):"keiner"):"")+
 row("Untersuchungsraum",c=>c.fl||(c.ex?"Ausschnitt":"ganzer Plan"))+
-`</tbody></table></div><ul class="ckey">${CL.map(c=>`<li><i class="cmk">${c.k}</i><span>${esc(c.n)}${c.nm?" ("+esc(c.nm)+")":""}</span></li>`).join("")}</ul><p class="mu">Differenzen in Prozentpunkten (PP) zu Variante A${CL.length>1&&CL.every(c=>c.a>0)?", Flächen in m² aus der Strassenfläche je Plan":""}. Alle Werte sind Näherungen aus dem Planbild, automatisch erkannt und nicht gegen GIS-Messungen geprüft. Stand der Auswertung: ${esc(CL[CL.length-1].d)}.</p>`;
-e.querySelectorAll(".cx").forEach(x=>x.onclick=()=>{CL.splice(+x.dataset.i,1);cRender()});
+`</tbody></table></div><details class="cmd"><summary>Hinweise</summary><ul class="ckey">${CL.map(c=>`<li><i class="cmk">${c.k}</i><span>${esc(c.n)}${c.nm?" ("+esc(c.nm)+")":""}</span></li>`).join("")}</ul><p class="mu">Differenzen in Prozentpunkten (PP) zu Variante A${CL.length>1&&CL.every(c=>c.a>0)?", Flächen in m² aus der Strassenfläche je Plan":""}. Alle Werte sind Näherungen aus dem Planbild, automatisch erkannt und nicht gegen GIS-Messungen geprüft. Stand der Auswertung: ${esc(CL[CL.length-1].d)}. Skalen wie in den Ergebniskarten, die orange Marke zeigt den Zielwert.</p></details>`;
+e.querySelectorAll(".cx").forEach(x=>x.onclick=()=>{const c=CL[+x.dataset.i];if(c&&c.pk&&window.plDelK){window.plDelK(c.k);return}CL.splice(+x.dataset.i,1);cRender()});
 e.querySelectorAll(".cmn").forEach(x=>x.onclick=()=>{if(x.querySelector("input"))return;const c=CL.find(q=>q.k===x.dataset.id),inp=document.createElement("input");inp.value=cmShort(c);inp.maxLength=30;inp.setAttribute("aria-label","Planname");x.querySelector("em").replaceWith(inp);inp.focus();inp.select();let dn=0;const ok=()=>{if(dn)return;dn=1;const v=inp.value.trim();c.nm=v&&v!==cmShort({...c,nm:""})?v:"";cRender()};inp.onblur=ok;inp.onkeydown=ev=>{if(ev.key==="Enter")ok();if(ev.key==="Escape"){dn=1;cRender()}ev.stopPropagation()};inp.onclick=ev=>ev.stopPropagation()})}
 $("#cadd").onclick=()=>{const m=metrics();if(!m||!LAST){$("#cstat").textContent="Bitte zuerst einen Plan laden und auswerten.";return}if(CL.length>=4){$("#cstat").textContent="Es sind höchstens 4 Varianten möglich. Bitte eine entfernen.";return}
 let n=($("#fbn").textContent||"").replace(/^Keine Datei gewählt$/,"Plan ")||"Plan";const base=n;let k=2;while(CL.some(c=>c.n===n))n=base+" ("+k++ +")";
 CL.push({k:CK.split("").find(l=>!CL.some(c=>c.k===l)),n,m,a:+$("#area").value||0,z:ZW[$("#tz").value]||null,ex:!!im.full,pie:pieHTML(LAST.P,LAST.A,LAST.tot).replace(/<button[^>]*class="pmb[^>]*>.*?<\/button>/,"").replace(/<i class="tag">Versuch<\/i>/,""),d:new Date().toLocaleDateString("de-DE")});
 $("#cstat").textContent=CL.length+" von 4 Plänen in der Liste.";cRender()};
 $("#cclr").onclick=()=>{CL.length=0;$("#cstat").textContent="";cRender()};
-function pickZ(v,c){$("#tz").value=v;document.querySelectorAll(".zc").forEach(e=>e.classList.toggle("on",e.dataset.c===c));if(c!=="w")$("#tzw").selectedIndex=0;if(c!=="z")$("#tzz").selectedIndex=0;document.body.dataset.stage="2";evalDims();profInfo();urUpd();if(window.birdZw)birdZw()}
+function pickZ(v,c){$("#tz").value=v;document.querySelectorAll(".zc").forEach(e=>e.classList.toggle("on",e.dataset.c===c));if(c!=="w")$("#tzw").selectedIndex=0;if(c!=="z")$("#tzz").selectedIndex=0;document.body.dataset.stage="2";CL.forEach(c=>c.z=ZW[$("#tz").value]||null);cRender();evalDims();profInfo();urUpd();if(window.birdZw)birdZw()}
 $("#tzw").onchange=()=>pickZ($("#tzw").value,"w");$("#tzz").onchange=()=>pickZ($("#tzz").value,"z");$("#tzn").onclick=()=>pickZ("none","n");
 
 /* ---------- Anleitung ein- und ausklappen ---------- */
@@ -1652,11 +1660,87 @@ const _crop=cropTo;cropTo=function(){init.crop=true;const r=_crop.apply(this,arg
     k1.insertAdjacentHTML("beforeend",`<p class="fehlt begz">Begrünung <b>${fmtD(b,1)} %</b> von <b>${z[2]} %</b> Ziel${f>0?`, es fehlen <b>${fmtD(f,1)} Prozentpunkte</b>`:", erreicht"}</p>`)}
   }catch(err){}return r}}
 
-/* 5  Ein Vergleich statt zwei: Varianten speichern, die erste ist Plan 1 */
+/* 5  Pläne: jeder geladene Plan ist eine Variante, der Vergleich läuft von selbst.
+      Bearbeitungen werden je Plan gemerkt (auch nach dem Schliessen des Browsers). */
+const PLANS=[],QU=[];let CUR=-1,PEND=null,SWT=false,PLT=null;window.PLANS=PLANS;window.plCur=()=>CUR;
+const fpOf=(f,pg)=>[f.name,f.size,f.lastModified||0,pg||1].join("|");
+const lsGet=k=>{try{const v=localStorage.getItem("sr_plan_"+k);return v?JSON.parse(v):null}catch(e){return null}};
+const lsSet=(k,v)=>{try{if(v)localStorage.setItem("sr_plan_"+k,JSON.stringify(v));else localStorage.removeItem("sr_plan_"+k);
+  const ks=[];for(let i=0;i<localStorage.length;i++){const n=localStorage.key(i);if(n&&n.startsWith("sr_plan_"))ks.push(n)}
+  if(ks.length>40){ks.map(n=>{let t=0;try{t=JSON.parse(localStorage.getItem(n)).t||0}catch(e){}return[t,n]}).sort((a,b)=>a[0]-b[0]).slice(0,ks.length-40).forEach(x=>localStorage.removeItem(x[1]))}}catch(e){}};
+const cut=lt=>String(lt).replace(/\.[a-z0-9]{2,4}$/i,"");
+let LCROP=null;{const _ct=cropTo;cropTo=function(a,b,c,d){if(!im.full)LCROP=[a,b,c,d,W];return _ct.apply(this,arguments)}}
+{const r=$q("#cReset");if(r){const _r=r.onclick;r.onclick=function(){LCROP=null;return _r.apply(this,arguments)}}}
+function edited(){return HS.length>0||circ.some(c=>c.man)||stE.length>0||areas.length>0||zones.length>0||pal.some(p=>p.user)||!!window.MPPI||!!im.full||UR!=="s"}
+function snap(){return{W,H,circ:JSON.parse(JSON.stringify(circ)),areas:JSON.parse(JSON.stringify(areas)),zones:JSON.parse(JSON.stringify(zones)),stE:JSON.parse(JSON.stringify(stE)),
+  pal:pal.filter(p=>p.user).map(p=>({c:p.c,cat:p.cat})),TRN:JSON.parse(JSON.stringify(TRN)),UR,MPPI:window.MPPI||null,MSM:window.MSM||null,area:$q("#area").value||"",
+  uc:($q("#uc")||{}).value,crop:im.full&&LCROP?LCROP:null,ed:edited()}}
+function applySt(st){if(!st)return false;
+  if(st.crop&&!im.full){PEND=st;const k=W/st.crop[4];cropTo(st.crop[0]*k,st.crop[1]*k,st.crop[2]*k,st.crop[3]*k);return true}
+  const f=W/st.W,P=a=>a.map(q=>[q[0]*f,q[1]*f]);
+  circ=st.circ.map(c=>({...c,x:c.x*f,y:c.y*f,r:c.r*f}));areas=(st.areas||[]).map(P);
+  zones=(st.zones||[]).map(z=>z.w?{...z,w:[z.w[0]*f,z.w[1]*f,z.w[2]]}:{...z,p:P(z.p)});
+  stE=(st.stE||[]).map(e=>e.w?{...e,w:[e.w[0]*f,e.w[1]*f,e.w[2]]}:e.f?{...e,f:[e.f[0]*f,e.f[1]*f]}:e.b?{...e,b:P(e.b)}:e);stV++;
+  let pc=false;(st.pal||[]).forEach(s=>{let b=-1,bd=40;pal.forEach((q,k)=>{const d=Math.abs(q.c[0]-s.c[0])+Math.abs(q.c[1]-s.c[1])+Math.abs(q.c[2]-s.c[2]);if(d<bd){bd=d;b=k}});if(b>=0){pal[b].cat=s.cat;pal[b].user=1;pc=true}});
+  if(st.TRN&&st.TRN.length){TRN=st.TRN;try{trPal()}catch(e){}pc=true}
+  if(st.MPPI){window.MPPI=st.MPPI;window.MSM=st.MSM||null}if(st.area&&!st.MPPI)$q("#area").value=st.area;
+  const u=$q("#uc");if(u&&st.uc&&u.value!==st.uc){u.value=st.uc;u.dispatchEvent(new Event("change"))}
+  if(st.UR&&st.UR!==UR){const b=$q(st.UR==="a"?"#urA":"#urS");if(b)b.click()}
+  sel=null;buildArea();if(pc)recompute();return false}
+/* nach der Kronenerkennung: gemerkten Stand einsetzen */
+{const _dt=detect;detect=function(){const r=_dt.apply(this,arguments);if(PEND){const st=PEND;PEND=null;let wait=false;try{wait=applySt(st)}catch(e){}
+  if(!wait){SWT=false;HS.length=0;HL=null;hbtn();if(st.ed&&st.ls)plNote(st)}}else SWT=false;return r}}
+function plNote(st){const p=$q("#ptn");if(!p||CUR<0)return;const d=st.t?new Date(st.t).toLocaleDateString("de-DE"):"";
+  p.innerHTML=`Deine Bearbeitung${d?" vom "+d:""} ist übernommen. <button type="button" class="lk" id="plfr">Neu erkennen</button>`;
+  $q("#plfr").onclick=()=>{const pl=PLANS[CUR];if(!pl)return;lsSet(pl.key,null);pl.st=null;pl.fresh=1;openPlan(CUR,true)}}
+/* Datei-Auswahl: mehrere Pläne auf einmal */
+const fb=$q("#fb"),_oc=fb.onchange;fb.multiple=true;
+function passthrough(f){_oc.call(fb,{target:{files:[f],value:""}})}
+function saveCur(){if(CUR<0||!PLANS[CUR]||SWT||!D)return;const pl=PLANS[CUR],st=snap();st.t=Date.now();pl.st=st;lsSet(pl.key,st.ed?st:null)}
+function openPlan(i,fresh){const pl=PLANS[i];if(!pl)return;if(!fresh)saveCur();CUR=i;SWT=true;
+  PEND=fresh?null:(pl.st||lsGet(pl.key));if(PEND&&!pl.st)PEND.ls=1;window.PDFP=pl.page||1;window.PDFKEEP=1;$q("#fbn").textContent=pl.name;$q("#ptn").textContent="";
+  setBase();passthrough(pl.f);plRender()}
+fb.onchange=function(e){const real=e&&e.target===fb;const fs=[...((e&&e.target&&e.target.files)||[])];if(!fs.length)return;
+  if(!real){/* Seitenwechsel im PDF */const pl=PLANS[CUR];if(pl&&fs[0]===pl.f){saveCur();pl.page=window.PDFP||1;pl.key=fpOf(pl.f,pl.page);pl.st=null;PEND=lsGet(pl.key);if(PEND)PEND.ls=1;SWT=true}return _oc.call(this,e)}
+  setTimeout(()=>{fb.value=""},0);let first=-1,full=0;
+  for(const f of fs){let i=PLANS.findIndex(p=>p.f.name===f.name&&p.f.size===f.size&&(p.f.lastModified||0)===(f.lastModified||0));
+    if(i<0){if(PLANS.length+CL.filter(c=>!c.pk).length>=4){full++;continue}const k=CK.split("").find(l=>!PLANS.some(p=>p.k===l)&&!CL.some(c=>c.k===l));
+      PLANS.push({k,f,name:f.name,page:1,key:fpOf(f,1),st:null});i=PLANS.length-1}
+    if(first<0)first=i}
+  const nw=[];for(let i=first;i>=0&&i<PLANS.length;i++)if(!CL.some(c=>c.k===PLANS[i].k))nw.push(i);
+  if(nw.length>1){const o=nw.slice().reverse();QU.length=0;QU.push(...o.slice(1));openPlan(o[0]);qStat()}else if(first>=0)openPlan(first);if(full){const s=$q("#cstat");if(s)s.textContent="Höchstens 4 Pläne. Bitte einen entfernen."}};
+/* Vergleich: aktueller Plan wird laufend eingetragen */
+function setBase(){const a=CL[0],pl=PLANS[CUR];BASE=a&&pl&&a.pk!==pl.key&&a.k!==pl.k?{m:a.m}:null}
+function upsert(){if(CUR<0||SWT||!LAST||!D)return;const pl=PLANS[CUR],m=metrics();if(!m||!pl)return;
+  const mq=window.mppC&&mppC()&&LAST?Math.round(LAST.A*mppC()**2):0;
+  const e={k:pl.k,pk:pl.key,n:pl.name,m,a:+$q("#area").value||0,z:ZW[$q("#tz").value]||null,ex:!!im.full,
+    pie:pieHTML(LAST.P,LAST.A,LAST.tot).replace(/<button[^>]*class="pmb[^>]*>.*?<\/button>/,"").replace(/<i class="tag">Versuch<\/i>/,""),d:new Date().toLocaleDateString("de-DE"),
+    fl:(areas.length?"Umriss":im.full?"Ausschnitt":UR==="a"?"ganzer Ausschnitt":"Strasse, automatisch")+(mq?", "+fmtN(mq)+" m²":"")};
+  const j=CL.findIndex(c=>c.k===pl.k);if(j>=0){e.nm=CL[j].nm;CL[j]=e}else CL.push(e);CL.sort((a,b)=>a.k<b.k?-1:1);
+  const b0=BASE?BASE.m:null;setBase();cRender();plRender();if(QU.length){const nx=QU.shift();setTimeout(()=>{openPlan(nx);qStat()},50);return}else qStat();if((b0&&!BASE)||(!b0&&BASE)||(b0&&BASE&&b0!==BASE.m))evalDims()}
+{const _sm=summary;summary=function(){const r=_sm.apply(this,arguments);clearTimeout(PLT);PLT=setTimeout(()=>{upsert();saveCur()},250);return r}}
+/* Leiste mit den geladenen Plänen */
+const plst=document.createElement("div");plst.className="plst noprint";plst.id="plst";plst.hidden=true;
+{const h=$q("#work .sh");if(h)h.after(plst)}
+function plRender(){if(!PLANS.length){plst.hidden=true;return}plst.hidden=false;
+  plst.innerHTML=PLANS.map((p,i)=>{const c=CL.find(x=>x.k===p.k);return`<span class="plw${i===CUR?" on":""}"><button type="button" class="plc" data-i="${i}" aria-pressed="${i===CUR}"><b>${p.k}</b><span class="pln">${esc(c?cmShort(c):cut(p.name))}</span>${c?`<span class="plv">${pf(c.m.ue*100)} %</span>`:""}</button><button type="button" class="plx" data-i="${i}" aria-label="Plan ${p.k} entfernen" title="Entfernen">×</button></span>`}).join("")
+   +(PLANS.length<4?`<label for="fb" class="pla" tabindex="0">+ Plan</label>`:"");
+  plst.querySelectorAll(".plc").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i!==CUR)openPlan(i)});
+  plst.querySelectorAll(".plx").forEach(b=>b.onclick=()=>plDel(+b.dataset.i));
+  const a=plst.querySelector(".pla");if(a)a.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();fb.click()}}}
+function qStat(){const s=$q("#cstat");plst.classList.toggle("busy",QU.length>0||SWT);if(s&&(QU.length||plst.dataset.q)){plst.dataset.q=QU.length?"1":"";s.textContent=QU.length?`Pläne werden ausgewertet, noch ${QU.length+1} …`:"Alle Pläne ausgewertet."}}
+window.plDelK=k=>{const i=PLANS.findIndex(p=>p.k===k);if(i>=0)plDel(i)};
+function plDel(i){const pl=PLANS[i];if(!pl)return;if(i===CUR)saveCur();PLANS.splice(i,1);const j=CL.findIndex(c=>c.k===pl.k);if(j>=0)CL.splice(j,1);
+  if(i===CUR){CUR=-1;if(PLANS.length)openPlan(Math.min(i,PLANS.length-1),false)}else if(i<CUR)CUR--;setBase();cRender();plRender();evalDims()}
+/* Stand festhalten: eingefrorene Kopie des aktuellen Plans als eigene Variante */
 {const ca=$q("#cadd"),cc=$q("#cclr");
-  if(ca){const _a=ca.onclick;ca.onclick=function(){const n=CL.length;{const m=metrics(),f=($q("#fbn").textContent||"");if(m&&CL.some(c=>String(c.n).startsWith(f)&&["ue","beg","vers","psi","bff"].every(k=>Math.abs((c.m[k]||0)-(m[k]||0))<1e-9))){const s=$q("#cstat");if(s)s.textContent="Dieser Stand ist schon gespeichert. Nächsten Plan laden oder den Plan ändern.";return}}_a.apply(this,arguments);if(CL.length>n){const c=CL[CL.length-1],mq=window.mppC&&mppC()&&LAST?Math.round(LAST.A*mppC()**2):0;c.fl=(areas.length?"Umriss":im.full?"Ausschnitt":UR==="a"?"ganzer Ausschnitt":"Strasse, automatisch")+(mq?", "+fmtN(mq)+" m²":"");cRender()}if(CL.length===1&&n===0){BASE={m:CL[0].m};const b=$q("#bstat");if(b)b.textContent="";evalDims()}
-    const s=$q("#cstat");if(s&&CL.length>n)s.textContent=CL.length===1?"Variante A gespeichert. Nächsten Plan laden und wieder speichern.":`Variante ${"ABCD"[CL.length-1]} gespeichert (${CL.length} von 4).`}}
-  if(cc){const _c=cc.onclick;cc.onclick=function(){_c.apply(this,arguments);BASE=null;evalDims()}}}
+  if(ca){const _a=ca.onclick;ca.onclick=function(){const n=CL.length,m=metrics();
+    if(m&&CL.some(c=>!c.pk&&["ue","beg","vers","psi","bff"].every(k=>Math.abs((c.m[k]||0)-(m[k]||0))<1e-9))){const s=$q("#cstat");if(s)s.textContent="Dieser Stand ist schon festgehalten.";return}
+    if(CL.length>=4){const s=$q("#cstat");if(s)s.textContent="Höchstens 4 Varianten. Bitte eine entfernen.";return}
+    _a.apply(this,arguments);if(CL.length>n){const c=CL[CL.length-1],mq=window.mppC&&mppC()&&LAST?Math.round(LAST.A*mppC()**2):0;
+      c.fl=(areas.length?"Umriss":im.full?"Ausschnitt":UR==="a"?"ganzer Ausschnitt":"Strasse, automatisch")+(mq?", "+fmtN(mq)+" m²":"");c.n=cut(c.n)+" (Stand "+c.d+")";
+      CL.sort((a,b)=>a.k<b.k?-1:1);setBase();cRender();evalDims();const s=$q("#cstat");if(s)s.textContent=`Variante ${c.k} festgehalten.`}}}
+  if(cc){const _c=cc.onclick;cc.onclick=function(){_c.apply(this,arguments);const pl=PLANS[CUR];PLANS.length=0;if(pl){pl.k="A";PLANS.push(pl);CUR=0}else CUR=-1;setBase();upsert();plRender();evalDims()}}}
 
 /* 6  Planlogik: Linien und Beschriftungen zählen zur Fläche darunter,
       grosse Baublöcke in einer Farbe gelten als „Ausserhalb“ */
