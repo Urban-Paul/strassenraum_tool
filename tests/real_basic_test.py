@@ -85,6 +85,7 @@ with sync_playwright() as p:
     check("Variante A" in ks and "Plan 1" not in pg.inner_text("#ev"), "[Varianten] überall 'Variante A' statt 'Plan 1'")
     check(pg.evaluate("document.querySelectorAll('#ctab .ctb thead .cmk').length") == 3, "[Varianten] Tabelle mit A, B, C")
     check(pg.evaluate("!document.querySelector('#bars .bars')"), "[Varianten] kein zweiter Vergleich in der linken Spalte")
+    check("Begrünung" in pg.inner_text("#k1 .begz") and "15 %" in pg.inner_text("#k1 .begz"), "[Wien] Begrünungsziel in der Mikroklima-Karte")
     check(not errs, f"[Varianten] keine Skriptfehler {errs[:2]}")
     pg.close()
     b.close()
