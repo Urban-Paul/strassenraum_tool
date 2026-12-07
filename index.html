@@ -541,7 +541,7 @@ input[type=number],select,input[type=text],input[type=date]{border-radius:6px}
 /* Advanced: Plan und Schatten liegen über den Kartenkacheln (Kacheln haben z-index = Zoomstufe) */
 .adv-map #aPl,.adv-map #aSh{z-index:30}
 
-/* ---- Version 1.95 ---- */
+/* ---- Version 1.95 ---- */ @media (max-width:520px){.ptb{grid-template-columns:repeat(4,1fr)!important;row-gap:4px}.ptb .sep{display:none!important}.ptb .tgp>.tb{grid-row:auto!important}.ptb .tb{font-size:10.5px!important;letter-spacing:0}}
 #gebw{display:flex!important;flex-wrap:wrap;align-items:center;gap:8px 12px}#gebw[hidden]{display:none!important}
 .gbb{display:inline-flex;gap:6px;flex-wrap:wrap}.gbb button{height:30px;padding:0 12px;font-size:13.5px;background:var(--sheet);color:var(--ink)}.gbb button:hover{background:var(--paper)}
 .cw .msf{position:absolute;z-index:6;display:flex;align-items:center;gap:6px;padding:8px 8px 8px 12px;border-radius:10px;background:var(--sheet);box-shadow:0 2px 6px rgba(0,0,0,.18),0 12px 30px -12px rgba(0,0,0,.35);font-size:14px}
@@ -755,7 +755,7 @@ T.forEach(p=>{g.fillStyle="#2f8f4e";g.beginPath();g.arc(p[0],p[1],34,0,7);g.fill
 return c.toDataURL("image/png")}
 $("#ex").onclick=()=>{const i=new Image();i.onerror=()=>{$("#out").textContent="Beispielplan konnte nicht erzeugt werden."};i.onload=()=>{try{$("#fbn").textContent="Beispielplan";im.b=i;im.k=null;init();recompute();runDet();setTimeout(()=>{try{circ=EXT.map(p=>({x:p[0],y:p[1],r:34,man:true}));areas=[[[0,120],[W,120],[W,440],[0,440]]];sel=null;buildArea();summary();draw();drawOv()}catch(e){$("#out").textContent="Fehler: "+e.message}},1200)}catch(e){$("#out").textContent="Fehler: "+e.message}};i.src=exampleImage()};
 document.querySelectorAll("input.fi").forEach(e=>e.addEventListener("change",()=>{const n=$("#"+e.id+"n");if(n)n.textContent=e.files[0]?e.files[0].name:"Keine Datei gewählt"}));
-const VER="1.96";
+const VER="1.97";
 function repImg(){const sv={view,stTab,TXM,sel};view=null;stTab=true;TXM=null;sel=null;let u="";try{draw();const c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");x.drawImage($("#cv"),0,0);x.drawImage($("#ov"),0,0);u=c.toDataURL("image/jpeg",.88)}finally{view=sv.view;stTab=sv.stTab;TXM=sv.TXM;sel=sv.sel;draw()}return u}
 const citySym=k=>k[0]==="w"?'<svg class="csy" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#fff" stroke="#c9d1cc"/><path d="M1 20a19 19 0 0 1 38 0z" fill="#d52b1e"/></svg>':'<svg class="csy" viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="zc3"><circle cx="20" cy="20" r="19"/></clipPath></defs><circle cx="20" cy="20" r="19" fill="#fff" stroke="#c9d1cc"/><path d="M0 40L40 0V40z" fill="#0f5fb8" clip-path="url(#zc3)"/></svg>';
 function fillReport(){const R=$("#rep"),m=metrics();if(!m){R.innerHTML='<div class="rp"><p>Kein Plan ausgewertet.</p></div>';return}
@@ -999,7 +999,7 @@ if(rb){const[x0,y0]=rb,k=W/ov.getBoundingClientRect().width;if(Math.hypot(x-x0,y
 if(ds){let r=Math.hypot(x-ds[0],y-ds[1]);if(r<4)r=defR();const c={x:ds[0],y:ds[1],r,man:true};circ.push(c);sel=c;ds=null;tmp=null;summary();return}
 if(x<0||y<0||x>=W||y>=H)return;
 if(ed==="trl"){trLearn(x,y,"b");return}if(pick){const q=(Math.floor(y)*W+Math.floor(x))*4,p=[D[q],D[q+1],D[q+2]];pal.push({c:p,cat:pick==="b"?"b":guess(p),user:1});setTool();recompute();runDet()}
-else if(ed==="swand"){trLearn(x,y,"v");const wasA=UR==="a";urSw();if(!stE.some(e=>e.w&&e.a)&&!wasA)swNote();stE.push({a:true,w:[x,y,30]});stV++;summary()}else if(ed==="wand"){{const zt=$("#zt").value,lk={v:"v",k:"v",s:"s",r:"r",h:"h"}[zt];if(lk)trLearn(x,y,lk)}zones.push({t:$("#zt").value,w:[x,y,30]});buildArea();summary()}
+else if(ed==="swand"){trLearn(x,y,"v");const wasA=UR==="a";urSw();if(!stE.some(e=>e.w&&e.a)&&!wasA)swNote();stE.push({a:true,w:[x,y,30]});stV++;summary()}else if(ed==="wand"){{const zt=$("#zt").value,lk={v:"v",k:"v",s:"s",r:"r",h:"h",u:"u",w:"u"}[zt];if(lk)trLearn(x,y,lk)}zones.push({t:$("#zt").value,w:[x,y,30]});buildArea();summary()}
 else if(ed==="area"||ed==="zone"){const k0=W/ov.getBoundingClientRect().width;if(curT===ed&&cur.length>=3&&Math.hypot(x-cur[0][0],y-cur[0][1])<=12*k0){fin(ed);return}curT=ed;cur.push([x,y]);drawOv()}
 else if(ed==="del"){let bi=-1,bd=1e9;circ.forEach((c,i)=>{const d=Math.hypot(c.x-x,c.y-y);if(d<=c.r&&d<bd){bd=d;bi=i}});if(bi>=0){if(circ[bi]===sel)sel=null;(exc(circ[bi]),circ.splice(bi,1));summary()}}};
 $("#cx").onclick=()=>{$("#cj").value=JSON.stringify({W,circ:circ.map(c=>[Math.round(c.x),Math.round(c.y),Math.round(c.r*10)/10,c.man?1:0]),areas,zones:zones.map(z=>z.w?{t:z.t,w:z.w}:z)});$("#cj").select()};
@@ -1012,7 +1012,7 @@ const rr=2,ch=[[],[],[]];for(let yy=Math.max(0,y-rr);yy<=Math.min(H-1,y+rr);yy++
 const byCat=typeof catAt==='function'&&idx&&catAt(y*W+x)==='b',seen=new Uint8Array(W*H),q=new Int32Array(maxN+2);let qh=0,qt=0,sx=0,sy=0;q[qt++]=y*W+x;seen[y*W+x]=1;
 while(qh<qt){const p=q[qh++],px=p%W,py=(p-px)/W;sx+=px;sy+=py;for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const nx=px+dx,ny=py+dy;if(nx<0||ny<0||nx>=W||ny>=H)continue;const n=ny*W+nx;if(seen[n])continue;seen[n]=1;const i=n*4;if(D[i+3]<20)continue;if(byCat){if(catAt(n)!=='b')continue}else if(dE(labOf(D[i],D[i+1],D[i+2]),L0)>13)continue;if(qt>=maxN)return null;q[qt++]=n}}
 const N=qt,cx=sx/N,cy=sy/N;if(N<Math.PI*minR*minR)return null;let rm=0;for(let i=0;i<N;i++){const px=q[i]%W,py=(q[i]-px)/W;const d=Math.hypot(px-cx,py-cy);if(d>rm)rm=d}if(N/(Math.PI*rm*rm)<.55)return null;return{x:cx,y:cy,r:(Math.sqrt(N/Math.PI)+rm)/2}}
-function trGrp(h){const v=vis(),g=[h];for(let k=0;k<g.length&&g.length<13;k++)v.forEach(c=>{if(!g.includes(c)&&Math.hypot(c.x-g[k].x,c.y-g[k].y)<(c.r+g[k].r)*.95&&g.length<13)g.push(c)});if(g.length<2||g.length>12)return null;let sw=0,cx=0,cy=0;g.forEach(c=>{const w=c.r*c.r;sw+=w;cx+=c.x*w;cy+=c.y*w});cx/=sw;cy/=sw;let R=0,mr=0;g.forEach(c=>{R=Math.max(R,Math.hypot(c.x-cx,c.y-cy)+c.r);mr=Math.max(mr,c.r)});if(R>2.6*mr)return null;let tot=0,bb=0;for(let y=Math.max(0,Math.floor(cy-R));y<=Math.min(H-1,cy+R);y+=2)for(let x=Math.max(0,Math.floor(cx-R));x<=Math.min(W-1,cx+R);x+=2){if(Math.hypot(x-cx,y-cy)>R)continue;tot++;if(catAt(y*W+x)==='b')bb++}if(!tot||bb/tot<.5)return null;return{g,x:cx,y:cy,r:R}}
+function trGrp(h){const v=vis(),g=[h],rs=v.map(c=>c.r).sort((a,b)=>a-b),med=rs.length?rs[rs.length>>1]:0;if(rs.length<3||h.r>=.75*med)return null;for(let k=0;k<g.length&&g.length<13;k++)v.forEach(c=>{if(!g.includes(c)&&Math.hypot(c.x-g[k].x,c.y-g[k].y)<(c.r+g[k].r)*.95&&g.length<13)g.push(c)});if(g.length<2||g.length>12)return null;let sw=0,cx=0,cy=0;g.forEach(c=>{const w=c.r*c.r;sw+=w;cx+=c.x*w;cy+=c.y*w});cx/=sw;cy/=sw;let R=0,mr=0;g.forEach(c=>{R=Math.max(R,Math.hypot(c.x-cx,c.y-cy)+c.r);mr=Math.max(mr,c.r)});if(R>2.6*mr||R>1.6*med)return null;let tot=0,bb=0;for(let y=Math.max(0,Math.floor(cy-R));y<=Math.min(H-1,cy+R);y+=2)for(let x=Math.max(0,Math.floor(cx-R));x<=Math.min(W-1,cx+R);x+=2){if(Math.hypot(x-cx,y-cy)>R)continue;tot++;if(catAt(y*W+x)==='b')bb++}if(!tot||bb/tot<.5)return null;return{g,x:cx,y:cy,r:R}}
 function trClick(x,y,hit){msel=[];if(hit){const m=trGrp(hit);if(m){m.g.forEach(c=>exc(c));circ=circ.filter(c=>!m.g.includes(c));const n={x:m.x,y:m.y,r:m.r,man:true};circ.push(n);sel=n;summary();return}sel=hit;drawOv();return}
 const f=regFit(x,y),n=f&&f.r<=3*defR()?{x:f.x,y:f.y,r:f.r,man:true}:{x:x,y:y,r:defR(),man:true};circ.push(n);sel=n;summary()}
 {const _d=ov.onpointerdown,_m=ov.onpointermove,_u=ov.onpointerup;
@@ -1620,7 +1620,8 @@ const _sm=summary;summary=function(){_sm.apply(this,arguments);if(msBusy)return;
   if(m&&typeof LAST!=="undefined"&&LAST&&LAST.A){const v=Math.round(LAST.A*m*m),a=$q("#area");if(Math.abs((+a.value||0)-v)>=1){a.value=v;msBusy=true;try{_sm.apply(this,arguments)}finally{msBusy=false}}}
   msShow()};
 function msShow(){if(!mL)return;const m=mppC();if(!m||typeof LAST==="undefined"||!LAST){mL.hidden=true;return}
-  mL.hidden=false;mL.innerHTML=`${window.MSKEEP?"Massstab wie beim letzten Plan":"Massstab gesetzt"}: 1 m = ${fmtD(1/m,1)} px · Untersuchungsraum <b>${fmtN(LAST.A*m*m)} m²</b> <button type="button" class="lk" id="msr">ändern</button>`;
+  mL.hidden=false;mL.innerHTML=`${window.MSKEEP?"Massstab wie beim letzten Plan":"Massstab"}: 1 m = ${fmtD(1/m,1)} px <button type="button" class="lk" id="msr">ändern</button>`;
+  const u=$q("#urp");if(u)u.textContent=fmtN(LAST.A*m*m)+" m²";
   $q("#msr").onclick=()=>mB&&mB.click()}
 $q("#area").addEventListener("input",e=>{if(e.isTrusted){window.MPPI=null;LMS=null;msShow()}});
 /* Neuer Plan: Massstab zurücksetzen, Hinweis auf mehrseitige PDF */
@@ -1646,16 +1647,16 @@ const _crop=cropTo;cropTo=function(){init.crop=true;const r=_crop.apply(this,arg
 /* 6  Planlogik: Linien und Beschriftungen zählen zur Fläche darunter,
       grosse Baublöcke in einer Farbe gelten als „Ausserhalb“ */
 function blk(){const n=W*H,lab=new Int32Array(n),st=new Int32Array(n);
-  pal.forEach((q,k)=>{if(q.cat!=="u"||q.user||q.tr)return;lab.fill(0);let L=0,big=0,bigA=0;
+  pal.forEach((q,k)=>{if(q.user||q.tr)return;if(!(q.cat==="u"||(q.cat==="v"&&Math.max(...q.c)-Math.min(...q.c)>=10)))return;lab.fill(0);let L=0,big=0,bigA=0;
     for(let p0=0;p0<n;p0++){if(idx[p0]!==k||lab[p0])continue;L++;let sp=0,a=0;st[sp++]=p0;lab[p0]=L;
       while(sp){const p=st[--sp],x=p%W;a++;if(x>0&&idx[p-1]===k&&!lab[p-1]){lab[p-1]=L;st[sp++]=p-1}if(x<W-1&&idx[p+1]===k&&!lab[p+1]){lab[p+1]=L;st[sp++]=p+1}
         if(p>=W&&idx[p-W]===k&&!lab[p-W]){lab[p-W]=L;st[sp++]=p-W}if(p+W<n&&idx[p+W]===k&&!lab[p+W]){lab[p+W]=L;st[sp++]=p+W}}
       if(a>.005*n){big++;bigA+=a}}
-    if(big>=6&&bigA>=.2*n){q.cat="h";q.geb=1}});
+    if(big>=6&&bigA>=.15*n){q.cat="h";q.geb=1}});
   /* Kanten- und Schattenfarben der Baublöcke: liegen fast nur am Blockrand */
   if(!pal.some(q=>q.geb))return;let G=new Uint8Array(n);for(let p=0;p<n;p++)if(idx[p]>=0&&pal[idx[p]].geb)G[p]=1;G=morph(morph(G,1),1);
   const tot=pal.map(()=>0),inG=pal.map(()=>0);for(let p=0;p<n;p++){const k=idx[p];if(k<0)continue;tot[k]++;if(G[p])inG[k]++}
-  pal.forEach((q,k)=>{if(q.cat==="u"&&!q.user&&!q.tr&&tot[k]&&inG[k]>=.6*tot[k]){q.cat="h";q.geb=2}})}
+  pal.forEach((q,k)=>{if((q.cat==="u"||q.cat==="v")&&!q.user&&!q.tr&&tot[k]&&inG[k]>=.6*tot[k]&&Math.max(...q.c)-Math.min(...q.c)>=6){q.cat="h";q.geb=2}})}
 window.absorbLines=function(){if(!idx||!W)return;const n=W*H;
   /* Farben ohne Treffer in der Legende: nächste Legendenfarbe derselben Art (statt pauschal „Sonstiges“) */
   {const gc=new Map(),cand={};pal.forEach((q,k)=>{if(q.tr)return;(cand[q.cat]=cand[q.cat]||[]).push(k)});
@@ -1668,7 +1669,7 @@ window.absorbLines=function(){if(!idx||!W)return;const n=W*H;
     const o=morph(morph(m,0),1);for(let p=0;p<n;p++)if(m[p]&&!o[p])TH[p]=1}
   for(let it=0;it<3;it++){const nx=idx.slice();let ch=0;
     for(let p=0;p<n;p++){if(!TH[p])continue;const x=p%W;let k=-9;
-      const hs=cOf(idx[p])==="h";for(const q of [x>0?p-1:-1,x<W-1?p+1:-1,p>=W?p-W:-1,p+W<n?p+W:-1]){if(q<0||TH[q]||idx[q]===-2)continue;const cq=cOf(idx[q]);if(cq==="h"&&!hs&&!(idx[q]>=0&&pal[idx[q]].geb))continue;if(hs&&cq==="h")continue;k=idx[q];break}
+      const hs=cOf(idx[p])==="h";for(const q of [x>0?p-1:-1,x<W-1?p+1:-1,p>=W?p-W:-1,p+W<n?p+W:-1]){if(q<0||TH[q]||idx[q]===-2)continue;const cq=cOf(idx[q]);if(hs&&cq==="h")continue;k=idx[q];break}
       if(k!==-9){nx[p]=k;TH[p]=0;ch=1}}
     idx=nx;if(!ch)break}
   cnt=pal.map(()=>0);un=0;cntB=0;cntR=0;

@@ -53,7 +53,7 @@ with sync_playwright() as p:
     pg.fill("#msv", "50"); pg.press("#msv", "Enter"); pg.wait_for_timeout(600)
     exp = pg.evaluate("Math.round(LAST.A*mppC()**2)"); got = pg.evaluate("+$('#area').value")
     check(exp > 0 and abs(exp - got) <= 1, f"[Massstab] Fläche aus Massstab ({got} m², erwartet {exp})")
-    check("Massstab gesetzt" in pg.inner_text("#msl"), "[Massstab] Zeile unter dem Plan")
+    check("Massstab" in pg.inner_text("#msl") and "m²" in pg.inner_text("#urp"), "[Massstab] Untersuchungsraum in m², Massstabzeile")
     # gleicher Plan nochmals: Massstab bleibt
     pg.set_input_files("#fb", os.path.join(PL, "wien_seidengasse_praesentationsplan_ma28.png")); pg.wait_for_timeout(7000)
     dbg = pg.evaluate("[!!window.MPPI,window.MSKEEP,$('#msl').hidden,$('#msl').textContent,im.b.width]")
