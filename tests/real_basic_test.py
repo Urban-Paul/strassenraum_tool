@@ -69,6 +69,13 @@ with sync_playwright() as p:
     pg.set_input_files("#fb", os.path.join(PD, "zwei_seiten_seidengasse_bernardgasse.pdf")); pg.wait_for_timeout(9000)
     check(pg.evaluate("W>0&&!!D&&circ.length>5"), f"[PDF] Plan aus PDF ausgewertet ({pg.evaluate('circ.length')} Kronen)")
     check("2 Seiten" in pg.inner_text("#ptn"), "[PDF] Hinweis 'PDF mit 2 Seiten'")
+    pg.click("#mStart"); pg.wait_for_timeout(300)
+    check(pg.locator("#msp").is_visible(), "[PDF] Massstab: Feld für Planmassstab erscheint")
+    pg.fill("#msm", "200"); pg.press("#msm", "Enter"); pg.wait_for_timeout(700)
+    mp = pg.evaluate("[window.MPPI, 0.000352778*200*im.b.width/document.querySelector('#cv').width]")
+    pdfw = pg.evaluate("window.PDFU")
+    check(pdfw and abs(mp[0] - pdfw * 200) < 1e-9, f"[PDF] Massstab 1:200 gesetzt ({mp[0]:.5f} m je Pixel)")
+    check("1:200 aus dem PDF" in pg.inner_text("#msl") and "m²" in pg.inner_text("#urp"), "[PDF] Zeile 'Massstab 1:200 aus dem PDF', Fläche in m²")
     check(not errs, f"[PDF] keine Skriptfehler {errs[:2]}")
     pg.close()
 
