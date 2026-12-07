@@ -1,4 +1,4 @@
-"""Erzeugt einen synthetischen Testplan (erfundene Straße), kein echter Plan."""
+"""Erzeugt einen synthetischen Testplan (erfundene Strasse), kein echter Plan."""
 import sys, random
 from PIL import Image, ImageDraw
 

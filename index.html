@@ -1,9 +1,8 @@
 <!doctype html>
 <html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Wie zukunftsfähig ist der Straßenraum?</title>
+<title>Wie zukunftsfähig ist der Strassenraum?</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
 <style>
 /* Tokens: ruhiges Grün auf kühlem Neutral. Layout: ein Arbeitsfluss in vier Schritten. */
 :root{--bg:#f3f6f4;--fg:#13201a;--mu:#5a6862;--card:#fff;--ln:#e0e7e3;--ac:#1b6a4c;--ac2:#e7f2ec;--tr:#e9eeeb;--wn:#b3541e;--nb:#dce9f8;--nf:#1d4a80;--okb:#dcefe3;--okf:#1c5a3b;--mdb:#f7ecc8;--mdf:#6f5200;--bdb:#f6dccd;--bdf:#843710;--sh:0 1px 2px rgba(16,32,24,.05),0 8px 24px -12px rgba(16,32,24,.14);--r:14px;--fd:"Space Grotesk","Inter",system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
@@ -221,7 +220,7 @@ body.adv #eA{display:none}body.adv #eB{display:block}
 .howp{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .32s cubic-bezier(.2,.7,.2,1),opacity .25s,visibility 0s .32s}.howw.open .howp{grid-template-rows:1fr;opacity:1;visibility:visible;transition:grid-template-rows .32s cubic-bezier(.2,.7,.2,1),opacity .25s,visibility 0s}.howi{overflow:hidden;min-height:0}.howi .flow{margin:4px 0 6px}
 @media (prefers-reduced-motion:reduce){.howp,.howw.open .howp,.howb svg{transition:none}}
 
-/* ---- Version 1.85: Advanced, große Karte mit Seitenleiste ---- */
+/* ---- Version 1.85: Advanced, grosse Karte mit Seitenleiste ---- */
 .advw{display:grid;grid-template-columns:minmax(0,2fr) minmax(300px,1fr);gap:16px;margin-top:10px;align-items:start}
 .advm{position:sticky;top:12px;min-width:0}
 .advw .adv-map{height:clamp(420px,calc(100vh - 150px),820px);isolation:isolate}
@@ -241,23 +240,341 @@ details.as[open]>summary{color:var(--ac)}
 .adv-map .hdl{position:absolute;z-index:46;width:32px;height:32px;margin:-16px 0 0 -16px;border-radius:50%;border:2px solid var(--ac);background:var(--card);color:var(--ac);font:700 16px/1 sans-serif;display:grid;place-items:center;padding:0;cursor:grab;touch-action:none;box-shadow:0 1px 4px rgba(0,0,0,.35)}
 .adv-map .hdl[hidden]{display:none}.adv-map .hdl.hs{border-radius:8px;cursor:nwse-resize}
 @media (max-width:900px){.advw{grid-template-columns:minmax(0,1fr)}.advm{position:static}.advw .adv-map{height:min(62vh,440px)}}
+
+/* ==== Gestaltungsvorschlag 2026-12: Planblatt ====
+   Farben: Planpapier, Asphalt, Kronengrün, Laub, Markierorange (nur für Gemessenes), Regenblau.
+   Schrift: Fira Sans, eine Familie, Hierarchie über Grösse und Gewicht. */
+@font-face{font-family:"Fira Sans";src:url(fonts/FiraSans-Regular.woff) format("woff");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Fira Sans";src:url(fonts/FiraSans-Italic.woff) format("woff");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Fira Sans";src:url(fonts/FiraSans-Medium.woff) format("woff");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Fira Sans";src:url(fonts/FiraSans-SemiBold.woff) format("woff");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Fira Sans";src:url(fonts/FiraSans-Bold.woff) format("woff");font-weight:700;font-style:normal;font-display:swap}
+
+:root{
+  --paper:#eef1ec;--sheet:#fff;--ink:#21282d;--ink2:#4f5953;--line:#d6dcd4;--line2:#c3cbc1;
+  --green:#2b6a3a;--green-h:#22582f;--leaf:#9cc87a;--leaf-bg:#e4efda;--measure:#e9531d;--rain:#2c6a9e;
+  --font:"Fira Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  /* Altes Token-Set auf das neue abbilden, damit alle bestehenden Bausteine mitziehen */
+  --bg:var(--paper);--fg:var(--ink);--mu:var(--ink2);--card:var(--sheet);--ln:var(--line);--ac:var(--green);--ac2:var(--leaf-bg);--tr:#e6eae4;--wn:var(--measure);
+  --fd:var(--font);--sh:none;--r:12px;--ring:0 0 0 3px color-mix(in srgb,var(--ink) 22%,transparent);--onac:#fff;
+  /* Hero-Zeichnung */
+  --h-paper:#f7f8f5;--h-bldg:#dde1db;--h-hatch:#c6ccc4;--h-bldg-ln:#a3aba4;--h-pave:#eceee9;--h-joint:#dcdfd8;--h-curb:#8e968f;
+  --h-asph:#3b4247;--h-park:#464e54;--h-mark:#eef0ea;--h-bed:#c3dfa6;--h-beddot:#8fbc6a;--h-crown:#69a74f;--h-cg0:#a3d083;--h-cg2:#4b863a;--h-crown-ln:#2e6127;
+  --h-shadow:#1d2a1d;--h-ring:var(--measure);--h-bird:#33393e;--h-glass:#1d2328;--h-text:#5d6660
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#13181b;--sheet:#1b2226;--ink:#e5eae6;--ink2:#a3ada7;--line:#2c353a;--line2:#3a454b;
+  --green:#7cc38c;--green-h:#94d1a2;--leaf:#6fa552;--leaf-bg:#1f2d24;--measure:#ff7a47;--rain:#7fb1de;--tr:#232b30;--onac:#0d1a12;
+  --ring:0 0 0 3px color-mix(in srgb,var(--ink) 30%,transparent);
+  --h-paper:#171c1f;--h-bldg:#262e33;--h-hatch:#323b41;--h-bldg-ln:#475158;--h-pave:#20272b;--h-joint:#2a3237;--h-curb:#59636a;
+  --h-asph:#0e1214;--h-park:#151a1d;--h-mark:#8d979d;--h-bed:#355029;--h-beddot:#4d6e3d;--h-crown:#55913f;--h-cg0:#7bb25e;--h-cg2:#3a6a2d;--h-crown-ln:#a8d58c;
+  --h-shadow:#000;--h-glass:#0b0e10;--h-text:#8f9a94;--h-bird:#c9d0cc}}
+:root[data-theme="dark"]{
+  --paper:#13181b;--sheet:#1b2226;--ink:#e5eae6;--ink2:#a3ada7;--line:#2c353a;--line2:#3a454b;
+  --green:#7cc38c;--green-h:#94d1a2;--leaf:#6fa552;--leaf-bg:#1f2d24;--measure:#ff7a47;--rain:#7fb1de;--tr:#232b30;--onac:#0d1a12;
+  --h-paper:#171c1f;--h-bldg:#262e33;--h-hatch:#323b41;--h-bldg-ln:#475158;--h-pave:#20272b;--h-joint:#2a3237;--h-curb:#59636a;
+  --h-asph:#0e1214;--h-park:#151a1d;--h-mark:#8d979d;--h-bed:#355029;--h-beddot:#4d6e3d;--h-crown:#55913f;--h-cg0:#7bb25e;--h-cg2:#3a6a2d;--h-crown-ln:#a8d58c;--h-shadow:#000;--h-glass:#0b0e10;--h-text:#8f9a94;--h-bird:#c9d0cc}
+
+/* Advanced: Blaupause statt Planpapier */
+body.adv{--paper:#e9eef4;--sheet:#fbfcfe;--ink:#18233a;--ink2:#4f5c74;--line:#d2dae8;--line2:#bfcadd;--green:#2f5597;--green-h:#26477f;--leaf-bg:#e1e8f5;
+  --bg:var(--paper);--fg:var(--ink);--mu:var(--ink2);--card:var(--sheet);--ln:var(--line);--ac:var(--green);--ac2:var(--leaf-bg);--tr:#dde4f0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body.adv{--paper:#0e1422;--sheet:#151d30;--ink:#e3e9f6;--ink2:#9ba8c2;--line:#26314a;--line2:#33405e;--green:#93b3f2;--green-h:#aac4f6;--leaf-bg:#1c2844;--tr:#1a2339;--onac:#0b1222}}
+:root[data-theme="dark"] body.adv{--paper:#0e1422;--sheet:#151d30;--ink:#e3e9f6;--ink2:#9ba8c2;--line:#26314a;--line2:#33405e;--green:#93b3f2;--green-h:#aac4f6;--leaf-bg:#1c2844;--tr:#1a2339;--onac:#0b1222}
+
+/* ---- Grundlagen ---- */
+body{font:16px/1.55 var(--font);font-feature-settings:"kern","lnum";letter-spacing:0;background:var(--paper);color:var(--ink)}
+main{max-width:1280px;padding-block:0 96px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3,.sh h2,.card h3{font-family:var(--font)}
+.mu{font-size:14px}
+::selection{background:var(--leaf-bg)}
+:focus-visible{outline:2px solid var(--ink)!important;outline-offset:2px;box-shadow:none!important}
+a{color:var(--green);text-underline-offset:2px}
+
+/* Etiketten ohne Grossbuchstaben */
+.sh2,.gt,.kl,.tg>span,.vbar>span{text-transform:none!important;letter-spacing:0!important;font:600 14px/1.3 var(--font)!important;color:var(--ink)!important}
+.gt{margin:16px 0 6px;color:var(--ink2)!important;font-weight:500!important}
+.bt{text-transform:none;letter-spacing:0;font-size:11.5px;font-weight:500;opacity:.8}
+
+/* Knöpfe */
+button{font-family:var(--font);font-size:14px;font-weight:500;height:38px;border-radius:6px;border:0;background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink);padding:0 16px}
+button:hover{background:color-mix(in srgb,var(--ink) 12%,transparent);border-color:transparent}
+button.on,.pri,.fbtn{background:var(--green);border-color:var(--green);color:var(--onac)}
+.pri:hover,.pri:focus-visible,button.on:hover{background:var(--green-h);border-color:var(--green-h);color:var(--onac)}
+input[type=number],select,input[type=text],input[type=date]{font-family:var(--font);font-size:14px;height:38px;border-radius:10px;border:1px solid var(--line2);background:var(--sheet);color:var(--ink)}
+input[type=range]{accent-color:var(--green)}
+
+/* ---- Kopfzeile: nur der Moduswechsel, mittig ---- */
+header.top{display:flex;justify-content:center;align-items:center;margin:0;padding:18px 0 0;flex-wrap:nowrap}
+.mswitch{margin:0;border:0;background:color-mix(in srgb,var(--ink) 6%,transparent);padding:4px;border-radius:999px}
+.mswitch button{height:34px;padding:0 18px;border-radius:999px;font-weight:500;font-size:14px;color:var(--ink2);border:0;background:none}
+.mswitch button:hover{background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink)}
+.mswitch button[aria-pressed=true]{background:var(--sheet);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+body.adv .mswitch button[aria-pressed=true]{background:var(--green);color:var(--onac)}
+
+/* ---- Hero: klar, mittig, die Strasse über die ganze Breite ---- */
+body{overflow-x:clip}
+.hero{padding:clamp(28px,5.5vh,72px) 0 0;text-align:center}
+.hero-head{display:flex;flex-direction:column;align-items:center}
+.hero h1{font:600 clamp(36px,5.2vw,68px)/1.04 var(--font);letter-spacing:-.028em;margin:0 auto;max-width:21ch;text-wrap:balance;color:var(--ink)}
+.hero .sub{font-size:17px;line-height:1.55;color:var(--ink2);max-width:66ch;margin:18px auto 0}
+.hero .sub b{color:var(--ink);font-weight:600}
+.hero-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:30px 0 0}
+.btn-load,.hero .howb{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:220px;height:44px;padding:0 24px;border-radius:6px;font:500 15px/1 var(--font);cursor:pointer;transition:background .15s,color .15s}
+.btn-load{background:var(--green);color:var(--onac)}
+.btn-load:hover{background:var(--green-h)}
+.hero .howw{margin:0}
+.hero .howb{background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink);border:0}
+.hero .howb:hover{background:color-mix(in srgb,var(--ink) 12%,transparent);color:var(--ink)}
+.hero .howb svg{width:16px;height:16px}
+.hero-note{margin:14px 0 0;font-size:13.5px;color:var(--ink2)}
+.hero .howp{width:100%;max-width:1100px;text-align:left}
+.hero-head:has(.howw.open) .howp{grid-template-rows:1fr;opacity:1;visibility:visible;transition:grid-template-rows .32s cubic-bezier(.2,.7,.2,1),opacity .25s,visibility 0s}
+.howi .flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:26px 0 0}
+.howi .flow>div{display:flex;gap:12px;align-items:flex-start;padding:16px 18px;border:0;border-radius:10px;background:var(--sheet);font-size:15px;color:var(--ink2)}
+.howi .flow i{min-width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--paper);font:600 13px/26px var(--font);text-align:center;display:block}
+.howi .flow b{color:var(--ink);font-weight:600}
+
+.band{margin:clamp(32px,5vh,56px) calc(50% - 50vw) 0;width:100vw;position:relative;border:0;border-radius:0;background:var(--h-paper);overflow:hidden}
+.band svg{display:block;width:100%;height:auto;aspect-ratio:1200/340;max-height:560px}
+.band .h-paper{fill:var(--h-paper)}.band .h-bldg{fill:var(--h-bldg);stroke:var(--h-bldg-ln);stroke-width:1}
+.band .h-hatch{stroke:var(--h-hatch);stroke-width:1}.band .h-pave{fill:var(--h-pave)}.band .h-joint{fill:none;stroke:var(--h-joint);stroke-width:1}
+.band .h-asph{fill:var(--h-asph)}.band .h-park{fill:var(--h-park)}.band .h-lane{stroke:var(--h-mark);stroke-width:2;stroke-dasharray:30 50}
+.band .h-tick{stroke:var(--h-mark);stroke-width:1.5;opacity:.7}.band .h-name{fill:var(--h-mark);opacity:.6;font:500 13px var(--font);letter-spacing:.03em}
+.band .h-car{stroke:rgba(0,0,0,.25);stroke-width:1}.band .h-glass{fill:var(--h-glass);opacity:.55}
+.band .h-cshadow{fill:var(--h-shadow);opacity:.22}.band .h-pshadow{fill:var(--h-shadow);opacity:.2}
+.band .h-lamp{fill:#fff6d8;opacity:.8}.band .h-bike{stroke:#2b3034;stroke-width:1.8;stroke-linecap:round}.band .h-head{fill:#2c2520}
+.band .h-bird{fill:var(--h-bird)}.band .h-bshadow{fill:var(--h-shadow);opacity:.12}
+.band .h-pit{fill:#7b6a4f;opacity:.55}.band .h-bed{fill:var(--h-bed)}.band .h-beddot{fill:var(--h-beddot)}
+.band .h-shadow{fill:var(--h-shadow);opacity:.26}
+.band .h-cg0{stop-color:var(--h-cg0)}.band .h-cg1{stop-color:var(--h-crown)}.band .h-cg2{stop-color:var(--h-cg2)}
+.band .h-crown{fill-opacity:.86;stroke:var(--h-crown-ln);stroke-width:1.3;vector-effect:non-scaling-stroke}
+.band .h-branch{fill:none;stroke:var(--h-crown-ln);stroke-width:1;opacity:.55;vector-effect:non-scaling-stroke}
+.band .h-trunk{fill:var(--h-crown-ln)}
+.band .h-ring{fill:none;stroke:var(--h-ring);stroke-width:1.4;stroke-opacity:.85;transition:opacity .35s ease}
+.band .h-scanline{stroke:var(--h-ring);stroke-width:2}.band .h-scan{transition:opacity .3s}
+.band .h-northc{fill:var(--h-paper);stroke:var(--h-bldg-ln)}.band .h-northa{fill:var(--h-text)}
+.band .h-sbk{fill:var(--h-text)}.band .h-sbw{fill:var(--h-paper);stroke:var(--h-text);stroke-width:1}.band .h-sbt{fill:var(--h-text);font:500 11px var(--font)}
+
+.specs{display:grid;grid-template-columns:repeat(3,minmax(0,220px));justify-content:center;gap:12px 56px;margin:36px auto 0;text-align:center}
+.spec{min-width:0}
+.sv{font:600 40px/1 var(--font);letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.sv small{font-size:20px;font-weight:500;color:var(--ink);letter-spacing:0;margin-left:4px}
+.sl{display:block;font-size:14px;color:var(--ink2);margin:8px 0 0}
+.kb{position:relative;height:6px;border-radius:3px;background:var(--tr);margin:12px auto 0;max-width:200px}
+.kb>i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--green);display:block}
+.kb>u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--measure);text-decoration:none}
+.kbl{position:relative;height:18px;font-size:12px;color:var(--ink2);margin:4px auto 0;max-width:200px}
+.kbl span{position:absolute;white-space:nowrap;line-height:1.2}
+#hkw{transform:translateX(-100%);padding-right:3px}#hkz{transform:none;padding-left:3px}
+.kbl span.ok{color:var(--green);font-weight:600}
+.ctl{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px 22px;margin:28px 0 0}
+.ctl .seg{display:inline-flex;border:0;border-radius:999px;padding:4px;gap:2px;background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.ctl .seg button{height:32px;border:0;background:none;padding:0 16px;border-radius:999px;color:var(--ink2);font-weight:500}
+.ctl .seg button[aria-pressed=true]{background:var(--sheet);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.agw{display:flex;align-items:center;gap:12px}
+.ctl .agl{display:flex;gap:8px;align-items:baseline;margin:0;font-size:14px;color:var(--ink2);white-space:nowrap}
+.ctl .agl b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums;min-width:4.6em;text-align:left}
+.ctl input[type=range]{width:220px;margin:0}
+.ctl.off .agw{opacity:.45}
+.rpl{height:36px;width:36px;padding:0;display:grid;place-items:center;border-radius:50%;border:0;background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.rpl svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cap{margin:18px auto 0;font-size:13px;color:var(--ink2);max-width:80ch;text-align:center}
+body.adv .band,body.adv .specs,body.adv .ctl,body.adv .cap,body.adv .hero-note{display:none}
+body.adv .hero{padding-bottom:0}
+
+@media (max-width:760px){
+  .hero h1{font-size:clamp(32px,9vw,44px)}
+  .hero .sub{font-size:16px}
+  .hero-cta{flex-direction:column;align-items:stretch;width:100%;max-width:340px;margin-left:auto;margin-right:auto}
+  .hero-cta>*{width:100%}.btn-load,.hero .howb{min-width:0;width:100%}
+  .ctl{flex-direction:column;gap:14px}
+  .agw{flex-direction:column;align-items:stretch;gap:6px;width:100%;max-width:340px}
+  .ctl .agl{justify-content:space-between}
+  .band svg{aspect-ratio:auto;height:min(62vw,300px)}
+  .howi .flow{grid-template-columns:1fr}
+  .specs{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .sv{font-size:28px}.sv small{font-size:15px}.sl{font-size:12.5px}
+  .kb,.kbl{max-width:120px}.kbl{font-size:10.5px}
+  .ctl input[type=range]{width:100%}
+  .rpl{position:absolute;opacity:0;pointer-events:none}
+}
+@media (prefers-reduced-motion:reduce){.band .h-ring,.band .h-scan{transition:none}}
+
+/* ---- Arbeitsfluss: Schritte an einer Leitlinie ---- */
+main>section{background:none;border:0;box-shadow:none;border-radius:0;margin:0;padding:64px 0 0 76px;position:relative}
+main>section::before{content:"";position:absolute;left:19px;top:0;bottom:0;width:2px;background:repeating-linear-gradient(to bottom,var(--line2) 0 16px,transparent 16px 30px)}
+#sec1{margin-top:clamp(24px,3vw,40px)}#sec1::before{top:104px}
+#ev::before,body.adv #adv::before{bottom:40px}
+.sh{position:relative;margin:0 0 22px;min-height:40px}
+.sh i{position:absolute;left:-76px;top:0;width:40px;height:40px;min-width:0;border-radius:50%;background:var(--ink);color:var(--paper);font:600 17px/40px var(--font);text-align:center;display:block;box-shadow:0 0 0 8px var(--paper)}
+.sh h2{font:600 clamp(24px,2.6vw,30px)/1.15 var(--font);letter-spacing:-.018em;padding-top:3px}
+body.adv #adv .sh i{background:var(--green);color:var(--onac)}
+
+/* Schritt 1: Ablagefläche */
+#sec1 .files{grid-template-columns:minmax(0,1fr)}
+#sec1 .files label.req{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:18px;row-gap:4px;align-items:center;padding:22px 24px;border:1.5px dashed var(--line2);border-radius:16px;background:var(--sheet);color:var(--ink2);font-size:15px;transition:border-color .15s,background .15s}
+#sec1 .files label.req>b{grid-column:2;font:600 17px/1.3 var(--font);color:var(--ink);margin:0}
+#sec1 .files label.req .tag{display:none}
+#sec1 .files label.req .fbtn{grid-column:1;grid-row:1/span 3;margin:0;height:46px;line-height:46px;padding:0 18px;border-radius:12px;font:600 15px/46px var(--font);background:var(--green);color:var(--onac)}
+#sec1 .files label.req .fname{grid-column:2;margin:0;font-size:14px;color:var(--ink2)}
+#sec1 .files label.req:hover,body.dragging #sec1 .files label.req{border-color:var(--green);background:color-mix(in srgb,var(--leaf-bg) 55%,var(--sheet))}
+#sec1 details.adv{border:0;padding:0;margin:14px 0 0}
+#sec1 details.adv>summary{font:500 15px var(--font);color:var(--ink2)}
+#sec1 details.adv .files{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:12px}
+#sec1 details.adv .files label{background:var(--sheet);border:1px solid var(--line);border-radius:14px;font-size:14px}
+
+/* Schritt 2: Arbeitsfläche als Planblatt */
+#work .work{background:var(--sheet);border:1px solid var(--line);border-radius:18px;padding:20px;grid-template-columns:minmax(0,1fr) 260px;gap:24px}
+.ptb{border:1px solid var(--line);border-radius:14px;background:var(--sheet);box-shadow:0 10px 24px -16px rgba(20,30,25,.45);padding:6px}
+.ptb .tb{color:var(--ink2);font:500 11.5px/1.15 var(--font);border-radius:10px}
+.ptb .tb:hover{background:var(--paper);color:var(--ink)}
+.ptb .tgp.open>.tb,.ptb .tb.on,.ptb .tb[aria-expanded="true"]{background:var(--ink);color:var(--paper)}
+.sbm{border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 24px -16px rgba(20,30,25,.45)}
+.sbm .fm button{font:500 11.5px/1.15 var(--font);color:var(--ink2)}
+.sbm .fm button.on{background:var(--ink);color:var(--paper)}
+.sbm .fm button:hover{background:var(--paper);color:var(--ink)}
+.cw canvas{border-radius:12px;border:1px solid var(--line);background:var(--paper)}
+#gebw{display:inline-block;margin:0 0 12px;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--measure) 10%,var(--sheet));color:var(--ink);font-size:14px;border:1px solid color-mix(in srgb,var(--measure) 35%,var(--line))}
+#gebw[hidden]{display:none}
+.gearp{background:var(--paper);border:1px solid var(--line);border-radius:14px}
+.ucrow{background:none!important;border:0!important;padding:0!important}
+
+/* Rechte Spalte: Planlegende */
+.wr{top:16px}
+.urt{font-size:14px;color:var(--ink2)}.urt b{font:600 22px/1 var(--font);color:var(--ink);font-variant-numeric:tabular-nums;margin-left:2px}
+.urb .seg{background:var(--paper);border-color:var(--line2)}
+.urb .seg button{font-weight:600}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+#vchips{gap:0;border-top:1px solid var(--line);margin-top:14px}
+#vchips button{height:auto;min-height:42px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:0 6px;font:500 14.5px var(--font);color:var(--ink)}
+#vchips button small{font:600 14.5px var(--font);opacity:1;color:var(--ink)}
+#vchips button:hover{background:var(--paper)}
+#vchips button.on{background:var(--ink);color:var(--paper);border-radius:8px;box-shadow:none;border-bottom-color:transparent}
+#vchips button.on small{color:var(--paper)}
+#vchips .dot{width:12px;height:12px;border:0}
+button.urh{font-size:13px;color:var(--ink2)}
+
+/* Schritt 3: Zielwert und Ergebnis */
+.zpick{background:none!important;border:0!important;padding:0!important;margin:0 0 26px}
+.zpick .sh2{font:600 17px var(--font)!important;margin:0 0 12px}
+.zpick .tag{display:none}
+.zcards{gap:12px}
+.zc{background:var(--sheet);border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:none}
+.zc:hover{border-color:var(--ink2);transform:none}
+.zc.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.zc b{font:600 18px/1.2 var(--font)}.zc span{font-size:13.5px}
+body[data-stage="1"] .zpick{animation:none}
+body[data-stage="1"] .zc{animation:zask 2.2s ease-in-out infinite}
+@keyframes zask{50%{border-color:var(--green)}}
+.pinfo{font-size:15px}
+.resgrid{grid-template-columns:minmax(300px,360px) minmax(0,1fr);gap:24px}
+.resl{background:var(--sheet);border:1px solid var(--line);border-radius:18px;padding:24px}
+.resl>.sh2{font:600 17px var(--font)!important}
+.kpi{background:none;border-radius:0;padding:0;margin:4px 0 6px;border-bottom:1px solid var(--line);padding-bottom:18px}
+.kl{font:500 14px/1.35 var(--font)!important;color:var(--ink2)!important}
+.kv{font:600 72px/1 var(--font);letter-spacing:-.035em;color:var(--ink);margin:6px 0 8px}
+.ks{font-size:14px;color:var(--ink2)}
+.pl li{font-size:15px;border-top-color:var(--line)}.pl b{font:600 16px var(--font)}
+.bhint{font-size:15px}
+.grid4{gap:16px}
+.card{background:var(--sheet);border:1px solid var(--line);border-radius:18px;padding:22px}
+.card h3{font:600 19px/1.2 var(--font);letter-spacing:-.01em;margin:0 0 6px}
+.ic{background:var(--paper);color:var(--ink);border-radius:12px}
+.sumv .big{font:500 17px/1.45 var(--font)}
+.bgl{font-size:16px}.bgl b{font:600 22px/1.2 var(--font)}
+.bgs{background:var(--tr);border-radius:6px}
+.dd>summary{font:500 14px var(--font);color:var(--ink2)}
+.cmpl{background:var(--sheet);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:16px}
+.cmpl>.sh2{font:600 17px var(--font)!important}
+.bsv{border-top:1px solid var(--line)}
+
+/* Advanced */
+details.as{background:var(--sheet);border-color:var(--line);border-radius:14px}
+details.as>summary{font:600 16px var(--font);min-height:52px}
+.adv-map{border-radius:16px;border-color:var(--line)}
+
+/* Fuss */
+.foot{margin:72px 0 0 76px;border-top:1px solid var(--line);padding-top:18px}
+.foot .mu{font-size:13.5px;max-width:110ch}
+
+/* Ablegen per Drag & Drop */
+body.dragging::after{content:"Plan loslassen zum Laden";position:fixed;inset:12px;z-index:200;border:2px dashed var(--green);border-radius:20px;background:color-mix(in srgb,var(--paper) 82%,transparent);display:grid;place-items:center;font:600 24px var(--font);color:var(--ink);pointer-events:none}
+
+/* Bericht: neue Schrift */
+@media print{#rep{font-family:"Fira Sans",Arial,sans-serif!important}#rep .rk h1,#rep .rs,#rep .rc b{font-family:"Fira Sans",Arial,sans-serif!important}.hero,header.top{display:none!important}}
+
+@media (max-width:1100px){#work .work{grid-template-columns:1fr}}
+@media (max-width:760px){
+  main>section{padding:44px 0 0 46px}
+  main>section::before{left:13px}
+  #sec1::before{top:72px}
+  .sh i{left:-46px;width:28px;height:28px;font-size:14px;line-height:28px;box-shadow:0 0 0 6px var(--paper)}
+  .sh{min-height:28px}.sh h2{padding-top:0;font-size:22px}
+  #sec1 .files label.req{grid-template-columns:1fr;padding:18px}
+  #sec1 .files label.req>b,#sec1 .files label.req .fname{grid-column:1}
+  #sec1 .files label.req .fbtn{grid-row:auto;justify-self:start;margin-top:6px}
+  #work .work{padding:12px;border-radius:14px}
+  .resl,.card,.cmpl{padding:18px;border-radius:14px}
+  .kv{font-size:56px}
+  .foot{margin-left:46px}
+}
+
+@media (max-width:480px){.mswitch button{padding:0 14px;font-size:13.5px}}
+@media (max-width:1100px){#vchips{flex-direction:column!important}#vchips button{width:100%!important}}
+@media (max-width:700px){.ptb .tb{font-size:9.5px!important;letter-spacing:-.02em;padding:6px 0!important}.ptb .tb span{white-space:nowrap}}
+
+.adv-map .tile-err{position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:45;margin:0;padding:6px 12px;border-radius:6px;background:var(--sheet);color:var(--ink);font-size:13px;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.adv-map .tile-err[hidden]{display:none}
+
+/* ---- Flächen ohne Rahmen: weisse Blätter auf Planpapier ---- */
+#work .work,.resl,.card,.cmpl,details.as,.zc,#sec1 details.adv .files label,.gearp,.howi .flow>div{border-color:transparent}
+.zc{border:1.5px solid transparent}
+.zc:hover{border-color:var(--line2)}
+.zc.on{border-color:var(--ink);box-shadow:none}
+#sec1 .files label.req{border:1.5px dashed var(--line2)}
+.cw canvas{border-color:transparent}
+.ptb,.sbm{border-color:transparent;box-shadow:0 1px 2px rgba(20,30,25,.08),0 10px 28px -14px rgba(20,30,25,.35)}
+input[type=number],select,input[type=text],input[type=date]{border-radius:6px}
+.ic{border-radius:8px}
+.adv-map{border:0}
+
+/* Advanced: Plan und Schatten liegen über den Kartenkacheln (Kacheln haben z-index = Zoomstufe) */
+.adv-map #aPl,.adv-map #aSh{z-index:30}
 </style></head><body data-stage="0"><div id="turn" aria-hidden="true"></div><button type="button" class="edge noprint" id="eA" aria-label="Zu Advanced (Alpha) wechseln" title="Advanced (Alpha)"></button><button type="button" class="edge noprint" id="eB" aria-label="Zurück zu Basic (Beta)" title="Basic (Beta)"></button><main>
-<header><div class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-8"/><path d="M12 13c-4 0-6.5-2.6-6.5-6 4 0 6.500 2.600 6.500 6z"/><path d="M12 11c0-3.500 2.500-6 6.500-6 0 3.500-2.500 6-6.500 6z"/><path d="M8 21h8"/></svg></div><div><h1>Wie zukunftsfähig ist der Straßenraum?</h1><p class="sub"><b>GIS-Funktionen unkompliziert:</b> Entwurfsplan in der Draufsicht laden. Das Tool berechnet Kronendeckungsgrad, Versiegelung und Grünflächen des <b>Straßenraums</b>.</p><p class="sub subA">Plan verorten, Schatten der Baumkronen am Stichtag.</p></div><div class="mswitch noprint" role="group" aria-label="Modus"><button type="button" id="mB" aria-pressed="true">Basic <small class="bt">Beta</small></button><button type="button" id="mA" aria-pressed="false">Advanced <small class="bt">Alpha</small></button></div></header>
-<div class="howw noprint" id="howw"><button type="button" class="howb" id="howb" aria-expanded="false" aria-controls="howp"><span>So geht’s</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="howp" id="howp" aria-hidden="true"><div class="howi"><div class="flow"><div><i>1</i><span><b>Plan laden</b> (Entwurf, Plangrundlage oder Masterplan).</span></div><div><i>2</i><span><b>Selbst nachprüfen</b>, ob Bäume, Straße und Flächen richtig erkannt wurden. Falls nicht, mit einem Klick korrigieren.</span></div><div><i>3</i><span>Für den Vergleich speichern, dann <b>einen zweiten Plan laden</b>. Die Ergebnisse zeigen, was sich ändert.</span></div></div></div></div></div>
+<header class="top"><div class="mswitch noprint" role="group" aria-label="Modus"><button type="button" id="mB" aria-pressed="true">Basic <small class="bt">Beta</small></button><button type="button" id="mA" aria-pressed="false">Advanced <small class="bt">Alpha</small></button></div></header>
+<div class="hero" id="hero">
+<div class="hero-head">
+<h1>Wie zukunftsfähig ist der Strassenraum?</h1>
+<p class="sub"><b>GIS-Funktionen unkompliziert:</b> Entwurfsplan in der Draufsicht laden. Das Tool berechnet Kronendeckungsgrad, Versiegelung und Grünflächen des Strassenraums und vergleicht sie mit den Zielwerten von Wien und Zürich.</p>
+<p class="sub subA">Plan verorten, Schatten der Baumkronen am Stichtag.</p>
+<div class="hero-cta noprint"><label for="fb" class="btn-load" id="heroLoad">Plan laden</label><div class="howw noprint" id="howw"><button type="button" class="howb" id="howb" aria-expanded="false" aria-controls="howp"><span>So geht’s</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div></div>
+<p class="hero-note noprint">PNG oder JPG, in der Draufsicht. Der Plan bleibt im Browser.</p>
+<div class="howp" id="howp" aria-hidden="true"><div class="howi"><div class="flow"><div><i>1</i><span><b>Plan laden</b> (Entwurf, Plangrundlage oder Masterplan).</span></div><div><i>2</i><span><b>Selbst nachprüfen</b>, ob Bäume, Strasse und Flächen richtig erkannt wurden. Falls nicht, mit einem Klick korrigieren.</span></div><div><i>3</i><span>Für den Vergleich speichern, dann <b>einen zweiten Plan laden</b>. Die Ergebnisse zeigen, was sich ändert.</span></div></div></div></div>
+</div>
+<figure class="band noprint" id="band"><svg id="hs" role="img" aria-label="Beispielstrasse in der Draufsicht"></svg></figure>
+<div class="specs noprint" id="strip">
+<div class="spec"><div class="sv"><span id="hk">–</span><small>%</small></div><span class="sl">Kronendeckung</span><div class="kb" aria-hidden="true"><i id="hkb"></i><u style="left:50%"></u><u style="left:62.5%"></u></div><div class="kbl" aria-hidden="true"><span style="left:50%" id="hkw">Wien 20</span><span style="left:62.5%" id="hkz">Zürich 25</span></div></div>
+<div class="spec"><div class="sv"><span id="hv">–</span><small>%</small></div><span class="sl">versiegelt</span></div>
+<div class="spec"><div class="sv"><span id="hr">–</span><small>l</small></div><span class="sl">von 100 l Regen in den Kanal</span></div>
+</div>
+<div class="ctl noprint"><div class="seg" role="group" aria-label="Zustand"><button type="button" id="hmH" aria-pressed="false">Heute</button><button type="button" id="hmE" aria-pressed="true">Entwurf</button></div>
+<div class="agw"><label class="agl" for="hage"><span>Alter der neuen Bäume</span><b id="hagev">40 Jahre</b></label><input type="range" id="hage" min="0" max="40" step="1" value="40"></div>
+<button type="button" class="rpl" id="hplay" aria-label="Noch einmal abspielen" title="Noch einmal abspielen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg></button></div>
+<p class="cap noprint">Beispielstrasse, 120 × 20 m, gezeichnet. Alle Werte sind aus der Zeichnung berechnet. Wien bewertet die Überschirmung an etwa 40 Jahre alten Bäumen, Zürich will auf Strassenparzellen bis 2050 von 12,5 auf 25 % kommen.</p>
+</div>
 
 <section id="sec1"><div class="sh"><i>1</i><h2>Entwurf laden</h2></div>
 <div class="files"><label class="req"><b>Entwurf <em class="tag t1">Pflicht</em></b>Entwurf oder Plan in der Draufsicht, PNG oder JPG<input type="file" id="fb" accept="image/*" class="fi"><span class="fbtn" aria-hidden="true">Entwurf auswählen</span> <span class="fname mu" id="fbn">Keine Datei gewählt</span></label>
 </div>
 <button id="ex" type="button" hidden>Beispielplan</button>
-<details class="adv"><summary>Weitere Angaben (optional)</summary><div class="files"><label class="opt"><b>Kronenplan</b>Nur Baumkronen, gleicher Ausschnitt<input type="file" id="fk" accept="image/*" class="fi"><span class="fbtn" aria-hidden="true">Kronenplan auswählen</span> <span class="fname mu" id="fkn">Keine Datei gewählt</span></label>
-<label class="opt"><b>Straßenfläche in m²</b>Für Flächenangaben in m²<input type="number" id="area" min="0" step="1" placeholder="z. B. 2296"></label></div></details></section>
+<details class="adv"><summary>Weitere Angaben (optional)</summary><div class="files"><label class="opt"><b>Strassenfläche in m²</b>Für Flächenangaben in m²<input type="number" id="area" min="0" step="1" placeholder="z. B. 2296"></label></div></details><input type="file" id="fk" accept="image/*" hidden><span id="fkn" hidden></span></section>
 <section id="work"><div class="sh"><i>2</i><h2>Plan prüfen</h2></div>
-<div id="legacy" hidden><select id="zt"><option value="v">Sonstiges versiegelt</option><option value="s">Büsche / Beete</option><option value="r">Rasen / Wiese</option><option value="u">Sonstiges Unversiegeltes</option><option value="k">Straße (versiegelt)</option><option value="w">Straße (unversiegelt)</option><option value="h">Außerhalb Straßenraum</option></select><button id="mSel">Setzen und verschieben</button><button id="mDel">Löschen</button><button id="aDone">Umriss abschließen</button><button id="zDone">Abschließen</button><div class="tabs"><button class="tab on" data-p="p1">Bäume</button><button class="tab" data-p="p3">Straße</button><button class="tab" data-p="p2">Flächen</button></div><div id="p1"></div><div id="p2" hidden><p id="zinfo"></p></div><div id="p3" hidden></div><button type="button" id="aDone2" hidden>Umriss abschließen</button><button id="sUndo">Rückgängig</button><button id="zUndo">Rückgängig</button></div>
+<div id="legacy" hidden><select id="zt"><option value="v">Sonstiges versiegelt</option><option value="s">Büsche / Beete</option><option value="r">Rasen / Wiese</option><option value="u">Sonstiges Unversiegeltes</option><option value="k">Strasse (versiegelt)</option><option value="w">Strasse (unversiegelt)</option><option value="h">Ausserhalb Strassenraum</option></select><button id="mSel">Setzen und verschieben</button><button id="mDel">Löschen</button><button id="aDone">Umriss abschliessen</button><button id="zDone">Abschliessen</button><div class="tabs"><button class="tab on" data-p="p1">Bäume</button><button class="tab" data-p="p3">Strasse</button><button class="tab" data-p="p2">Flächen</button></div><div id="p1"></div><div id="p2" hidden><p id="zinfo"></p></div><div id="p3" hidden></div><button type="button" id="aDone2" hidden>Umriss abschliessen</button><button id="sUndo">Rückgängig</button><button id="zUndo">Rückgängig</button></div>
 <div class="work"><div class="wl">
 <div class="stage"><div class="ptb" id="ptb" role="toolbar" aria-label="Werkzeuge am Plan" aria-orientation="vertical">
-<div class="tgp" data-g="p1"><button type="button" class="tb" data-p="p1" aria-expanded="false" aria-label="Baum" title="Baum (B)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-6"/><path d="M12 15c-4 0-6-2.600-6-6a6 6 0 0 1 12 0c0 3.400-2 6-6 6z"/></svg><span>Baum</span></button><div class="fm" hidden><button id="bWand" aria-label="Anklicken" title="Anklicken: Krone wählen, verschieben, Größe ziehen, löschen. Rahmen wählt mehrere. Klick auf eine freie Krone setzt einen Baum."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l12 7-5 1.5L11 17z"/></svg><span>Anklicken</span></button><button id="bAll" aria-label="Alle gleichen finden" title="Alle gleichen finden: Krone anklicken, alle Kronen in dieser Farbe werden ergänzt"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="4"/><circle cx="16" cy="15" r="4"/></svg><span>Alle gleichen</span></button></div></div>
-<div class="tgp" data-g="p3"><button type="button" class="tb" data-p="p3" aria-expanded="false" aria-label="Straße" title="Straße (S)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3 5 21"/><path d="M16 3l3 18"/><path d="M12 5v3M12 11v3M12 17v3"/></svg><span>Straße</span></button><div class="fm" hidden><button id="sAdd" aria-label="Pinsel" title="Pinsel: Fläche zur Straße hinzufügen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z"/></svg><span>Pinsel</span></button><button id="sDel" aria-label="Radierer" title="Radierer: Fläche aus der Straße entfernen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 20h11"/><path d="M5.5 15.5 14 7l5 5-7 7H8z"/></svg><span>Radierer</span></button><button id="sWand" aria-label="Anklicken" title="Anklicken: zusammenhängende Fläche in ähnlicher Farbe als Straße hinzufügen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l12 7-5 1.5L11 17z"/></svg><span>Anklicken</span></button><button id="aStart" aria-label="Umriss" title="Umriss: Straßenraum einzeichnen. Klick auf den ersten Punkt oder Doppelklick schließt."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17 4 8l8-4 8 6-3 8z" stroke-dasharray="3 2.5"/><circle cx="4" cy="8" r="1.3"/><circle cx="12" cy="4" r="1.3"/><circle cx="20" cy="10" r="1.3"/></svg><span>Umriss</span></button></div></div>
-<div class="tgp" data-g="p2"><button type="button" class="tb" data-p="p2" aria-expanded="false" aria-label="Fläche" title="Fläche (F)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 5-3 10-10 1z"/></svg><span>Fläche</span></button><div class="fm" hidden><div class="zchs" role="radiogroup" aria-label="Flächentyp"><button type="button" class="zch" role="radio" aria-checked="false" data-z="v" aria-label="Sonstiges versiegelt" title="Sonstiges versiegelt"><i style="background:#6b7078"></i></button><button type="button" class="zch" role="radio" aria-checked="false" data-z="s" aria-label="Büsche und Beete" title="Büsche und Beete"><i style="background:#0a7a30"></i></button><button type="button" class="zch" role="radio" aria-checked="false" data-z="r" aria-label="Rasen und Wiese" title="Rasen und Wiese"><i style="background:#7fcf5a"></i></button><button type="button" class="zch" role="radio" aria-checked="false" data-z="u" aria-label="Sonstiges Unversiegeltes" title="Sonstiges Unversiegeltes"><i style="background:#8a6a46"></i></button><button type="button" class="zch" role="radio" aria-checked="false" data-z="k" aria-label="Straße, versiegelt" title="Straße, versiegelt"><i style="background:#222222"></i></button><button type="button" class="zch" role="radio" aria-checked="false" data-z="w" aria-label="Straße, unversiegelt" title="Straße, unversiegelt"><i style="background:#d4a017"></i></button><button type="button" class="zch" role="radio" aria-checked="false" data-z="h" aria-label="Außerhalb, z. B. Gebäude" title="Außerhalb, z. B. Gebäude"><i style="background:#c0392b"></i></button></div><button id="wStart" aria-label="Anklicken" title="Anklicken: zusammenhängende Fläche in ähnlicher Farbe wählen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l12 7-5 1.5L11 17z"/></svg><span>Anklicken</span></button><button id="zStart" aria-label="Einzeichnen" title="Einzeichnen: Fläche als Polygon umranden. Klick auf den ersten Punkt oder Doppelklick schließt."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></svg><span>Einzeichnen</span></button></div></div>
+<div class="tgp" data-g="p1"><button type="button" class="tb" data-p="p1" aria-expanded="false" aria-label="Baum" title="Baum (B)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-6"/><path d="M12 15c-4 0-6-2.600-6-6a6 6 0 0 1 12 0c0 3.400-2 6-6 6z"/></svg><span>Baum</span></button><div class="fm" hidden><button id="bWand" aria-label="Anklicken" title="Anklicken: Krone wählen, verschieben, Grösse ziehen, löschen. Rahmen wählt mehrere. Klick auf eine freie Krone setzt einen Baum."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l12 7-5 1.5L11 17z"/></svg><span>Anklicken</span></button><button id="bAll" aria-label="Alle gleichen finden" title="Alle gleichen finden: Krone anklicken, alle Kronen in dieser Farbe werden ergänzt"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="4"/><circle cx="16" cy="15" r="4"/></svg><span>Alle gleichen</span></button></div></div>
+<div class="tgp" data-g="p3"><button type="button" class="tb" data-p="p3" aria-expanded="false" aria-label="Strasse" title="Strasse (S)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3 5 21"/><path d="M16 3l3 18"/><path d="M12 5v3M12 11v3M12 17v3"/></svg><span>Strasse</span></button><div class="fm" hidden><button id="sAdd" aria-label="Pinsel" title="Pinsel: Fläche zur Strasse hinzufügen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z"/></svg><span>Pinsel</span></button><button id="sDel" aria-label="Radierer" title="Radierer: Fläche aus der Strasse entfernen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 20h11"/><path d="M5.5 15.5 14 7l5 5-7 7H8z"/></svg><span>Radierer</span></button><button id="sWand" aria-label="Anklicken" title="Anklicken: zusammenhängende Fläche in ähnlicher Farbe als Strasse hinzufügen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l12 7-5 1.5L11 17z"/></svg><span>Anklicken</span></button><button id="aStart" aria-label="Umriss" title="Umriss: Strassenraum einzeichnen. Klick auf den ersten Punkt oder Doppelklick schliesst."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17 4 8l8-4 8 6-3 8z" stroke-dasharray="3 2.5"/><circle cx="4" cy="8" r="1.3"/><circle cx="12" cy="4" r="1.3"/><circle cx="20" cy="10" r="1.3"/></svg><span>Umriss</span></button></div></div>
+<div class="tgp" data-g="p2"><button type="button" class="tb" data-p="p2" aria-expanded="false" aria-label="Fläche" title="Fläche (F)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 5-3 10-10 1z"/></svg><span>Fläche</span></button><div class="fm" hidden><div class="zchs" role="radiogroup" aria-label="Flächentyp"><button type="button" class="zch" role="radio" aria-checked="false" data-z="v" aria-label="Sonstiges versiegelt" title="Sonstiges versiegelt"><i style="background:#6b7078"></i></button><button type="button" class="zch" role="radio" aria-checked="false" data-z="s" aria-label="Büsche und Beete" title="Büsche und Beete"><i style="background:#0a7a30"></i></button><button type="button" class="zch" role="radio" aria-checked="false" data-z="r" aria-label="Rasen und Wiese" title="Rasen und Wiese"><i style="background:#7fcf5a"></i></button><button type="button" class="zch" role="radio" aria-checked="false" data-z="u" aria-label="Sonstiges Unversiegeltes" title="Sonstiges Unversiegeltes"><i style="background:#8a6a46"></i></button><button type="button" class="zch" role="radio" aria-checked="false" data-z="k" aria-label="Strasse, versiegelt" title="Strasse, versiegelt"><i style="background:#222222"></i></button><button type="button" class="zch" role="radio" aria-checked="false" data-z="w" aria-label="Strasse, unversiegelt" title="Strasse, unversiegelt"><i style="background:#d4a017"></i></button><button type="button" class="zch" role="radio" aria-checked="false" data-z="h" aria-label="Ausserhalb, z. B. Gebäude" title="Ausserhalb, z. B. Gebäude"><i style="background:#c0392b"></i></button></div><button id="wStart" aria-label="Anklicken" title="Anklicken: zusammenhängende Fläche in ähnlicher Farbe wählen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l12 7-5 1.5L11 17z"/></svg><span>Anklicken</span></button><button id="zStart" aria-label="Einzeichnen" title="Einzeichnen: Fläche als Polygon umranden. Klick auf den ersten Punkt oder Doppelklick schliesst."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></svg><span>Einzeichnen</span></button></div></div>
 <span class="sep"></span>
 <button type="button" class="tb" id="undo" aria-label="Rückgängig" title="Rückgängig (Z)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span>Zurück</span></button>
 <button type="button" class="tb" id="cStart" aria-label="Ausschnitt" title="Rahmen ziehen, nur dieser Teil wird ausgewertet (A)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M2 6h14a2 2 0 0 1 2 2v14"/></svg><span>Ausschnitt</span></button>
@@ -265,19 +582,19 @@ details.as[open]>summary{color:var(--ac)}
 <button type="button" class="tb" id="gearb" aria-label="Weitere Einstellungen" aria-expanded="false" title="Weitere Einstellungen"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.400 15a1.700 1.700 0 0 0 .3 1.800l.1.1a2 2 0 1 1-2.800 2.800l-.1-.1a1.700 1.700 0 0 0-1.800-.3 1.700 1.700 0 0 0-1 1.500V21a2 2 0 1 1-4 0v-.1a1.700 1.700 0 0 0-1.100-1.500 1.700 1.700 0 0 0-1.800.3l-.1.100a2 2 0 1 1-2.800-2.800l.1-.1a1.700 1.700 0 0 0 .3-1.800 1.700 1.700 0 0 0-1.500-1H3a2 2 0 1 1 0-4h.1a1.700 1.700 0 0 0 1.500-1.100 1.700 1.700 0 0 0-.3-1.800l-.1-.1a2 2 0 1 1 2.800-2.800l.1.100a1.700 1.700 0 0 0 1.800.3H9a1.700 1.700 0 0 0 1-1.500V3a2 2 0 1 1 4 0v.1a1.700 1.700 0 0 0 1 1.500 1.700 1.700 0 0 0 1.800-.3l.1-.1a2 2 0 1 1 2.800 2.800l-.1.100a1.700 1.700 0 0 0-.3 1.800V9a1.700 1.700 0 0 0 1.500 1H21a2 2 0 1 1 0 4h-.1a1.700 1.700 0 0 0-1.500 1z"/></svg><span>Optionen</span></button>
 </div>
 <div class="sbm" id="sub" hidden></div>
-<div class="stc"><div class="gearp" id="gear" hidden><div class="tg grow"><button id="sClr" type="button">Automatik der Straßenfläche wiederherstellen</button><button id="aClr" type="button">Umriss löschen</button><button id="zClr" type="button">Alle gezeichneten Flächen löschen</button></div><div class="ucrow"><b title="Der Plan zeigt nur die Krone, nicht den Boden darunter. Die Annahme wirkt auf Versiegelung, Regenwasser und Artenvielfalt.">Boden unter den Baumkronen</b><select id="uc"><option value="1">überwiegend unversiegelt (Grünstreifen, Park)</option><option value="0.5" selected>zur Hälfte versiegelt</option><option value="0">überwiegend versiegelt (Baumscheibe im Pflaster)</option></select></div><div class="tg"><label class="mu"><input type="checkbox" id="txo" checked> Text, Titel und Legenden ausschließen <span style="color:#d63c3c">(rot)</span></label></div><div class="gadv"><details id="ftr" class="ftr"><summary>Gelernte Farben und Stile</summary><div class="trw"><div id="trl" class="chips"></div><div class="tg"><input type="text" id="trnm" maxlength="40" placeholder="Stilname, z. B. Büro" aria-label="Stilname"><button type="button" id="trsv">Stil speichern</button></div><div id="trst"></div><div class="tg"><button type="button" id="trex">Stile exportieren</button><label class="trim">Stile importieren<input type="file" id="trim" accept=".json,application/json" hidden></label></div></div></details>
+<div class="stc"><div class="gearp" id="gear" hidden><div class="tg grow"><button id="sClr" type="button">Automatik der Strassenfläche wiederherstellen</button><button id="aClr" type="button">Umriss löschen</button><button id="zClr" type="button">Alle gezeichneten Flächen löschen</button></div><div class="ucrow"><b title="Der Plan zeigt nur die Krone, nicht den Boden darunter. Die Annahme wirkt auf Versiegelung, Regenwasser und Artenvielfalt.">Boden unter den Baumkronen</b><select id="uc"><option value="1">überwiegend unversiegelt (Grünstreifen, Park)</option><option value="0.5" selected>zur Hälfte versiegelt</option><option value="0">überwiegend versiegelt (Baumscheibe im Pflaster)</option></select></div><div class="tg"><label class="mu"><input type="checkbox" id="txo" checked> Text, Titel und Legenden ausschliessen <span style="color:#d63c3c">(rot)</span></label></div><div class="gadv"><details id="ftr" class="ftr"><summary>Gelernte Farben und Stile</summary><div class="trw"><div id="trl" class="chips"></div><div class="tg"><input type="text" id="trnm" maxlength="40" placeholder="Stilname, z. B. Büro" aria-label="Stilname"><button type="button" id="trsv">Stil speichern</button></div><div id="trst"></div><div class="tg"><button type="button" id="trex">Stile exportieren</button><label class="trim">Stile importieren<input type="file" id="trim" accept=".json,application/json" hidden></label></div></div></details>
 <div class="tg"><button id="pipb">Pipette: Baumkrone</button><button id="pip">Pipette: andere Farbe</button><button id="more">Mehr Farben anzeigen</button></div>
 <details id="cld"><summary>Alle Farbgruppen anzeigen</summary><div id="cl"></div></details>
 <details><summary>Erweitert</summary><div class="tg"><label class="mu">Farbtoleranz <b id="tv">30</b><br><input type="range" id="tol" min="5" max="90" value="30"></label></div></details><details><summary>Kreise und Flächen sichern oder laden</summary><textarea id="cj" rows="3" placeholder="Hier erscheinen die Daten zum Kopieren, oder Daten einfügen und laden."></textarea><button id="cx">Daten erzeugen</button> <button id="ci">Daten laden</button></details></div></div>
-<p class="warn" id="gebw" role="status" hidden>Mit „Ausschnitt“ oder „Umriss“ den Straßenraum eingrenzen.</p>
+<p class="warn" id="gebw" role="status" hidden>Mit „Ausschnitt“ oder „Umriss“ den Strassenraum eingrenzen.</p>
 <div class="cw"><canvas id="cv"></canvas><canvas id="ov"></canvas><button type="button" class="tdel" id="tdel" aria-label="Baum löschen" title="Baum löschen (Entf)" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/></svg></button></div>
 
 <p class="mu stl"><span id="trh2" role="status" hidden></span> <span id="live" class="sr" role="status" aria-live="polite">Noch kein Plan geladen.</span><span id="stat"></span> <span id="ptn" role="status"></span></p></div></div>
 </div>
-<div class="wr"><div class="urb"><p class="urt">Untersuchungsraum: <b id="urp">–</b> <button type="button" class="ib" id="uri" aria-expanded="false" aria-controls="urpop" aria-label="Erklärung zur Flächenverteilung" title="Erklärung">ⓘ</button></p><p id="urpop" class="urpop" hidden>Anteil am Ausschnitt. Draufsicht: Unter Kronen liegende Beete zählen als Krone, für Begrünung und Versickerung aber mit.</p><div class="seg" role="group" aria-label="Untersuchungsraum"><button type="button" id="urS" aria-pressed="true">Straße</button><button type="button" id="urA" aria-pressed="false">Ganzer Ausschnitt</button></div><button type="button" class="urh" id="urh" hidden>Dächer zählen vermutlich mit. Straße anklicken: Fahrbahn und Gehsteig markieren.</button><button type="button" class="urh" id="urh2" hidden>Alternativ Dächer als „Außerhalb“ anklicken.</button><p class="warn urw" id="swn" hidden role="status">Straße jetzt nur aus deinen Klicks. Zurück stellt die Automatik wieder her.</p><p class="warn urw" id="urw" hidden>Für Plätze passt das Wien-Profil „Platz“ (30 % Begrünung, 60 % Überschirmung) besser.</p></div><div id="vchips" role="group" aria-label="Erkannte Oberflächen anzeigen"></div></div></div></section>
+<div class="wr"><div class="urb"><p class="urt">Untersuchungsraum: <b id="urp">–</b> <button type="button" class="ib" id="uri" aria-expanded="false" aria-controls="urpop" aria-label="Erklärung zur Flächenverteilung" title="Erklärung">ⓘ</button></p><p id="urpop" class="urpop" hidden>Anteil am Ausschnitt. Draufsicht: Unter Kronen liegende Beete zählen als Krone, für Begrünung und Versickerung aber mit.</p><div class="seg" role="group" aria-label="Untersuchungsraum"><button type="button" id="urS" aria-pressed="true">Strasse</button><button type="button" id="urA" aria-pressed="false">Ganzer Ausschnitt</button></div><button type="button" class="urh" id="urh" hidden>Dächer zählen vermutlich mit. Strasse anklicken: Fahrbahn und Gehsteig markieren.</button><button type="button" class="urh" id="urh2" hidden>Alternativ Dächer als „Ausserhalb“ anklicken.</button><p class="warn urw" id="swn" hidden role="status">Strasse jetzt nur aus deinen Klicks. Zurück stellt die Automatik wieder her.</p><p class="warn urw" id="urw" hidden>Für Plätze passt das Wien-Profil „Platz“ (30 % Begrünung, 60 % Überschirmung) besser.</p></div><div id="vchips" role="group" aria-label="Erkannte Oberflächen anzeigen"></div></div></div></section>
 <section id="ev"><div class="sh"><i>3</i><h2>Ergebnis und Qualität</h2></div>
 <div class="zpick" id="zpick"><div class="sh2">Zielwert wählen <em class="tag t1">Pflicht</em></div>
-<div class="zcards"><div class="zc" data-c="w"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#fff" stroke="#c9d1cc"/><path d="M1 20a19 19 0 0 1 38 0z" fill="#d52b1e"/></svg><div><b>Wien</b><span>Wien-Plan 2035, Straßenraum</span><select id="tzw"><option value="" selected disabled>Kategorie wählen …</option><option value="wsb">Straße im Bestand</option><option value="wss">Straße bei Stadtentwicklung</option><option value="wpl">Platz</option><option value="wga">Gartenstraße</option></select></div></div>
+<div class="zcards"><div class="zc" data-c="w"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#fff" stroke="#c9d1cc"/><path d="M1 20a19 19 0 0 1 38 0z" fill="#d52b1e"/></svg><div><b>Wien</b><span>Wien-Plan 2035, Strassenraum</span><select id="tzw"><option value="" selected disabled>Kategorie wählen …</option><option value="wsb">Strasse im Bestand</option><option value="wss">Strasse bei Stadtentwicklung</option><option value="wpl">Platz</option><option value="wga">Gartenstrasse</option></select></div></div>
 <div class="zc" data-c="z"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><defs><clipPath id="zc"><circle cx="20" cy="20" r="19"/></clipPath></defs><circle cx="20" cy="20" r="19" fill="#fff" stroke="#c9d1cc"/><path d="M0 40L40 0V40z" fill="#0f5fb8" clip-path="url(#zc)"/></svg><div><b>Zürich</b><span>Fachplanung Stadtbäume, Ziel 2050</span><select id="tzz"><option value="" selected disabled>Kategorie wählen …</option><option value="zg">Grüne Wohnstadt</option><option value="zu">Urbane Wohnstadt</option><option value="zp">Strassenparzellen</option></select></div></div>
 <button class="zc zn" id="tzn" data-c="n"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="none" stroke="#c9d1cc"/><path d="M12 20h16" stroke="#8a948e" stroke-width="2.4" stroke-linecap="round"/></svg><div><b>Ohne Zielwert</b><span>nur Pläne vergleichen</span></div></button></div></div>
 <div class="pinfo" id="pinfo" hidden></div>
@@ -286,39 +603,39 @@ details.as[open]>summary{color:var(--ac)}
 <div id="bars"></div><div class="tg noprint"><input type="text" id="rtt" aria-label="Berichtstitel" placeholder="Berichtstitel" maxlength="80" style="flex:1 1 180px;min-width:0;font:inherit;font-size:13.5px;height:34px;padding:0 10px;border:1px solid var(--ln);border-radius:9px;background:var(--card);color:var(--fg)"><button id="prt" type="button">Bericht drucken oder als PDF speichern</button></div><div class="bsv"><div class="sh2">Pläne vergleichen</div><div class="tg"><button id="bsave" class="pri">Für Vergleich speichern</button><button id="bclr">Vergleich löschen</button></div><p id="bstat" class="mu"></p></div>
 </div>
 <div class="resr"><select id="tz" hidden><option value="none">kein Zielwert</option>
-<optgroup label="Wien (Wien-Plan 2035, Straßenraum)"><option value="wsb">Wien: Straße im Bestand</option><option value="wss">Wien: Straße bei Stadtentwicklung</option><option value="wpl">Wien: Platz</option><option value="wga">Wien: Gartenstraße</option></optgroup>
+<optgroup label="Wien (Wien-Plan 2035, Strassenraum)"><option value="wsb">Wien: Strasse im Bestand</option><option value="wss">Wien: Strasse bei Stadtentwicklung</option><option value="wpl">Wien: Platz</option><option value="wga">Wien: Gartenstrasse</option></optgroup>
 <optgroup label="Zürich (Fachplanung Stadtbäume, Ziel 2050)"><option value="zg">Zürich: Grüne Wohnstadt</option><option value="zu">Zürich: Urbane Wohnstadt</option><option value="zp">Zürich: Strassenparzellen</option></optgroup></select>
-<p class="mu bhint noprint" id="bhint">Plan für den Vergleich speichern, dann zweiten Plan laden.</p><div class="grid4"><div class="card"><h3><span class="ic" data-ic="t"></span>Mikroklima-Anpassung</h3><div id="k1" class="sumv"></div><details class="dd"><summary>Details, Annahmen und Quellen</summary><p class="pr">Maß: Überschirmung durch Baumkronen, Begrünung und Versiegelung</p><div id="c1b"></div><div class="gt">Nicht berücksichtigt, bitte prüfen</div><ul class="cl"><li><input type="checkbox">Wind und Kaltluftbahnen</li><li><input type="checkbox">Sonneneinstrahlung, Beschattung und Ausrichtung des Freiraums</li><li><input type="checkbox">Anthropogene Wärmequellen (Verkehr, Gebäudetechnik)</li><li><input type="checkbox">Lokalklima, Hitzeinsel im Umfeld</li><li><input type="checkbox">Baumarten, Vitalität, Wasser, Schattenwurf</li></ul><p class="src">Quellen: <a href="https://www.wien.gv.at/spezial/wien-plan/" target="_blank" rel="noopener">Wien-Plan 2035</a> · <a href="https://www.stadt-zuerich.ch/de/umwelt-und-energie/natur/stadtbaeume/fachplanung-stadtbaeume.html" target="_blank" rel="noopener">Stadt Zürich, Fachplanung Stadtbäume</a></p></details></div>
-<div class="card"><h3><span class="ic" data-ic="r"></span>Regenwasser</h3><div id="k2" class="sumv"></div><details class="dd"><summary>Details, Annahmen und Quellen</summary><p class="pr">Maß: mittlerer Abflussbeiwert, also der Anteil des Regens, der oberirdisch abfließt. Weniger ist besser. Es gibt keine amtliche Zielmarke, verglichen wird mit Plan 1.</p><div id="c2b"></div><p class="mu">Der Boden unter den Baumkronen wird in Schritt 2 festgelegt.</p><div class="inp"><label for="rv">Belag der versiegelten Fläche</label><select id="rv"><option value="0.9">Asphalt oder Beton (0,9)</option><option value="0.7">Pflaster oder Platten (0,7)</option><option value="0.6">Pflaster mit breiten Fugen (0,6)</option><option value="0.25">Sickerpflaster (0,25)</option></select></div><div class="gt">Nicht berücksichtigt, bitte prüfen</div><ul class="cl"><li><input type="checkbox">Gefälle und Entwässerungsrichtung</li><li><input type="checkbox">Niederschlagsmengen, Starkregen-Szenarien</li><li><input type="checkbox">Versickerungsfähigkeit des Untergrunds, Grundwasserstand</li><li><input type="checkbox">Rückhalt und Notwasserwege (Mulden, Rigolen)</li></ul><p class="src">Quellen: <a href="https://www.frankenthal.de/ewf/de/abwasser/grundstuecksentwaesserung/informationen-fuer-den-bauherrn/abflussbeiwerte-nach-din1986-100-2016-12.pdf?cid=3n5" target="_blank" rel="noopener">DIN 1986-100, Tabelle 9, mittlere Abflussbeiwerte</a> · <a href="https://www.wwa-r.bayern.de/service/antraege/doc/dwa_a138_lfu.pdf" target="_blank" rel="noopener">DWA-A 138</a></p></details></div>
-<div class="card"><h3><span class="ic" data-ic="l"></span>Lärmpegel</h3><div id="k3" class="sumv"></div><details class="dd"><summary>Details, Annahmen und Quellen</summary><p class="pr">Maß: Tempo, Belag und Verkehrsmenge des Kfz-Verkehrs. Hier lassen sich Plan 1 und Plan 2 einstellen.</p><div id="c3b"></div><div class="inp"><label for="v0">Tempo Plan 1</label><select id="v0"><option value="50">50 km/h</option><option value="40">40 km/h (interpoliert)</option><option value="30">30 km/h</option><option value="20">20 km/h (Begegnungszone, Spannweite)</option><option value="5">Schritttempo (Wohnstraße, Fußgängerzone)</option></select><label for="v1">Tempo Plan 2</label><select id="v1"><option value="50" selected>50 km/h</option><option value="40">40 km/h (interpoliert)</option><option value="30">30 km/h</option><option value="20">20 km/h (Begegnungszone, Spannweite)</option><option value="5">Schritttempo (Wohnstraße, Fußgängerzone)</option></select><label for="b0">Belag Plan 1</label><select id="b0"><option value="k">konventionell</option><option value="l">lärmarm</option></select><label for="b1">Belag Plan 2</label><select id="b1"><option value="k">konventionell</option><option value="l">lärmarm</option></select><label for="q1">Kfz-Verkehr Plan 2, in % der heutigen Menge<br><span class="mu" style="font-size:12px">100 % = gleich viel wie heute, 50 % = halb so viel (z. B. weniger Durchgangsverkehr), 150 % = anderthalb mal so viel. Eine Schätzung genügt.</span></label><input type="number" id="q1" min="1" max="500" value="100"></div>
+<p class="mu bhint noprint" id="bhint">Plan für den Vergleich speichern, dann zweiten Plan laden.</p><div class="grid4"><div class="card"><h3><span class="ic" data-ic="t"></span>Mikroklima-Anpassung</h3><div id="k1" class="sumv"></div><details class="dd"><summary>Details, Annahmen und Quellen</summary><p class="pr">Mass: Überschirmung durch Baumkronen, Begrünung und Versiegelung</p><div id="c1b"></div><div class="gt">Nicht berücksichtigt, bitte prüfen</div><ul class="cl"><li><input type="checkbox">Wind und Kaltluftbahnen</li><li><input type="checkbox">Sonneneinstrahlung, Beschattung und Ausrichtung des Freiraums</li><li><input type="checkbox">Anthropogene Wärmequellen (Verkehr, Gebäudetechnik)</li><li><input type="checkbox">Lokalklima, Hitzeinsel im Umfeld</li><li><input type="checkbox">Baumarten, Vitalität, Wasser, Schattenwurf</li></ul><p class="src">Quellen: <a href="https://www.wien.gv.at/spezial/wien-plan/" target="_blank" rel="noopener">Wien-Plan 2035</a> · <a href="https://www.stadt-zuerich.ch/de/umwelt-und-energie/natur/stadtbaeume/fachplanung-stadtbaeume.html" target="_blank" rel="noopener">Stadt Zürich, Fachplanung Stadtbäume</a></p></details></div>
+<div class="card"><h3><span class="ic" data-ic="r"></span>Regenwasser</h3><div id="k2" class="sumv"></div><details class="dd"><summary>Details, Annahmen und Quellen</summary><p class="pr">Mass: mittlerer Abflussbeiwert, also der Anteil des Regens, der oberirdisch abfliesst. Weniger ist besser. Es gibt keine amtliche Zielmarke, verglichen wird mit Plan 1.</p><div id="c2b"></div><p class="mu">Der Boden unter den Baumkronen wird in Schritt 2 festgelegt.</p><div class="inp"><label for="rv">Belag der versiegelten Fläche</label><select id="rv"><option value="0.9">Asphalt oder Beton (0,9)</option><option value="0.7">Pflaster oder Platten (0,7)</option><option value="0.6">Pflaster mit breiten Fugen (0,6)</option><option value="0.25">Sickerpflaster (0,25)</option></select></div><div class="gt">Nicht berücksichtigt, bitte prüfen</div><ul class="cl"><li><input type="checkbox">Gefälle und Entwässerungsrichtung</li><li><input type="checkbox">Niederschlagsmengen, Starkregen-Szenarien</li><li><input type="checkbox">Versickerungsfähigkeit des Untergrunds, Grundwasserstand</li><li><input type="checkbox">Rückhalt und Notwasserwege (Mulden, Rigolen)</li></ul><p class="src">Quellen: <a href="https://www.frankenthal.de/ewf/de/abwasser/grundstuecksentwaesserung/informationen-fuer-den-bauherrn/abflussbeiwerte-nach-din1986-100-2016-12.pdf?cid=3n5" target="_blank" rel="noopener">DIN 1986-100, Tabelle 9, mittlere Abflussbeiwerte</a> · <a href="https://www.wwa-r.bayern.de/service/antraege/doc/dwa_a138_lfu.pdf" target="_blank" rel="noopener">DWA-A 138</a></p></details></div>
+<div class="card"><h3><span class="ic" data-ic="l"></span>Lärmpegel</h3><div id="k3" class="sumv"></div><details class="dd"><summary>Details, Annahmen und Quellen</summary><p class="pr">Mass: Tempo, Belag und Verkehrsmenge des Kfz-Verkehrs. Hier lassen sich Plan 1 und Plan 2 einstellen.</p><div id="c3b"></div><div class="inp"><label for="v0">Tempo Plan 1</label><select id="v0"><option value="50">50 km/h</option><option value="40">40 km/h (interpoliert)</option><option value="30">30 km/h</option><option value="20">20 km/h (Begegnungszone, Spannweite)</option><option value="5">Schritttempo (Wohnstrasse, Fussgängerzone)</option></select><label for="v1">Tempo Plan 2</label><select id="v1"><option value="50" selected>50 km/h</option><option value="40">40 km/h (interpoliert)</option><option value="30">30 km/h</option><option value="20">20 km/h (Begegnungszone, Spannweite)</option><option value="5">Schritttempo (Wohnstrasse, Fussgängerzone)</option></select><label for="b0">Belag Plan 1</label><select id="b0"><option value="k">konventionell</option><option value="l">lärmarm</option></select><label for="b1">Belag Plan 2</label><select id="b1"><option value="k">konventionell</option><option value="l">lärmarm</option></select><label for="q1">Kfz-Verkehr Plan 2, in % der heutigen Menge<br><span class="mu" style="font-size:12px">100 % = gleich viel wie heute, 50 % = halb so viel (z. B. weniger Durchgangsverkehr), 150 % = anderthalb mal so viel. Eine Schätzung genügt.</span></label><input type="number" id="q1" min="1" max="500" value="100"></div>
 <div class="gt">Nicht berücksichtigt, bitte prüfen</div><ul class="cl"><li><input type="checkbox">Verkehrsfrequenz, Spitzenzeiten, Schwerverkehr</li><li><input type="checkbox">Andere Quellen (Gewerbe, Gastronomie, Bahn)</li><li><input type="checkbox">Reflexion an Fassaden, Abschirmung</li><li><input type="checkbox">Klangqualität (Wasser, Vegetation, Ruhezonen)</li></ul><p class="src">Quellen: <a href="https://www.bafu.admin.ch/de/geschwindigkeitsreduktion" target="_blank" rel="noopener">BAFU, Geschwindigkeitsreduktion</a> · <a href="https://www.bafu.admin.ch/de/leise-strassen" target="_blank" rel="noopener">BAFU, Leise Strassen</a> · <a href="https://www.cerclebruit.ch/studies/vreduktion/2019_T30_auf_HVS.pdf" target="_blank" rel="noopener">Cercle Bruit, Tempo 30 (2019)</a> · <a href="https://www.cerclebruit.ch/studies/vreduktion/0708_1_1_VSS_2012_214_Beurt_Laermwirkung_T30.pdf" target="_blank" rel="noopener">VSS 2012, Lärmwirkung Tempo 30</a></p></details></div>
-<div class="card"><h3><span class="ic" data-ic="o"></span>Artenvielfalt und Habitate</h3><div id="k4" class="sumv"></div><details class="dd"><summary>Details, Annahmen und Quellen</summary><p class="pr">Maß: Biotopflächenfaktor am Boden. 0 = komplett versiegelt, 1 = komplett begrünt mit Bodenanschluss</p><div id="c4b"></div><div class="sp"><div class="gt">Was ist wichtig für zwei typische Zielarten?</div><div class="spt" role="group" aria-label="Zielart wählen"><button class="spb on" data-sp="a"><span class="ic" data-ic="a"></span>Amsel</button><button class="spb" data-sp="i"><span class="ic" data-ic="i"></span>Igel</button></div><div class="spc"><div class="spx on" data-sp="a"><ul class="cl"><li><input type="checkbox">Bäume oder dichte Sträucher und Hecken zum Nisten, mit Sichtschutz</li><li><input type="checkbox">Unbefestigter Boden mit Rasen oder Laub, um Regenwürmer und Insekten zu finden</li><li><input type="checkbox">Beerensträucher für Herbst und Winter</li></ul></div><div class="spx" data-sp="i"><ul class="cl"><li><input type="checkbox">Dichte Sträucher, Laub- und Reisighaufen als Versteck und Nistplatz</li><li><input type="checkbox">Durchgänge in Zäunen und Mauern, mindestens 10 × 10 cm</li><li><input type="checkbox">Unversiegelter Boden mit Insekten, Schnecken und Regenwürmern</li></ul></div></div><p class="src">Quellen: <a href="https://www.waldwissen.net/de/lebensraum-wald/tiere-im-wald/voegel/die-amsel-vom-wald-in-die-stadt" target="_blank" rel="noopener">Waldwissen, Amsel</a> · <a href="https://www.nabu.de/tiere-und-pflanzen/voegel/portraets/amsel/" target="_blank" rel="noopener">NABU, Amsel</a> · <a href="https://www.nabu.de/aktiv-werden/naturnah-gaertnern/tiere-im-garten/den-garten-igelfreundlich-gestalten" target="_blank" rel="noopener">NABU, Igel</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10417487" target="_blank" rel="noopener">Nistplätze des Igels</a></p></div><div class="gt">Nicht berücksichtigt, bitte prüfen</div><ul class="cl"><li><input type="checkbox">Räumliche Distanz zu Biotopen, Vernetzung im Umfeld</li><li><input type="checkbox">Standortgerechte, heimische Pflanzenwahl, Strukturvielfalt</li><li><input type="checkbox">Barrieren, Lichtverschmutzung</li></ul><p class="src">Quellen: <a href="https://www.berlin.de/sen/uvk/_assets/natur-gruen/landschaftsplanung/bff-biotopflaechenfaktor/bff-muster_textliche-festsetzungen.pdf" target="_blank" rel="noopener">Berlin, Biotopflächenfaktor, Anrechnungsfaktoren</a></p></details></div>
+<div class="card"><h3><span class="ic" data-ic="o"></span>Artenvielfalt und Habitate</h3><div id="k4" class="sumv"></div><details class="dd"><summary>Details, Annahmen und Quellen</summary><p class="pr">Mass: Biotopflächenfaktor am Boden. 0 = komplett versiegelt, 1 = komplett begrünt mit Bodenanschluss</p><div id="c4b"></div><div class="sp"><div class="gt">Was ist wichtig für zwei typische Zielarten?</div><div class="spt" role="group" aria-label="Zielart wählen"><button class="spb on" data-sp="a"><span class="ic" data-ic="a"></span>Amsel</button><button class="spb" data-sp="i"><span class="ic" data-ic="i"></span>Igel</button></div><div class="spc"><div class="spx on" data-sp="a"><ul class="cl"><li><input type="checkbox">Bäume oder dichte Sträucher und Hecken zum Nisten, mit Sichtschutz</li><li><input type="checkbox">Unbefestigter Boden mit Rasen oder Laub, um Regenwürmer und Insekten zu finden</li><li><input type="checkbox">Beerensträucher für Herbst und Winter</li></ul></div><div class="spx" data-sp="i"><ul class="cl"><li><input type="checkbox">Dichte Sträucher, Laub- und Reisighaufen als Versteck und Nistplatz</li><li><input type="checkbox">Durchgänge in Zäunen und Mauern, mindestens 10 × 10 cm</li><li><input type="checkbox">Unversiegelter Boden mit Insekten, Schnecken und Regenwürmern</li></ul></div></div><p class="src">Quellen: <a href="https://www.waldwissen.net/de/lebensraum-wald/tiere-im-wald/voegel/die-amsel-vom-wald-in-die-stadt" target="_blank" rel="noopener">Waldwissen, Amsel</a> · <a href="https://www.nabu.de/tiere-und-pflanzen/voegel/portraets/amsel/" target="_blank" rel="noopener">NABU, Amsel</a> · <a href="https://www.nabu.de/aktiv-werden/naturnah-gaertnern/tiere-im-garten/den-garten-igelfreundlich-gestalten" target="_blank" rel="noopener">NABU, Igel</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10417487" target="_blank" rel="noopener">Nistplätze des Igels</a></p></div><div class="gt">Nicht berücksichtigt, bitte prüfen</div><ul class="cl"><li><input type="checkbox">Räumliche Distanz zu Biotopen, Vernetzung im Umfeld</li><li><input type="checkbox">Standortgerechte, heimische Pflanzenwahl, Strukturvielfalt</li><li><input type="checkbox">Barrieren, Lichtverschmutzung</li></ul><p class="src">Quellen: <a href="https://www.berlin.de/sen/uvk/_assets/natur-gruen/landschaftsplanung/bff-biotopflaechenfaktor/bff-muster_textliche-festsetzungen.pdf" target="_blank" rel="noopener">Berlin, Biotopflächenfaktor, Anrechnungsfaktoren</a></p></details></div>
 </div><div class="cmpl" id="cmpl"><div class="sh2">Vergleich mehrerer Pläne</div><p class="mu noprint">Plan laden, auswerten, hinzufügen. Dann den nächsten Plan laden. Bis zu 4 Pläne, der erste ist der Bezug für die Differenzen.</p><div class="tg noprint"><button id="cadd" class="pri" type="button">Plan zur Vergleichsliste</button><button id="cclr" type="button">Liste leeren</button></div><p id="cstat" class="mu noprint" role="status"></p><div id="ctab"></div></div></div></div></div></section>
 
 
 <section id="adv" class="noprint" aria-label="Advanced"><div class="sh"><i>A</i><h2>Advanced: Ort, Sonne und Schatten</h2></div>
-<div class="advw"><div class="advm"><div class="adv-map" id="aMap" role="application" aria-label="Karte mit Plan in der Mitte"><img id="aPl" alt="" hidden><img id="aSh" alt="" hidden><div class="cr"></div><div class="asc" id="aSc" hidden><i></i><span></span></div><div class="cmp" aria-hidden="true"><svg viewBox="-22 -22 44 44"><g id="aArr"><path d="M0 -17L5 4L0 1L-5 4Z" fill="#d33333"/><text y="15" text-anchor="middle" font-size="9" font-weight="700" fill="#222" font-family="sans-serif">N</text></g></svg></div><div class="zm"><button type="button" id="aZi" aria-label="Hineinzoomen">+</button><button type="button" id="aZo" aria-label="Herauszoomen">−</button></div><div class="at">© OpenStreetMap-Mitwirkende</div><canvas id="aTc" aria-label="Bäume in der Karte, anklicken oder mit Rahmen auswählen"></canvas><button type="button" class="hdl" id="aHr" hidden aria-label="Plan drehen" title="Plan drehen"></button><button type="button" class="hdl hs" id="aHs" hidden aria-label="Plan skalieren" title="Plan skalieren"></button></div></div>
+<div class="advw"><div class="advm"><div class="adv-map" id="aMap" role="application" aria-label="Karte mit Plan in der Mitte"><img id="aPl" alt="" hidden><img id="aSh" alt="" hidden><div class="cr"></div><div class="asc" id="aSc" hidden><i></i><span></span></div><div class="cmp" aria-hidden="true"><svg viewBox="-22 -22 44 44"><g id="aArr"><path d="M0 -17L5 4L0 1L-5 4Z" fill="#d33333"/><text y="15" text-anchor="middle" font-size="9" font-weight="700" fill="#222" font-family="sans-serif">N</text></g></svg></div><div class="zm"><button type="button" id="aZi" aria-label="Hineinzoomen">+</button><button type="button" id="aZo" aria-label="Herauszoomen">−</button></div><div class="at">© OpenStreetMap-Mitwirkende</div><p class="tile-err" id="aTileErr" hidden>Kartenkacheln laden nicht. Internetverbindung oder Blocker prüfen.</p><canvas id="aTc" aria-label="Bäume in der Karte, anklicken oder mit Rahmen auswählen"></canvas><button type="button" class="hdl" id="aHr" hidden aria-label="Plan drehen" title="Plan drehen"></button><button type="button" class="hdl hs" id="aHs" hidden aria-label="Plan skalieren" title="Plan skalieren"></button></div></div>
 <div class="advs">
-<details class="as" name="astep" id="as1" open><summary>Verorten</summary><div class="asb"><div class="advf"><label>Ort oder Adresse<input type="text" id="aQ" placeholder="z. B. Brauerstraße" autocomplete="off"></label><button type="button" id="aGo">Suchen</button></div>
+<details class="as" name="astep" id="as1" open><summary>Verorten</summary><div class="asb"><div class="advf"><label>Ort oder Adresse<input type="text" id="aQ" placeholder="z. B. Brauerstrasse" autocomplete="off"></label><button type="button" id="aGo">Suchen</button></div>
 <div class="advg"><label>Drehung des Plans <span id="aRotv">0°</span><input type="range" id="aRot" min="-180" max="180" step="1" value="0"></label><label>Deckkraft<input type="range" id="aOp" min="0.2" max="1" step="0.05" value="0.6"></label><div class="fitw"><button type="button" id="aFit">Zoom passend zur Fläche</button></div></div>
 <div class="tg"><button type="button" id="aGp">Verorten mit zwei Passpunkten</button></div><p class="mu" id="aGpt" aria-live="polite"></p>
-<p class="mu" id="aPos" aria-live="polite">Karte unter dem Plan verschieben und zoomen, bis der Plan auf der Straße liegt.</p>
-<div class="advg"><label>Straßenfläche (m²)<input type="number" id="aA" min="0" step="1" placeholder="z. B. 2296"></label></div></div></details>
-<details class="as" name="astep" id="as2"><summary>Bäume</summary><div class="asb"><div class="advg"><label title="Annahme für alle Bäume, Krone als Ellipsoid zwischen Ansatz und Spitze"><span>Baumhöhe <b id="aHv">12 m</b></span><input type="range" id="aH" value="12" min="6" max="30" step="0.5"></label><label title="Annahme für alle Bäume, Höhe des Kronenansatzes über dem Boden"><span>Kronenansatz <b id="aKv">4,5 m</b></span><input type="range" id="aK" value="4.5" min="2" max="10" step="0.5"></label></div><div class="atr"><div class="atl"><span>Baumgröße</span><span id="atn" class="mu" aria-live="polite">Alle Bäume</span></div><div class="atc" role="group" aria-label="Größenklasse"><button type="button" class="atb" data-h="8" title="Richtwert 8 m Gesamthöhe">Klein <small>8 m</small></button><button type="button" class="atb" data-h="12" title="Richtwert 12 m Gesamthöhe">Mittel <small>12 m</small></button><button type="button" class="atb" data-h="18" title="Richtwert 18 m Gesamthöhe">Groß <small>18 m</small></button><button type="button" id="atx" hidden>Auswahl aufheben</button></div><p class="mu atm">Baum in der Karte anklicken oder Rahmen ziehen, dann Größe wählen. Ohne Auswahl gilt sie für alle Bäume.</p></div></div></details>
+<p class="mu" id="aPos" aria-live="polite">Karte unter dem Plan verschieben und zoomen, bis der Plan auf der Strasse liegt.</p>
+<div class="advg"><label>Strassenfläche (m²)<input type="number" id="aA" min="0" step="1" placeholder="z. B. 2296"></label></div></div></details>
+<details class="as" name="astep" id="as2"><summary>Bäume</summary><div class="asb"><div class="advg"><label title="Annahme für alle Bäume, Krone als Ellipsoid zwischen Ansatz und Spitze"><span>Baumhöhe <b id="aHv">12 m</b></span><input type="range" id="aH" value="12" min="6" max="30" step="0.5"></label><label title="Annahme für alle Bäume, Höhe des Kronenansatzes über dem Boden"><span>Kronenansatz <b id="aKv">4,5 m</b></span><input type="range" id="aK" value="4.5" min="2" max="10" step="0.5"></label></div><div class="atr"><div class="atl"><span>Baumgrösse</span><span id="atn" class="mu" aria-live="polite">Alle Bäume</span></div><div class="atc" role="group" aria-label="Grössenklasse"><button type="button" class="atb" data-h="8" title="Richtwert 8 m Gesamthöhe">Klein <small>8 m</small></button><button type="button" class="atb" data-h="12" title="Richtwert 12 m Gesamthöhe">Mittel <small>12 m</small></button><button type="button" class="atb" data-h="18" title="Richtwert 18 m Gesamthöhe">Gross <small>18 m</small></button><button type="button" id="atx" hidden>Auswahl aufheben</button></div><p class="mu atm">Baum in der Karte anklicken oder Rahmen ziehen, dann Grösse wählen. Ohne Auswahl gilt sie für alle Bäume.</p></div></div></details>
 <details class="as" name="astep" id="as3"><summary>Sonne und Schatten</summary><div class="asb"><div class="advg adv2"><label>Stichtag<input type="date" id="aD"></label><label><span>Uhrzeit <b id="aTv">15:00</b></span><input type="range" id="aT" min="6" max="20" step="0.25" value="15"></label></div>
 <div id="aOut" class="mu" aria-live="polite">Erst Plan auf der Karte verorten.</div>
 <canvas id="aSv" style="display:none"></canvas></div></details>
 <details class="as" name="astep" id="as5"><summary>Biotopwert</summary><div class="asb"><div class="atr"><div class="atl"><span>Typ</span><span class="mu"><span id="btn" aria-live="polite">Alle Elemente</span> <button type="button" id="btx" class="lk" hidden>aufheben</button></span></div><div class="atc" role="group" aria-label="Biotoptyp"><button type="button" class="bsb on" data-k="t" data-v="0">Einzelbaum</button><button type="button" class="bsb" data-k="t" data-v="1" title="B112, 10 Wertpunkte je m²">Gebüsch</button></div></div><div class="atr" id="bGr"><div class="atl"><span>Einzelbäume</span></div><div class="atc" role="group" aria-label="Ausprägung"><button type="button" class="bsb on" data-k="a" data-v="0">Jung</button><button type="button" class="bsb" data-k="a" data-v="1">Mittel</button><button type="button" class="bsb" data-k="a" data-v="2">Alt</button></div><div class="atc" role="group" aria-label="Herkunft"><button type="button" class="bsb on" data-k="h" data-v="0">Einheimisch</button><button type="button" class="bsb" data-k="h" data-v="1">Gebietsfremd</button></div></div><p class="mu atm">Element in der Karte anklicken oder Rahmen ziehen, dann Typ wählen. Ohne Auswahl gilt die Wahl für alle.</p><div id="bOut" class="mu" aria-live="polite">Erst Entwurf laden und prüfen.</div></div></details>
-<details class="as" name="astep" id="as4"><summary>Annahmen</summary><div class="asb"><p class="pr">Sonnenstand: Rechenweg des NOAA Solar Calculators (Meeus), aus Breite, Länge, Datum und Uhrzeit, ohne Refraktion. Zeitzone in Europa MEZ/MESZ, sonst Länge ÷ 15°. Schatten: Jede erkannte Baumkrone gilt als Ellipsoid zwischen Kronenansatz und Gesamthöhe, der Durchmesser kommt aus dem Plan. Seine Projektion mit Sonnenhöhe und Azimut auf den Boden ergibt den Schatten. Der Maßstab folgt aus der Straßenfläche in m². Der Anteil bezieht sich auf die ausgewertete Straßenfläche, Kronendeckung bleibt die Senkrechtprojektion. Nicht enthalten: Gebäude und Masten, Baumstämme, Kronentransparenz, Bäume außerhalb der Straßenfläche, Hangneigung. Noch nicht gerechnet: Oberflächentemperatur, Strahlungsbilanz, Regenabfluss, Lärmausbreitung. Das ist eine Schattenrechnung und keine Temperaturprognose. Kartendaten und Ortssuche: OpenStreetMap, die Anfragen gehen erst beim Öffnen dieses Modus an openstreetmap.org. Der Plan bleibt im Browser.</p><p class="pr"><b>Annahmen.</b> Kronenansatz 4,5 m: Lichtraumprofil über Fahrbahnen mindestens 4,50 m, über Geh- und Radwegen 2,50 m (<a href="https://www.berlin.de/ba-charlottenburg-wilmersdorf/verwaltung/aemter/strassen-und-gruenflaechen/gruenflaechen/artikel.1185474.php" target="_blank" rel="noopener">Bezirksamt Charlottenburg-Wilmersdorf, Baumpflegemaßnahmen</a>, Angabe für Berlin, abgerufen 05.12.2026). Größenklassen klein 8 m, mittel 12 m, groß 18 m Gesamthöhe: Richtwerte, orientiert an Höhe und Breite je Art in der <a href="https://strassenbaumliste.galk.de" target="_blank" rel="noopener">GALK-Straßenbaumliste</a>, nicht für eine Art gemessen. Für Zürich gelten abweichende Lichtraumprofile, dort noch nicht geprüft. Die Höhe jedes Baums ist gewählt, nicht aus dem Plan gemessen.</p><p class="pr"><b>Biotopwert.</b> Wertpunkte je m² nach der <a href="https://www.stmuv.bayern.de/themen/naturschutz/eingriffe/doc/biotopwertliste.pdf" target="_blank" rel="noopener">Biotopwertliste zur BayKompV</a> (Bayern, Stand 28.02.2014, gelesen 06.12.2026): versiegelt P411 = 0; Einzelbäume einheimisch B311 / B312 / B313 = 5 / 9 / 12, gebietsfremd B321 / B322 / B323 = 4 / 8 / 11 (Sternwerte der Liste: Grundwert 4 bzw. 5 möglich). Bewertet wird flächenbezogen, hier mit der Kronenfläche aus dem Plan. Grün ohne belegten Wert (Rasen, Beet, Dach) steht nicht in der Liste und wird nicht bewertet. Ausprägung und Herkunft sind gewählt, nicht aus dem Plan erkannt. Orientierung, ersetzt keine Kartierung. Wien und Zürich haben eigene Verfahren, noch nicht geprüft.</p></div></details>
+<details class="as" name="astep" id="as4"><summary>Annahmen</summary><div class="asb"><p class="pr">Sonnenstand: Rechenweg des NOAA Solar Calculators (Meeus), aus Breite, Länge, Datum und Uhrzeit, ohne Refraktion. Zeitzone in Europa MEZ/MESZ, sonst Länge ÷ 15°. Schatten: Jede erkannte Baumkrone gilt als Ellipsoid zwischen Kronenansatz und Gesamthöhe, der Durchmesser kommt aus dem Plan. Seine Projektion mit Sonnenhöhe und Azimut auf den Boden ergibt den Schatten. Der Massstab folgt aus der Strassenfläche in m². Der Anteil bezieht sich auf die ausgewertete Strassenfläche, Kronendeckung bleibt die Senkrechtprojektion. Nicht enthalten: Gebäude und Masten, Baumstämme, Kronentransparenz, Bäume ausserhalb der Strassenfläche, Hangneigung. Noch nicht gerechnet: Oberflächentemperatur, Strahlungsbilanz, Regenabfluss, Lärmausbreitung. Das ist eine Schattenrechnung und keine Temperaturprognose. Kartendaten und Ortssuche: OpenStreetMap, die Anfragen gehen erst beim Öffnen dieses Modus an openstreetmap.org. Der Plan bleibt im Browser.</p><p class="pr"><b>Annahmen.</b> Kronenansatz 4,5 m: Lichtraumprofil über Fahrbahnen mindestens 4,50 m, über Geh- und Radwegen 2,50 m (<a href="https://www.berlin.de/ba-charlottenburg-wilmersdorf/verwaltung/aemter/strassen-und-gruenflaechen/gruenflaechen/artikel.1185474.php" target="_blank" rel="noopener">Bezirksamt Charlottenburg-Wilmersdorf, Baumpflegemassnahmen</a>, Angabe für Berlin, abgerufen 05.12.2026). Grössenklassen klein 8 m, mittel 12 m, gross 18 m Gesamthöhe: Richtwerte, orientiert an Höhe und Breite je Art in der <a href="https://strassenbaumliste.galk.de" target="_blank" rel="noopener">GALK-Strassenbaumliste</a>, nicht für eine Art gemessen. Für Zürich gelten abweichende Lichtraumprofile, dort noch nicht geprüft. Die Höhe jedes Baums ist gewählt, nicht aus dem Plan gemessen.</p><p class="pr"><b>Biotopwert.</b> Wertpunkte je m² nach der <a href="https://www.stmuv.bayern.de/themen/naturschutz/eingriffe/doc/biotopwertliste.pdf" target="_blank" rel="noopener">Biotopwertliste zur BayKompV</a> (Bayern, Stand 28.02.2014, gelesen 06.12.2026): versiegelt P411 = 0; Einzelbäume einheimisch B311 / B312 / B313 = 5 / 9 / 12, gebietsfremd B321 / B322 / B323 = 4 / 8 / 11 (Sternwerte der Liste: Grundwert 4 bzw. 5 möglich). Bewertet wird flächenbezogen, hier mit der Kronenfläche aus dem Plan. Grün ohne belegten Wert (Rasen, Beet, Dach) steht nicht in der Liste und wird nicht bewertet. Ausprägung und Herkunft sind gewählt, nicht aus dem Plan erkannt. Orientierung, ersetzt keine Kartierung. Wien und Zürich haben eigene Verfahren, noch nicht geprüft.</p></div></details>
 </div></div></section>
 <footer class="foot noprint"><p class="mu">Rückmeldung, Fehler oder Ideen: <a href="https://github.com/Urban-Paul/strassenraum_tool/issues/new" target="_blank" rel="noopener">hier melden</a>. Die Auswertung läuft vollständig im Browser, der Plan wird nicht hochgeladen. Nur im Modus Advanced werden Kartenkacheln und die Ortssuche von OpenStreetMap geladen. Besucher werden ohne Cookies und ohne personenbezogene Daten gezählt (GoatCounter). <a href="start.html">Zur Startseite</a></p></footer></main><div id="rep" aria-hidden="true"></div><div id="bird" aria-hidden="true"><svg viewBox="0 0 48 38"><g class="legs"><path d="M22 28v7M27 28v7" stroke="#e8a317" stroke-width="2" stroke-linecap="round" fill="none"/></g><path d="M3 19l14-4 2 9z" fill="#232a26"/><ellipse cx="24" cy="21" rx="13" ry="8" transform="rotate(-8 24 21)" fill="#232a26"/><circle cx="36" cy="14" r="6" fill="#232a26"/><path d="M41 12.5l7 2.5-7 2.5z" fill="#e8a317"/><circle cx="38" cy="12.5" r="1.4" fill="#fff"/><g class="wing"><path d="M16 20c6-11 15-12 21-8-3 6-8 10-14 11z" style="fill:var(--ac)"/></g></svg></div>
 <script>
 const $=s=>document.querySelector(s);
-const CAT=[["v","Versiegelt"],["s","Büsche / Beete"],["r","Rasen / Wiese"],["u","Sonstiges (Boden, übrige Flächen)"],["b","Baumkrone (nur ohne Kronenplan)"],["h","Außerhalb Straßenraum (Hintergrund, Gebäude, Privatgrund)"]];
+const CAT=[["v","Versiegelt"],["s","Büsche / Beete"],["r","Rasen / Wiese"],["u","Sonstiges (Boden, übrige Flächen)"],["b","Baumkrone (nur ohne Kronenplan)"],["h","Ausserhalb Strassenraum (Hintergrund, Gebäude, Privatgrund)"]];
 const ZT=[null,"v","s","r","u","h","k","w"],ZC={v:1,s:2,r:3,u:4,h:5,k:6,w:7},ZCOL={v:"#6b7078",s:"#0a7a30",r:"#7fcf5a",u:"#8a6a46",h:"#c0392b",k:"#222222",w:"#d4a017"};
 const im={b:null,k:null};
-let urT=0;function urSw(){if(UR!=="a")return;UR="s";const w=$("#swn");if(!w)return;w.textContent="Auf Straße umgestellt.";w.hidden=false;clearTimeout(urT);urT=setTimeout(()=>{w.hidden=true},4000)}
-function swNote(){let k=0;try{k=localStorage.getItem("swn")}catch(e){}if(k)return;try{localStorage.setItem("swn","1")}catch(e){}const w=$("#swn");if(!w)return;w.textContent="Straße jetzt nur aus deinen Klicks. Zurück stellt die Automatik wieder her.";w.hidden=false;clearTimeout(urT);urT=setTimeout(()=>{w.hidden=true},7000)}
+let urT=0;function urSw(){if(UR!=="a")return;UR="s";const w=$("#swn");if(!w)return;w.textContent="Auf Strasse umgestellt.";w.hidden=false;clearTimeout(urT);urT=setTimeout(()=>{w.hidden=true},4000)}
+function swNote(){let k=0;try{k=localStorage.getItem("swn")}catch(e){}if(k)return;try{localStorage.setItem("swn","1")}catch(e){}const w=$("#swn");if(!w)return;w.textContent="Strasse jetzt nur aus deinen Klicks. Zurück stellt die Automatik wieder her.";w.hidden=false;clearTimeout(urT);urT=setTimeout(()=>{w.hidden=true},7000)}
 let wdg=null;function wdgAdd(x,y){x=Math.round(x);y=Math.round(y);if(x<0||y<0||x>=W||y>=H)return;if(wdg&&wdg.s){if(stC&&stC.m&&stC.m[y*W+x]&&stE.some(e=>e.w&&e.a)&&UR!=="a")return;const wasA=UR==="a";urSw();if(!stE.some(e=>e.w&&e.a)&&!wasA)swNote();stE.push({a:true,w:[x,y,30]});stV++;summary();return}if(zm&&zm[y*W+x])return;zones.push({t:$("#zt").value,w:[x,y,30]});buildArea()}
 let UR="s",TXM=null,bx=null,hov=null,stE=[],stV=0,stC=null,stTab=false,stk=null,SMASK=null,CMASK=null,OUT=null,PH=false,PS=false,PL=false,rb=null,autoA=null,LAST=null,BASE=null,pal=[],D=null,W=0,H=0,crown=null,idx=null,cnt=[],un=0,pick=false,N=24,view=null,circ=[],sel=null,tmp=null,drag=null,ds=null,ed=null,areas=[],zones=[],cur=[],curT="area",am=null,zm=null,bmask=null,cntB=0,cntR=0,vc=null,FT=null;
 const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
@@ -355,7 +672,7 @@ if(tot<20)continue;let c=0,med=0,p10=0,gm=false,g10=false;for(let v=0;v<256;v++)
 if(med<225||p10<185)continue;
 for(let yy=y;yy<y+h;yy++)for(let xx=x;xx<x+w;xx++)out[yy*W+xx]=1}
 const of=new Float32Array(n);for(let p=0;p<n;p++)of[p]=out[p];const cm2=mrect(mrect(of,Math.floor(.012*M)|1,Math.floor(.03*M)|1,true),Math.floor(.012*M)|1,Math.floor(.03*M)|1,false),r=new Uint8Array(n);for(let p=0;p<n;p++)if(cm2[p]>.5)r[p]=1;return morph(r,1)}
-/* ---------- Umrandung (weiß) als Straßenfläche ---------- */
+/* ---------- Umrandung (weiss) als Strassenfläche ---------- */
 function findOutline(){const n=W*H,wm=new Uint8Array(n);for(let p=0,i=0;p<n;p++,i+=4)if(D[i+3]>=20&&Math.min(D[i],D[i+1],D[i+2])>=236)wm[p]=1;
 const lab=new Int32Array(n),st=new Int32Array(n);let best=0,bl=0,bt=0,L=0;for(let p0=0;p0<n;p0++){if(!wm[p0]||lab[p0])continue;L++;let sp=0,cnt=0,tb=0;st[sp++]=p0;lab[p0]=L;while(sp){const p=st[--sp];cnt++;const x=p%W,y=(p-x)/W;if(x===0||y===0||x===W-1||y===H-1)tb=1;if(x>0&&wm[p-1]&&!lab[p-1]){lab[p-1]=L;st[sp++]=p-1}if(x<W-1&&wm[p+1]&&!lab[p+1]){lab[p+1]=L;st[sp++]=p+1}if(y>0&&wm[p-W]&&!lab[p-W]){lab[p-W]=L;st[sp++]=p-W}if(y<H-1&&wm[p+W]&&!lab[p+W]){lab[p+W]=L;st[sp++]=p+W}}if(cnt>best){best=cnt;bl=L;bt=tb}}
 if(!bl||best<(W+H)*2||best>.12*n)return null;
@@ -426,7 +743,7 @@ T.forEach(p=>{g.fillStyle="#2f8f4e";g.beginPath();g.arc(p[0],p[1],34,0,7);g.fill
 return c.toDataURL("image/png")}
 $("#ex").onclick=()=>{const i=new Image();i.onerror=()=>{$("#out").textContent="Beispielplan konnte nicht erzeugt werden."};i.onload=()=>{try{$("#fbn").textContent="Beispielplan";im.b=i;im.k=null;init();recompute();runDet();setTimeout(()=>{try{circ=EXT.map(p=>({x:p[0],y:p[1],r:34,man:true}));areas=[[[0,120],[W,120],[W,440],[0,440]]];sel=null;buildArea();summary();draw();drawOv()}catch(e){$("#out").textContent="Fehler: "+e.message}},1200)}catch(e){$("#out").textContent="Fehler: "+e.message}};i.src=exampleImage()};
 document.querySelectorAll("input.fi").forEach(e=>e.addEventListener("change",()=>{const n=$("#"+e.id+"n");if(n)n.textContent=e.files[0]?e.files[0].name:"Keine Datei gewählt"}));
-const VER="1.93";
+const VER="1.94";
 function repImg(){const sv={view,stTab,TXM,sel};view=null;stTab=true;TXM=null;sel=null;let u="";try{draw();const c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");x.drawImage($("#cv"),0,0);x.drawImage($("#ov"),0,0);u=c.toDataURL("image/jpeg",.88)}finally{view=sv.view;stTab=sv.stTab;TXM=sv.TXM;sel=sv.sel;draw()}return u}
 const citySym=k=>k[0]==="w"?'<svg class="csy" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#fff" stroke="#c9d1cc"/><path d="M1 20a19 19 0 0 1 38 0z" fill="#d52b1e"/></svg>':'<svg class="csy" viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="zc3"><circle cx="20" cy="20" r="19"/></clipPath></defs><circle cx="20" cy="20" r="19" fill="#fff" stroke="#c9d1cc"/><path d="M0 40L40 0V40z" fill="#0f5fb8" clip-path="url(#zc3)"/></svg>';
 function fillReport(){const R=$("#rep"),m=metrics();if(!m){R.innerHTML='<div class="rp"><p>Kein Plan ausgewertet.</p></div>';return}
@@ -437,8 +754,8 @@ const head=z?`Kronendeckung ${pc1(m.ue)}, Zielwert ${z[0]} ${z[1]} %: ${df>=0?"e
 const rz=[z?z[1]/100:null,z&&z[2]!=null?z[2]/100:null,null],rv=[m.ue,m.beg,m.vers];
 const cards=[["Kronendeckung",pc1(m.ue),z?"Ziel "+z[1]+" %":"",st(m.ue,z?z[1]:null)],["Begrünung",pc1(m.beg),z&&z[2]!=null?"Ziel "+z[2]+" %":"",st(m.beg,z&&z[2]!=null?z[2]:null)],["Versiegelung inkl. Boden unter Kronen",pc1(m.vers),"",'<span class="rn">kein Zielwert</span>']].map((c,k)=>{const mx=Math.max(k?.2:.4,Math.ceil(Math.max(rv[k],rz[k]||0)*10)/10);return `<div class="rc"><span>${c[0]}</span>${mb(rv[k],mx,{tgt:rz[k],inv:k===2,a:c[0]+" "+c[1]})}<b>${c[1]}</b><em>${c[2]||"&nbsp;"} ${c[3]}</em></div>`}).join("")+`<div class="rc"><span>Regenwasser</span>${mb(m.psi*100,100,{rev:1,a:"Von 100 Litern Regen in den Kanal: "+Math.round(100*m.psi)})}<b>${Math.round(100*m.psi)} l</b><em>von 100 l Regen in den Kanal</em></div><div class="rc"><span>Biotopflächenfaktor</span><i></i><b>${pf(m.bff,2)}</b><em><span class="rn">kein Zielwert</span></em></div>`;
 const pie=pieHTML(LAST.P,LAST.A,LAST.tot,true),fazit=(z?`Die Kronendeckung liegt bei ${pc1(m.ue)} und damit ${pf(Math.abs(df))} Prozentpunkte ${df>=0?"über":"unter"} dem ${zwPhr(z[0])} (${z[1]} %).`:`Die Kronendeckung liegt bei ${pc1(m.ue)}, ein Zielwert ist nicht gewählt.`)+` Die Versiegelung beträgt ${pc1(m.vers)}, von 100 Litern Regen gehen ${Math.round(100*m.psi)} in den Kanal.`;
-const foot=`<b>Methode.</b> Das Planbild wird nach Farben in Straße, Baumkrone, Grün und versiegelte Fläche eingeteilt, Baumkronen werden als Kreise abgeleitet. Versiegelung einschließlich Boden unter Kronen. Flächenanteile beziehen sich auf ${UR==="a"?"alle Freiflächen im Ausschnitt (Gebäude ausgenommen)":"die Straßenfläche"}${a?" ("+a+" m² laut Angabe)":""}${im.full?", ausgewertet wurde ein Ausschnitt des Plans":""}.<br><b>Zielwert.</b> ${z?esc(z[0])+": "+esc(pr.n)+", abgerufen "+pr.d+(pr.b?"":", noch nicht gegen die Quelle geprüft")+".":"keiner gewählt."}<br><b>Genauigkeit.</b> Näherung aus dem Planbild, automatisch erkannt und noch nicht gegen GIS-Messungen geprüft.<br>Wie zukunftsfähig ist der Straßenraum? Version ${VER}, urban-paul.github.io/strassenraum_tool`;
-let h=`<div class="rp"><div class="rk"><div><h1>${nm}</h1><span>Auswertung vom ${ds} · Untersuchungsraum: ${UR==="a"?"Ganzer Ausschnitt":"Straßenraum"}</span></div><div class="rr"><b>${z?citySym(key)+esc(z[0]):"Ohne Zielwert"}</b><span>Version ${VER}</span></div></div><div class="ri"><img alt="Plan mit Baumkronen und Straßenfläche" decoding="sync" src="${repImg()}"><p class="rl"><i style="background:#2563eb"></i>Straßenfläche <i class="ring"></i>Baumkrone</p></div><div class="rg">${cards}</div><div class="rq">${pie}</div><p class="rs">${fazit}</p><p class="rf">${foot}</p></div>`;
+const foot=`<b>Methode.</b> Das Planbild wird nach Farben in Strasse, Baumkrone, Grün und versiegelte Fläche eingeteilt, Baumkronen werden als Kreise abgeleitet. Versiegelung einschliesslich Boden unter Kronen. Flächenanteile beziehen sich auf ${UR==="a"?"alle Freiflächen im Ausschnitt (Gebäude ausgenommen)":"die Strassenfläche"}${a?" ("+a+" m² laut Angabe)":""}${im.full?", ausgewertet wurde ein Ausschnitt des Plans":""}.<br><b>Zielwert.</b> ${z?esc(z[0])+": "+esc(pr.n)+", abgerufen "+pr.d+(pr.b?"":", noch nicht gegen die Quelle geprüft")+".":"keiner gewählt."}<br><b>Genauigkeit.</b> Näherung aus dem Planbild, automatisch erkannt und noch nicht gegen GIS-Messungen geprüft.<br>Wie zukunftsfähig ist der Strassenraum? Version ${VER}, urban-paul.github.io/strassenraum_tool`;
+let h=`<div class="rp"><div class="rk"><div><h1>${nm}</h1><span>Auswertung vom ${ds} · Untersuchungsraum: ${UR==="a"?"Ganzer Ausschnitt":"Strassenraum"}</span></div><div class="rr"><b>${z?citySym(key)+esc(z[0]):"Ohne Zielwert"}</b><span>Version ${VER}</span></div></div><div class="ri"><img alt="Plan mit Baumkronen und Strassenfläche" decoding="sync" src="${repImg()}"><p class="rl"><i style="background:#2563eb"></i>Strassenfläche <i class="ring"></i>Baumkrone</p></div><div class="rg">${cards}</div><div class="rq">${pie}</div><p class="rs">${fazit}</p><p class="rf">${foot}</p></div>`;
 if(CL.length>1){const c=document.createElement("div");c.innerHTML=$("#ctab").innerHTML;c.querySelectorAll(".noprint,button").forEach(x=>x.remove());c.querySelectorAll("tbody tr").forEach(tr=>{if(/^(Überschirmung|Begrünung|Versiegelung)$/.test(tr.firstElementChild.textContent.trim()))tr.remove()});h+=`<div class="rp rp2"><div class="rk"><div><h1>Vergleich</h1><span>${CL.length} Pläne, Differenzen in Prozentpunkten zum ersten Plan</span></div><div class="rr"><span>Version ${VER}</span></div></div>${c.innerHTML}</div>`}
 R.innerHTML=h}
 window.addEventListener("beforeprint",fillReport);{let RT=0;const _sr=summary;summary=function(){_sr.apply(this,arguments);clearTimeout(RT);RT=setTimeout(()=>{try{if(D&&LAST&&!document.hidden){fillReport();const i=$("#rep img");i&&i.decode&&i.decode().catch(()=>{})}}catch(e){}},1600)}}$("#prt").onclick=()=>{fillReport();const im=$("#rep img");(im&&im.decode?im.decode().catch(()=>{}):Promise.resolve()).then(()=>window.print())};if(location.hash==="#beispiel")setTimeout(()=>$("#ex").click(),200);
@@ -446,14 +763,14 @@ window.addEventListener("beforeprint",fillReport);{let RT=0;const _sr=summary;su
 function gebOpen(){return !!D&&!im.full&&!autoA&&!areas.length&&$("#fbn").textContent!=="Beispielplan"}
 function updGebiet(){const e=$("#gebw");if(e)e.hidden=!gebOpen();const d=$("#aDone2");if(d)d.hidden=ed!=="area"}
 const _smG=summary;summary=function(){_smG.apply(this,arguments);updGebiet()};
-function init(){const s=Math.min(1,1200/Math.max(im.b.width,im.b.height));W=Math.round(im.b.width*s);H=Math.round(im.b.height*s);D=px(im.b,W,H);const c=$("#cv");c.width=W;c.height=H;c.style.display="block";$("#ov").style.display="block";view=null;bx=null;areas=[];zones=[];cur=[];am=null;zm=null;bmask=null;circ=[];sel=null;autoA=null;stE=[];stV++;stC=null;TXM=null;try{TXM=findText()}catch(e){TXM=null}features();classify();pal=[];N=24;addColors(topColors(N));trPal();prepCrown();document.body.dataset.stage=document.body.dataset.stage==="2"?"2":"1";if(window.birdPlan)birdPlan();try{autoA=PH?findOutline():null}catch(e){autoA=null}buildArea();setTool("#mSel");$("#zinfo").textContent=autoA?"Weiße Umrandung als Straßenfläche übernommen. Unter „Straßenfläche“ zurücksetzen oder eigene Fläche zeichnen.":""}
+function init(){const s=Math.min(1,1200/Math.max(im.b.width,im.b.height));W=Math.round(im.b.width*s);H=Math.round(im.b.height*s);D=px(im.b,W,H);const c=$("#cv");c.width=W;c.height=H;c.style.display="block";$("#ov").style.display="block";view=null;bx=null;areas=[];zones=[];cur=[];am=null;zm=null;bmask=null;circ=[];sel=null;autoA=null;stE=[];stV++;stC=null;TXM=null;try{TXM=findText()}catch(e){TXM=null}features();classify();pal=[];N=24;addColors(topColors(N));trPal();prepCrown();document.body.dataset.stage=document.body.dataset.stage==="2"?"2":"1";if(window.birdPlan)birdPlan();try{autoA=PH?findOutline():null}catch(e){autoA=null}buildArea();setTool("#mSel");$("#zinfo").textContent=autoA?"Weisse Umrandung als Strassenfläche übernommen. Unter „Strassenfläche“ zurücksetzen oder eigene Fläche zeichnen.":""}
 function prepCrown(){crown=null;if(!im.k||!W)return;const e=px(im.k,W,H);crown=new Uint8Array(W*H);for(let i=0,p=0;i<e.length;i+=4,p++)crown[p]=e[i+3]>=20&&Math.min(e[i],e[i+1],e[i+2])<=235?1:0}
 function recompute(){if(!D)return;const t=+$("#tol").value,t2=t*t,ch=new Map();idx=new Int16Array(W*H);cnt=pal.map(()=>0);un=0;cntB=0;cntR=0;const trI=pal.map((p,j)=>p.tr?j:-1).filter(j=>j>=0),TB=false,TRr=pal.some(p=>p.tr&&p.cat==="r"),tc=new Map();
 for(let i=0,p=0;i<D.length;i+=4,p++){if(D[i+3]<20){idx[p]=-2;continue}let k;{const r=D[i],g=D[i+1],b=D[i+2],key=(r>>2)<<12|(g>>2)<<6|(b>>2);let m=-1;if(trI.length){m=tc.get(key);if(m===undefined){m=trMatch(r,g,b,trI);tc.set(key,m)}}if(m>=0)k=m;else if(vc[p]&&!(vc[p]===1&&TB)&&!(vc[p]===2&&TRr))k=-2-vc[p];else{k=ch.get(key);if(k===undefined){k=-1;let bd=t2;for(let j=0;j<pal.length;j++){if(pal[j].tr)continue;const c=pal[j].c,e=(r-c[0])**2+(g-c[1])**2+(b-c[2])**2;if(e<=bd){bd=e;k=j}}ch.set(key,k)}}}idx[p]=k;if(k>=0)cnt[k]++;else if(k===-3)cntB++;else if(k===-4)cntR++;else un++}render()}
 function render(){const tot=cnt.reduce((a,b)=>a+b,0)+un+cntB+cntR,pc=n=>(100*n/tot).toFixed(1).replace(".",",")+" %";let h="";const VS=[];
 CAT.forEach(([k,name])=>{const ids=pal.map((p,i)=>i).filter(i=>pal[i].cat===k);let sum=ids.reduce((a,i)=>a+cnt[i],0);if(k==="u")sum+=un;if(k==="b")sum+=cntB;if(k==="r")sum+=cntR;VS.push([k,sum]);
 h+=`<div class="grp"><div class="gh"><b>${name}</b><span class="mu">${pc(sum)}</span><button data-v="${k}" class="${view===k?"on":""}">anzeigen</button></div><div class="chips">`+(ids.length?ids.map(i=>`<div class="chip"><div class="sw" style="background:rgb(${pal[i].c})"></div><span class="mu">${pc(cnt[i])}</span><select data-i="${i}">${CAT.map(c=>`<option value="${c[0]}"${c[0]===k?" selected":""}>${c[1]}</option>`).join("")}</select></div>`).join(""):(k==="b"&&cntB||k==="r"&&cntR?"":`<span class="mu">keine Farben</span>`))+(k==="b"&&cntB?`<span class="mu">automatisch erkanntes Baumgrün: ${pc(cntB)}</span>`:"")+(k==="r"&&cntR?`<span class="mu">automatisch erkanntes Rasengrün: ${pc(cntR)}</span>`:"")+`</div></div>`});
-$("#cl").innerHTML=h;const SH={v:"Versiegelt",s:"Büsche",r:"Rasen",u:"Sonstiges",b:"Baumkrone",h:"Außerhalb","-":"Nicht zugeordnet"};$("#vchips").innerHTML=`<button data-w="" class="${view===null?"on":""}">Alle</button>`+["v","b","s","r","u"].map(k=>{const x=VS.find(v=>v[0]===k)||[k,0];return `<button data-w="${k}" class="${view===k?"on":""}"><i class="dot" style="background:${GCSS[k]}"></i>${SH[k]} <small data-k="${k}">${pc(x[1])}</small></button>`}).join("");document.querySelectorAll("#vchips button").forEach(e=>e.onclick=()=>{view=e.dataset.w||null;render()});
+$("#cl").innerHTML=h;const SH={v:"Versiegelt",s:"Büsche",r:"Rasen",u:"Sonstiges",b:"Baumkrone",h:"Ausserhalb","-":"Nicht zugeordnet"};$("#vchips").innerHTML=`<button data-w="" class="${view===null?"on":""}">Alle</button>`+["v","b","s","r","u"].map(k=>{const x=VS.find(v=>v[0]===k)||[k,0];return `<button data-w="${k}" class="${view===k?"on":""}"><i class="dot" style="background:${GCSS[k]}"></i>${SH[k]} <small data-k="${k}">${pc(x[1])}</small></button>`}).join("");document.querySelectorAll("#vchips button").forEach(e=>e.onclick=()=>{view=e.dataset.w||null;render()});
 document.querySelectorAll("#cl select").forEach(e=>e.onchange=()=>{pal[+e.dataset.i].cat=e.value;pal[+e.dataset.i].user=1;render();runDet()});
 document.querySelectorAll("#cl .gh button").forEach(e=>e.onclick=()=>{view=view===e.dataset.v?null:e.dataset.v;render()});
 summary()}
@@ -495,7 +812,7 @@ if(!L)return null;let ll=lab;const vin=new Int32Array(L+1),vout=new Int32Array(L
 for(let it=1;it<=4;it++){const nx=ll.slice();for(let p=0;p<n;p++){if(ll[p])continue;const x=p%W;let l=0;if(x>0)l=ll[p-1];if(!l&&x<W-1)l=ll[p+1];if(!l&&p>=W)l=ll[p-W];if(!l&&p+W<n)l=ll[p+W];if(l){nx[p]=l;if(it>=3){const c=catAt(p);if(c==="h")vout[l]++;else if(c&&c!=="b"&&c!=="-")vin[l]++}}}ll=nx}
 const o=new Uint8Array(n);let any=false;for(let p=0;p<n;p++){const l=lab[p];if(l&&vout[l]>vin[l]){o[p]=1;any=true}}return any?o:null}
 
-/* ---------- Straßenfläche: Automatik + Korrekturen ---------- */
+/* ---------- Strassenfläche: Automatik + Korrekturen ---------- */
 const LUMB=170,lumA=p=>.3*D[p*4]+.59*D[p*4+1]+.11*D[p*4+2];
 function morphN(m,dil,r){let a=m;for(let i=0;i<r;i++)a=morph(a,dil);return a}
 function treesIn(cm,inm){const n=W*H,lab=new Int32Array(n),st=new Int32Array(n);let L=0;
@@ -508,7 +825,7 @@ while(h<t){const p=q[h++],d=dist[p];if(d>=maxd)continue;const x=p%W,nb=[x>0?p-1:
 function lblM(m){const n=W*H,lab=new Int32Array(n),st=new Int32Array(n);let L=0;
 for(let p0=0;p0<n;p0++){if(!m[p0]||lab[p0])continue;L++;let sp=0;st[sp++]=p0;lab[p0]=L;while(sp){const p=st[--sp],x=p%W;if(x>0&&m[p-1]&&!lab[p-1]){lab[p-1]=L;st[sp++]=p-1}if(x<W-1&&m[p+1]&&!lab[p+1]){lab[p+1]=L;st[sp++]=p+1}if(p>=W&&m[p-W]&&!lab[p-W]){lab[p-W]=L;st[sp++]=p-W}if(p+W<n&&m[p+W]&&!lab[p+W]){lab[p+W]=L;st[sp++]=p+W}}}return[lab,L]}
 function lblStat(m){const[lab,L]=lblM(m),d=distT(m),ar=new Float64Array(L+1),rm=new Float32Array(L+1);for(let p=0;p<lab.length;p++){const l=lab[p];if(l){ar[l]++;if(d[p]>rm[l])rm[l]=d[p]}}return{lab,L,ar,rm,d}}
-/* Plantaube-Plan: Straße = rosa Netz aus langen Bändern, Gebäude = rosa Einzelflächen, Höfe = breite rosa Flächen */
+/* Plantaube-Plan: Strasse = rosa Netz aus langen Bändern, Gebäude = rosa Einzelflächen, Höfe = breite rosa Flächen */
 function stPlant(){const n=W*H,mk=new Uint8Array(n);let c=0;
 for(let p=0,i=0;p<n;p++,i+=4)if(D[i+3]>=20&&Math.abs(D[i]-255)<=7&&Math.abs(D[i+1]-243)<=7&&Math.abs(D[i+2]-238)<=7){mk[p]=1;c++}
 if(c<.08*n)return null;
@@ -589,7 +906,7 @@ if(k==="v"&&sh>=.06)badges+=`<g class="bd" data-k="v" style="--d:${(.5+n*.12).to
 if(sh>=.03){const m=k==="v"?Math.max(1,Math.floor(R*2*Math.PI*sh/46)):Math.min(5,Math.max(1,Math.round(sh*9))),rs=Math.PI*2;for(let i=0;i<m;i++){const a=-Math.PI/2+rs*(acc+sh*(i+.5)/m),ds=.82+.3*(Math.sin(a)+1)/2;if(k==="v"){const l=i%2,r=R+(l?-9.5:9.5);sy.push([cy+T*r*Math.sin(a),k,pieCar3(cx+r*Math.cos(a),cy+T*r*Math.sin(a),.9*ds,PIECAR[i%PIECAR.length],a,T)])}else{const yy=cy+T*R*Math.sin(a);sy.push([yy,k,pieSym(k,cx+R*Math.cos(a)+(i%2?3:-3)*0,yy,(k==="k"?1.45:k==="u"?1.5:1.35)*ds)])}}}
 leg+=`<li data-k="${k}"><svg class="pi" viewBox="-14 -26 28 34" aria-hidden="true">${pieSym(k,0,{k:3,s:-4,r:-3,u:-5,v:-9}[k],k==="k"?1:1.15)}</svg><span>${nm}</span><b>${fp(q)}</b><span class="mu">${tot?Math.round(100*q/A*tot/100)+" m²":""}</span></li>`;acc+=sh});
 sy.sort((a,b)=>a[0]-b[0]);const sys=sy.map(s=>`<g class="sy" data-k="${s[1]}" style="--d:${(.7+(sy.indexOf(s))*.04).toFixed(2)}s" pointer-events="none">${s[2]}</g>`).join("");
-const vs=parts.find(p=>p[0]==="v"),vv=vs?vs[1]/A:0,lbl="Flächenverteilung der Straße in der Draufsicht: "+parts.map(p=>PIEC[p[0]][0]+" "+fp(p[1])).join(", ");let side="";for(let d=DP;d>=1;d-=1)side+=`<use href="#pe${u}" y="${d}"/>`;
+const vs=parts.find(p=>p[0]==="v"),vv=vs?vs[1]/A:0,lbl="Flächenverteilung der Strasse in der Draufsicht: "+parts.map(p=>PIEC[p[0]][0]+" "+fp(p[1])).join(", ");let side="";for(let d=DP;d>=1;d-=1)side+=`<use href="#pe${u}" y="${d}"/>`;
 return`<div class="pie dn${an?" an":""}"><svg viewBox="0 -6 300 238" role="img" aria-label="${lbl}"><defs><filter id="dsh${u}" x="-20%" y="-30%" width="140%" height="190%"><feGaussianBlur stdDeviation="6"/></filter>${pieDefs(u)}<g id="pe${u}" transform="${tl}">${ext}</g></defs><g transform="translate(0 ${DP+6})"><g transform="${tl}"><circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#000" stroke-opacity=".22" stroke-width="${SW+8}" filter="url(#dsh${u})"/></g></g>${side}<g transform="${tl}"><circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="var(--tr)" stroke-width="${SW}"/>${segs}${badges}</g>${sys}<text x="${cx}" y="${cy+1}" text-anchor="middle" class="dc1">${(100*vv).toFixed(1).replace(".",",")} %</text><text x="${cx}" y="${cy+14}" text-anchor="middle" class="dc2">sichtbar versiegelt</text></svg><ul class="pl">${leg}</ul></div>`}
 function summary(){if(!D||!idx)return;if(!areas.length){am=(PS||PL||stE.length||darkBg())?stGet():null;if(UR==="a")am=null}const n=W*H,cm=new Uint8Array(n),mm=new Uint8Array(n);
 if(bmask)for(let p=0;p<n;p++)if(bmask[p]&&!(bx&&bx[p]))cm[p]=1;if(crown)for(let p=0;p<n;p++)if(crown[p]&&!(bx&&bx[p]))cm[p]=1;
@@ -599,9 +916,9 @@ const tx=TXM&&$("#txo").checked?TXM:null;for(let p=0;p<n;p++){if(am&&!am[p])cont
 if(view==="street"||view==="h")view=null;SMASK=SM;CMASK=CK;draw();if(!A){$("#out").textContent="Keine Fläche erkannt. Bitte Hintergrund zuordnen.";return}
 const tot=+$("#area").value||0,uns=S.s+S.r+S.u,fm=q=>(100*q/A).toFixed(1).replace(".",",")+" %",f=q=>{const p=100*q/A;return `<div class="num">${fm(q)}</div><div class="num mu">${tot?Math.round(p*tot/100)+" m²":""}</div><div class="bar"><i style="width:${Math.min(100,p)}%"></i></div>`};
 const ucv=+$("#uc").value,und=crown?0:K-Kz,sealT=S.v+(1-ucv)*und,unsT=uns+ucv*und,rows=[["Versiegelt, mit Boden unter den Kronen",sealT],["Unversiegelt (Rasen, Beete, Boden)",unsT]];
-LAST={A,K,Kz,Kzs,S:{...S},crown:!!crown,tot,P:{k:PK,...PD}};{const e=$("#stp"),pc=x=>(100*x).toFixed(1).replace(".",",")+" %";{const u=$("#urp");if(u)u.textContent=pc(A/n);const hh=$("#urh"),h2=$("#urh2");if(hh)hh.hidden=!(A/n>.75);if(h2)h2.hidden=!(A/n>.75)}[["v",PD.v/A],["s",PD.s/A],["r",PD.r/A],["u",PD.u/A],["b",PK/A]].forEach(([k,v])=>{const q=document.querySelector(`#vchips small[data-k="${k}"]`);if(q)q.textContent=pc(v)})}$("#live").innerHTML=`Kronendeckungsgrad <b>${fm(K)}</b> · Versiegelt <b>${fm(sealT)}</b>`;$("#out").className="";$("#out").innerHTML=`<div class="kpi"><div class="kl">Kronendeckungsgrad · ${UR==="a"?"Ganzer Ausschnitt":"Straßenraum"}</div><div class="kv">${fm(K)}</div><div class="ks">${BASE?`Plan 1 ${pp(BASE.m.ue)} · Änderung ${(K/A-BASE.m.ue)>=0?"+":"−"}${pf(Math.abs(K/A-BASE.m.ue)*100)} Prozentpunkte<br>`:""}Anteil ${UR==="a"?"des Ausschnitts (alle Freiflächen)":"der Straße"}, der von Baumkronen überdeckt wird${tot?" · "+Math.round(100*K/A*tot/100)+" m²":""}</div></div>${pieHTML({k:PK,...PD},A,tot)}<details class="how"><summary>So wird gerechnet</summary><p class="mu">Straße = Fahrbahn und Gehsteige. Innenhöfe, Gebäude und Privatgrün zählen nicht. Kronendeckungsgrad = Fläche der Baumkronen auf der Straße ÷ Straßenfläche. Die Fläche unter den Kronen gehört zur Straße.</p></details>`+(S["-"]/A>0.02?`<p class="warn">${fm(S["-"])} der Fläche sind keiner Kategorie zugeordnet. Bitte Farben zuordnen.</p>`:"")+(!crown&&!circ.length&&!K?`<p class="mu">Keine Baumkronen erkannt. Bäume können von Hand gesetzt werden.</p>`:"");evalDims()}
+LAST={A,K,Kz,Kzs,S:{...S},crown:!!crown,tot,P:{k:PK,...PD}};{const e=$("#stp"),pc=x=>(100*x).toFixed(1).replace(".",",")+" %";{const u=$("#urp");if(u)u.textContent=pc(A/n);const hh=$("#urh"),h2=$("#urh2");if(hh)hh.hidden=!(A/n>.75);if(h2)h2.hidden=!(A/n>.75)}[["v",PD.v/A],["s",PD.s/A],["r",PD.r/A],["u",PD.u/A],["b",PK/A]].forEach(([k,v])=>{const q=document.querySelector(`#vchips small[data-k="${k}"]`);if(q)q.textContent=pc(v)})}$("#live").innerHTML=`Kronendeckungsgrad <b>${fm(K)}</b> · Versiegelt <b>${fm(sealT)}</b>`;$("#out").className="";$("#out").innerHTML=`<div class="kpi"><div class="kl">Kronendeckungsgrad · ${UR==="a"?"Ganzer Ausschnitt":"Strassenraum"}</div><div class="kv">${fm(K)}</div><div class="ks">${BASE?`Plan 1 ${pp(BASE.m.ue)} · Änderung ${(K/A-BASE.m.ue)>=0?"+":"−"}${pf(Math.abs(K/A-BASE.m.ue)*100)} Prozentpunkte<br>`:""}Anteil ${UR==="a"?"des Ausschnitts (alle Freiflächen)":"der Strasse"}, der von Baumkronen überdeckt wird${tot?" · "+Math.round(100*K/A*tot/100)+" m²":""}</div></div>${pieHTML({k:PK,...PD},A,tot)}<details class="how"><summary>So wird gerechnet</summary><p class="mu">Strasse = Fahrbahn und Gehsteige. Innenhöfe, Gebäude und Privatgrün zählen nicht. Kronendeckungsgrad = Fläche der Baumkronen auf der Strasse ÷ Strassenfläche. Die Fläche unter den Kronen gehört zur Strasse.</p></details>`+(S["-"]/A>0.02?`<p class="warn">${fm(S["-"])} der Fläche sind keiner Kategorie zugeordnet. Bitte Farben zuordnen.</p>`:"")+(!crown&&!circ.length&&!K?`<p class="mu">Keine Baumkronen erkannt. Bäume können von Hand gesetzt werden.</p>`:"");evalDims()}
 function urInt(){return !!(areas.length||stE.length||bx||PS||PL)}
-function urUpd(){const ok=urInt();if(!ok&&UR==="a")UR="s";const a=UR==="a";{const b=$("#urA");b.disabled=!ok;b.title=ok?"":"Erst Straße einzeichnen oder Ausschnitt wählen"}$("#urS").setAttribute("aria-pressed",String(!a));$("#urA").setAttribute("aria-pressed",String(a));const w=$("#urw");if(w)w.hidden=!(a&&["wsb","wss","wga","zp"].includes($("#tz").value))}
+function urUpd(){const ok=urInt();if(!ok&&UR==="a")UR="s";const a=UR==="a";{const b=$("#urA");b.disabled=!ok;b.title=ok?"":"Erst Strasse einzeichnen oder Ausschnitt wählen"}$("#urS").setAttribute("aria-pressed",String(!a));$("#urA").setAttribute("aria-pressed",String(a));const w=$("#urw");if(w)w.hidden=!(a&&["wsb","wss","wga","zp"].includes($("#tz").value))}
 {const _s=summary;summary=function(){if(!urInt()&&UR==="a")UR="s";_s();urUpd()}}
 $("#urh").onclick=()=>{const t=document.querySelector('#ptb .tb[data-p="p3"]');if(t&&t.getAttribute("aria-expanded")!=="true")t.click();const w=$("#sWand");if(w)w.click();const o=$("#ov");if(o)o.scrollIntoView({block:"center",behavior:"smooth"})};
 $("#urh2").onclick=()=>{const t=document.querySelector('#ptb .tb[data-p="p2"]');if(t&&t.getAttribute("aria-expanded")!=="true")t.click();const c=document.querySelector('.zch[data-z="h"]');if(c)c.click();const w=$("#wStart");if(w)w.click();const o=$("#ov");if(o)o.scrollIntoView({block:"center",behavior:"smooth"})};
@@ -624,7 +941,7 @@ $("#aClr").onclick=()=>{areas=[];autoA=null;cur=[];buildArea();summary()};
 /* ---------- Ausschnitt und Werkzeugleiste am Plan ---------- */
 let cr=null;
 function cutImg(img,a,b,c,d,cb){const f=img.width/W,g=img.height/H,cv=document.createElement("canvas");cv.width=Math.max(1,Math.round((b-a)*f));cv.height=Math.max(1,Math.round((d-c)*g));const x=cv.getContext("2d");x.drawImage(img,a*f,c*g,(b-a)*f,(d-c)*g,0,0,cv.width,cv.height);const i=new Image();i.onload=()=>cb(i);i.src=cv.toDataURL("image/png")}
-function cropTo(a,b,c,d){if(!im.full)im.full={b:im.b,k:im.k,area:$("#area").value};const src=im.b,srcK=im.k;cutImg(src,a,b,c,d,nb=>{const fin2=nk=>{try{im.b=nb;im.k=nk;init();recompute();runDet();$("#cReset").hidden=false;if($("#area").value){$("#area").value="";$("#ptn").textContent="Ausschnitt gewählt. Die Straßenfläche in m² bezog sich auf den ganzen Plan und wurde geleert. Bitte für den Ausschnitt neu eintragen."}else $("#ptn").textContent="Ausschnitt gewählt. Nur dieser Teil wird ausgewertet. Manuelle Korrekturen wurden zurückgesetzt."}catch(e){$("#out").textContent="Fehler: "+e.message}};if(srcK)cutImg(srcK,a,b,c,d,fin2);else fin2(null)})}
+function cropTo(a,b,c,d){if(!im.full)im.full={b:im.b,k:im.k,area:$("#area").value};const src=im.b,srcK=im.k;cutImg(src,a,b,c,d,nb=>{const fin2=nk=>{try{im.b=nb;im.k=nk;init();recompute();runDet();$("#cReset").hidden=false;if($("#area").value){$("#area").value="";$("#ptn").textContent="Ausschnitt gewählt. Die Strassenfläche in m² bezog sich auf den ganzen Plan und wurde geleert. Bitte für den Ausschnitt neu eintragen."}else $("#ptn").textContent="Ausschnitt gewählt. Nur dieser Teil wird ausgewertet. Manuelle Korrekturen wurden zurückgesetzt."}catch(e){$("#out").textContent="Fehler: "+e.message}};if(srcK)cutImg(srcK,a,b,c,d,fin2);else fin2(null)})}
 $("#cReset").onclick=()=>{if(!im.full)return;im.b=im.full.b;im.k=im.full.k;$("#area").value=im.full.area||"";im.full=null;$("#cReset").hidden=true;init();recompute();runDet();$("#ptn").textContent="Ganzer Plan geladen."};
 const _dO2=drawOv;drawOv=function(){_dO2();if(cr){const c=$("#ov"),x=c.getContext("2d"),a=Math.min(cr[0],cr[2]),b=Math.max(cr[0],cr[2]),t=Math.min(cr[1],cr[3]),d=Math.max(cr[1],cr[3]);x.save();x.fillStyle="rgba(0,0,0,.35)";x.beginPath();x.rect(0,0,W,H);x.rect(a,t,b-a,d-t);x.fill("evenodd");x.strokeStyle="#fff";x.lineWidth=Math.max(2,W/400);x.setLineDash([8,6]);x.strokeRect(a,t,b-a,d-t);x.restore()}};
 function openG(p){const sub=document.getElementById("sub");document.querySelectorAll("#ptb .tgp").forEach(g=>{const on=g.dataset.g===p;g.classList.toggle("open",on);g.querySelector(".tb").setAttribute("aria-expanded",on)});let any=false;document.querySelectorAll(".fm").forEach(f=>{const on=f.dataset.g===p;f.hidden=!on;if(on){sub.appendChild(f);any=true}});sub.hidden=!any;syncChips()}
@@ -695,14 +1012,14 @@ const b=tbx;tbx=null;if(Math.hypot(b[2]-b[0],b[3]-b[1])>=6*k){const a=Math.min(b
 {const _dO3=drawOv;drawOv=function(){_dO3();if(!D||ed!=="tr")return;const c=$("#ov"),x=c.getContext("2d"),lw=Math.max(2,W/300);x.save();msel.filter(q=>circ.includes(q)).forEach(q=>{x.beginPath();x.arc(q.x,q.y,q.r,0,6.283);x.strokeStyle="#2060ff";x.lineWidth=lw*1.6;x.stroke()});if(tbx){const a=Math.min(tbx[0],tbx[2]),b=Math.min(tbx[1],tbx[3]);x.setLineDash([8,6]);x.strokeStyle="#2060ff";x.lineWidth=lw;x.strokeRect(a,b,Math.abs(tbx[2]-tbx[0]),Math.abs(tbx[3]-tbx[1]))}x.restore()}}
 
 /* ---------- Bewertung nach Planungsdimensionen ---------- */
-function zwPhr(n){const m={"Wien, Straße im Bestand":"Wiener Zielwert für Straßen im Bestand","Wien, Straße bei Stadtentwicklung":"Wiener Zielwert für Straßen in Stadtentwicklungsgebieten","Wien, Platz":"Wiener Zielwert für Plätze","Wien, Gartenstraße":"Wiener Zielwert für Gartenstraßen","Zürich, Grüne Wohnstadt":"Zürcher Zielwert für die Grüne Wohnstadt","Zürich, Urbane Wohnstadt":"Zürcher Zielwert für die Urbane Wohnstadt","Zürich, Strassenparzellen":"Zürcher Zielwert für Strassenparzellen"};return m[n]||"Zielwert "+esc(n)}
-const ZW={wsb:["Wien, Straße im Bestand",20,15],wss:["Wien, Straße bei Stadtentwicklung",30,20],wpl:["Wien, Platz",60,30],wga:["Wien, Gartenstraße",60,40],zg:["Zürich, Grüne Wohnstadt",30,null],zu:["Zürich, Urbane Wohnstadt",25,null],zp:["Zürich, Strassenparzellen",25,null]};
-const ZQ_W="Quelle: Wien-Plan 2035, Straßenraum. Überschirmung bezogen auf Bäume im Alter von etwa 40 Jahren. Werte übernommen am 01.12.2026.",ZQ_Z="Quelle: Stadt Zürich, Strassenbaumkonzept. Baumkronenfläche auf öffentlichen Strassenparzellen heute 12,5 %, Ziel 25 % bis 2050. Abgerufen am 01.12.2026.",ZQ=k=>k[0]==="w"?ZQ_W:k==="zp"?ZQ_Z:"";
+function zwPhr(n){const m={"Wien, Strasse im Bestand":"Wiener Zielwert für Strassen im Bestand","Wien, Strasse bei Stadtentwicklung":"Wiener Zielwert für Strassen in Stadtentwicklungsgebieten","Wien, Platz":"Wiener Zielwert für Plätze","Wien, Gartenstrasse":"Wiener Zielwert für Gartenstrassen","Zürich, Grüne Wohnstadt":"Zürcher Zielwert für die Grüne Wohnstadt","Zürich, Urbane Wohnstadt":"Zürcher Zielwert für die Urbane Wohnstadt","Zürich, Strassenparzellen":"Zürcher Zielwert für Strassenparzellen"};return m[n]||"Zielwert "+esc(n)}
+const ZW={wsb:["Wien, Strasse im Bestand",20,15],wss:["Wien, Strasse bei Stadtentwicklung",30,20],wpl:["Wien, Platz",60,30],wga:["Wien, Gartenstrasse",60,40],zg:["Zürich, Grüne Wohnstadt",30,null],zu:["Zürich, Urbane Wohnstadt",25,null],zp:["Zürich, Strassenparzellen",25,null]};
+const ZQ_W="Quelle: Wien-Plan 2035, Strassenraum. Überschirmung bezogen auf Bäume im Alter von etwa 40 Jahren. Werte übernommen am 01.12.2026.",ZQ_Z="Quelle: Stadt Zürich, Strassenbaumkonzept. Baumkronenfläche auf öffentlichen Strassenparzellen heute 12,5 %, Ziel 25 % bis 2050. Abgerufen am 01.12.2026.",ZQ=k=>k[0]==="w"?ZQ_W:k==="zp"?ZQ_Z:"";
 const ZP_W="https://www.wien.gv.at/spezial/wien-plan/stadtentwicklung-steuern-und-gestalten/offentlicher-raum/",ZP_Z="https://www.stadt-zuerich.ch/strassenbaumkonzept";
-const PROF={wsb:{g:"Straßen in der Bestandsstadt (Umbau und Nachverdichtung)",u:ZP_W,n:"Wien-Plan 2035, Straßenraum",d:"01.12.2026",b:1,h:"Überschirmung bezogen auf Bäume im Alter von etwa 40 Jahren."},
-wss:{g:"Straßen in Stadtentwicklungsgebieten (Neubau)",u:ZP_W,n:"Wien-Plan 2035, Straßenraum",d:"01.12.2026",b:1,h:"Überschirmung bezogen auf Bäume im Alter von etwa 40 Jahren."},
-wpl:{g:"Plätze",u:ZP_W,n:"Wien-Plan 2035, Straßenraum",d:"01.12.2026",b:1,h:"Überschirmung bezogen auf Bäume im Alter von etwa 40 Jahren."},
-wga:{g:"Gartenstraße",u:ZP_W,n:"Wien-Plan 2035, Straßenraum",d:"01.12.2026",b:0,h:"Wert noch nicht gegen die Quelle geprüft."},
+const PROF={wsb:{g:"Strassen in der Bestandsstadt (Umbau und Nachverdichtung)",u:ZP_W,n:"Wien-Plan 2035, Strassenraum",d:"01.12.2026",b:1,h:"Überschirmung bezogen auf Bäume im Alter von etwa 40 Jahren."},
+wss:{g:"Strassen in Stadtentwicklungsgebieten (Neubau)",u:ZP_W,n:"Wien-Plan 2035, Strassenraum",d:"01.12.2026",b:1,h:"Überschirmung bezogen auf Bäume im Alter von etwa 40 Jahren."},
+wpl:{g:"Plätze",u:ZP_W,n:"Wien-Plan 2035, Strassenraum",d:"01.12.2026",b:1,h:"Überschirmung bezogen auf Bäume im Alter von etwa 40 Jahren."},
+wga:{g:"Gartenstrasse",u:ZP_W,n:"Wien-Plan 2035, Strassenraum",d:"01.12.2026",b:0,h:"Wert noch nicht gegen die Quelle geprüft."},
 zg:{g:"Grüne Wohnstadt (Stadtraumtyp)",u:ZP_Z,n:"Stadt Zürich, Fachplanung Stadtbäume",d:"01.12.2026",b:0,h:"Wert noch nicht gegen die Quelle geprüft. Zielhorizont 2050."},
 zu:{g:"Urbane Wohnstadt (Stadtraumtyp)",u:ZP_Z,n:"Stadt Zürich, Fachplanung Stadtbäume",d:"01.12.2026",b:0,h:"Wert noch nicht gegen die Quelle geprüft. Zielhorizont 2050."},
 zp:{g:"öffentliche Strassenparzellen",u:ZP_Z,n:"Stadt Zürich, Strassenbaumkonzept",d:"01.12.2026",b:1,h:"Baumkronenfläche heute 12,5 %, Ziel 25 % bis 2050."}};
@@ -727,7 +1044,7 @@ function evalDims(){const m=metrics();if(!m){["k1","k2","k3","k4"].forEach(i=>$(
 const z=ZW[$("#tz").value],B=BASE&&BASE.m,sv=(id,c,t,big)=>{$("#"+id).innerHTML=`<div class="ind ${c}">${t}</div><div class="big">${big}</div>`};
 function fehlt(m,z){if(!z||!LAST||m.ue*100>=z[1])return null;const f=z[1]/100-m.ue,ar=+$("#area").value,mq=ar>0?Math.round(f*ar):null,n=circ.length?circ.reduce((a,c)=>a+Math.PI*c.r*c.r,0)/circ.length:0;let bz=n>0&&circ.length>=3&&circ.length*n/LAST.A<=2.5*m.ue&&circ.length*n/LAST.A>=m.ue/2.5?Math.max(1,Math.round(f*LAST.A/n)):null;if(bz>25*circ.length)bz=null;
 const kurz=`bis zum Ziel fehlen <b>${mq!=null?mq.toLocaleString("de-DE")+" m²":pf(f*100)+" Prozentpunkte"}</b> ${mq!=null?"Kronenfläche":"Kronendeckung"}${bz?`, grob <b>${bz}</b> Bäume`:""}`;
-const an=`Fehlende Kronenfläche = (Zielwert ${z[1]} % minus Plan ${pp(m.ue)}) × Straßenfläche.${bz?" Baumzahl: geteilt durch die mittlere Kronenfläche der Bäume im Plan, ohne Überlappung, daher nur eine Größenordnung.":""}`;
+const an=`Fehlende Kronenfläche = (Zielwert ${z[1]} % minus Plan ${pp(m.ue)}) × Strassenfläche.${bz?" Baumzahl: geteilt durch die mittlere Kronenfläche der Bäume im Plan, ohne Überlappung, daher nur eine Grössenordnung.":""}`;
 return{kurz,an}}
 /* 1 Kühlung */
 let ok="na",t="Kein Zielwert gewählt";if(z){const r=m.ue*100/z[1];ok=r>=1?"ok":r>=.75?"md":"bd";const ad=z[0].startsWith("Wien")?"Wiener":"Zürcher";t=r>=1?ad+" Ziel erreicht":r>=.75?"Fast am "+ad+" Ziel":"Unter dem "+ad+" Ziel"}
@@ -753,7 +1070,7 @@ $("#c3b").innerHTML=`<div class="tiles">${tile(val,lab)}${m.kfz>0?tile(pp(m.kfz)
 /* 4 Natur */
 let c4="na",t4="";if(B){const d1=m.bff-B.bff,d2=m.ue-B.ue,up=d1>.02||d2>.01,dn=d1<-.02||d2<-.01;c4=up&&!dn?"ok":dn&&!up?"bd":"md";t4=up&&!dn?"Besser als Plan 1":dn&&!up?"Schlechter als Plan 1":up&&dn?"Gemischt gegenüber Plan 1":"Ähnlich wie in Plan 1"}
 sv2("k4",bullet("k4",{min:0,max:1,val:m.bff,base:B?B.bff:null,bands:[0,.3,.6,1],ticks:[0,.3,.6,1],tfmt:v=>pf(v,1),aria:"Biotopflächenfaktor "+pf(m.bff,2)+" von 1,0"+(B?", Plan 1 "+pf(B.bff,2):"")}),`<b>${pf(m.bff,2)}</b> Biotopflächenfaktor${B?` <small>(Plan 1 ${pf(B.bff,2)})</small>`:""}`,c4,t4);
-$("#c4b").innerHTML=`<div class="tiles">${tile(pf(m.bff,2),"Biotopflächenfaktor am Boden"+(B?"<br>Plan 1 "+pf(B.bff,2):""))}${tile(pp(m.ue),"Baumkronen über der Straße"+(B?"<br>Plan 1 "+pp(B.ue):""))}</div><p class="mu" style="margin-top:6px">Gewichtung nach dem Berliner Biotopflächenfaktor: komplett versiegelt = 0, komplett begrünt mit Bodenanschluss (auch mit Bäumen) = 1. Dazwischen: Pflaster 0,1, durchlässiger Boden 0,2, Rasen 0,5, Büsche 0,7. Der Faktor bewertet den Boden, nicht die Krone: Ein Baum über Pflaster zählt nur mit seiner Baumscheibe und dem Boden darunter (Annahme in Schritt 2). Als Lebensraum, etwa für Vögel wie die Amsel, bieten Bäume mehr. Für konkrete Werte für Zielarten, bitte in wissenschaftlicher Literatur nachsehen.</p>`;
+$("#c4b").innerHTML=`<div class="tiles">${tile(pf(m.bff,2),"Biotopflächenfaktor am Boden"+(B?"<br>Plan 1 "+pf(B.bff,2):""))}${tile(pp(m.ue),"Baumkronen über der Strasse"+(B?"<br>Plan 1 "+pp(B.ue):""))}</div><p class="mu" style="margin-top:6px">Gewichtung nach dem Berliner Biotopflächenfaktor: komplett versiegelt = 0, komplett begrünt mit Bodenanschluss (auch mit Bäumen) = 1. Dazwischen: Pflaster 0,1, durchlässiger Boden 0,2, Rasen 0,5, Büsche 0,7. Der Faktor bewertet den Boden, nicht die Krone: Ein Baum über Pflaster zählt nur mit seiner Baumscheibe und dem Boden darunter (Annahme in Schritt 2). Als Lebensraum, etwa für Vögel wie die Amsel, bieten Bäume mehr. Für konkrete Werte für Zielarten, bitte in wissenschaftlicher Literatur nachsehen.</p>`;
 $("#bhint").hidden=!!B;EVM=m}
 let EVM=null;
 const BGP={};
@@ -798,7 +1115,7 @@ row("Überschirmung",(c,i)=>pp(c.m.ue)+(i?dl(c.m.ue,b.m.ue):""))+row("Begrünung
 (CL.length>1&&CL.every(c=>c.a>0)?[["Krone m²","ue"],["Versiegelt m²","vers"],["Grün m²","beg"]].map(([l,k])=>row(l,(c,i)=>{const q=Math.round(c.m[k]*c.a),d=q-Math.round(b.m[k]*b.a);return q.toLocaleString("de-DE")+(i&&d?` <small class="cd">${d>0?"+":"−"}${Math.abs(d).toLocaleString("de-DE")} m²</small>`:"")})).join(""):"")+
 row("Zielwert",c=>c.z?esc(c.z[0])+": Überschirmung "+c.z[1]+" %"+(c.z[2]!=null?", Begrünung "+c.z[2]+" %":""):"keiner")+
 row("Fläche",c=>c.ex?"Ausschnitt":"ganzer Plan")+
-`</tbody></table></div><ul class="ckey">${CL.map(c=>`<li><i class="cmk">${c.k}</i><span>${esc(c.n)}${c.nm?" ("+esc(c.nm)+")":""}</span></li>`).join("")}</ul><p class="mu">Differenzen in Prozentpunkten (PP) zum ersten Plan${CL.length>1&&CL.every(c=>c.a>0)?", Flächen in m² aus der Straßenfläche je Plan":""}. Alle Werte sind Näherungen aus dem Planbild, automatisch erkannt und nicht gegen GIS-Messungen geprüft. Stand der Auswertung: ${esc(CL[CL.length-1].d)}.</p>`;
+`</tbody></table></div><ul class="ckey">${CL.map(c=>`<li><i class="cmk">${c.k}</i><span>${esc(c.n)}${c.nm?" ("+esc(c.nm)+")":""}</span></li>`).join("")}</ul><p class="mu">Differenzen in Prozentpunkten (PP) zum ersten Plan${CL.length>1&&CL.every(c=>c.a>0)?", Flächen in m² aus der Strassenfläche je Plan":""}. Alle Werte sind Näherungen aus dem Planbild, automatisch erkannt und nicht gegen GIS-Messungen geprüft. Stand der Auswertung: ${esc(CL[CL.length-1].d)}.</p>`;
 e.querySelectorAll(".cx").forEach(x=>x.onclick=()=>{CL.splice(+x.dataset.i,1);cRender()});
 e.querySelectorAll(".cmn").forEach(x=>x.onclick=()=>{if(x.querySelector("input"))return;const c=CL.find(q=>q.k===x.dataset.id),inp=document.createElement("input");inp.value=cmShort(c);inp.maxLength=30;inp.setAttribute("aria-label","Planname");x.querySelector("em").replaceWith(inp);inp.focus();inp.select();let dn=0;const ok=()=>{if(dn)return;dn=1;const v=inp.value.trim();c.nm=v&&v!==cmShort({...c,nm:""})?v:"";cRender()};inp.onblur=ok;inp.onkeydown=ev=>{if(ev.key==="Enter")ok();if(ev.key==="Escape"){dn=1;cRender()}ev.stopPropagation()};inp.onclick=ev=>ev.stopPropagation()})}
 $("#cadd").onclick=()=>{const m=metrics();if(!m||!LAST){$("#cstat").textContent="Bitte zuerst einen Plan laden und auswerten.";return}if(CL.length>=4){$("#cstat").textContent="Es sind höchstens 4 Pläne möglich. Bitte einen entfernen.";return}
@@ -881,7 +1198,7 @@ tst=((clk*60+eot+4*lon-60*tz)%1440+1440)%1440,H=(tst/4-180)*D2R,f=lat*D2R,cz=Mat
 let az=180;if(z>1e-6&&Math.abs(C(f))>1e-9){const c2=Math.max(-1,Math.min(1,(S(f)*cz-S(d))/(C(f)*S(z))));az=H>0?(Math.acos(c2)/D2R+180)%360:(540-Math.acos(c2)/D2R)%360}
 return{alt,az,decl:d/D2R,eot,tz}}
 const hhmm=h=>String(Math.floor(h)).padStart(2,"0")+":"+String(Math.round((h%1)*60)).padStart(2,"0");
-/* Schattenanteil auf der Straßenfläche */
+/* Schattenanteil auf der Strassenfläche */
 function shade(h,ds,north,hc,mpp,mk,cv){cv=cv||0;const s=sunN(ov.on?ov.lat:loc.lat,ov.on?ov.lon:loc.lon,ds,h);if(s.alt<5)return{...s,f:null};
 const kk=1/Math.tan(s.alt*D2R)/mpp,L=hc*kk,b=(s.az+180+north)*D2R,ux=Math.sin(b),uy=-Math.cos(b),sx=Math.round(L*ux),sy=Math.round(L*uy),SM=window.SMASK||SMASK,CM=window.CMASK||CMASK;let a=0,t=0;
 const out=mk?new Uint8Array(W*H):null;let EL=null,cov=null;
@@ -898,16 +1215,16 @@ function curveSvg(pts,t){const X=h=>30+(h-8)/12*260,Y=f=>92-82*f;let d="",seg=[]
 const ln=segs.map(g=>"M"+g.map(p=>X(p.h).toFixed(1)+" "+Y(p.f).toFixed(1)).join("L")).join(""),ar=segs.map(g=>"M"+X(g[0].h).toFixed(1)+" 92L"+g.map(p=>X(p.h).toFixed(1)+" "+Y(p.f).toFixed(1)).join("L")+"L"+X(g[g.length-1].h).toFixed(1)+" 92Z").join("");
 let mk="";if(t>=8&&t<=20){const lo=pts.filter(p=>p.h<=t).pop(),hi=pts.find(p=>p.h>=t);if(lo&&hi&&lo.f!=null&&hi.f!=null){const u=hi.h===lo.h?0:(t-lo.h)/(hi.h-lo.h),f=lo.f+(hi.f-lo.f)*u;mk=`<circle class="mk" cx="${X(t).toFixed(1)}" cy="${Y(f).toFixed(1)}" r="5"/>`}}
 const gl=[0,.5,1].map(v=>`<line class="gl" x1="30" x2="290" y1="${Y(v)}" y2="${Y(v)}"/><text x="26" y="${Y(v)+4}" text-anchor="end">${v*100}</text>`).join(""),xl=[8,10,12,14,16,18,20].map(h=>`<text x="${X(h)}" y="107" text-anchor="middle">${h}</text>`).join("");
-return `<svg class="acv" viewBox="0 0 300 112" role="img" aria-label="Beschatteter Anteil der Straßenfläche von 8 bis 20 Uhr">${gl}${xl}<path class="ar" d="${ar}"/><path class="ln" d="${ln}"/>${mk}</svg>`}
+return `<svg class="acv" viewBox="0 0 300 112" role="img" aria-label="Beschatteter Anteil der Strassenfläche von 8 bis 20 Uhr">${gl}${xl}<path class="ar" d="${ar}"/><path class="ln" d="${ln}"/>${mk}</svg>`}
 function calc(){try{bio()}catch(e){}const o=q("aOut");if(!document.body.classList.contains("adv"))return;atDraw();
 if(!ok()){o.textContent="Erst Entwurf laden und prüfen.";draw(null);return}
 if(!loc.set){o.textContent="Erst Plan auf der Karte verorten.";draw(null);return}
-const mpp=mppv();const pw=mpp*(typeof W!=="undefined"?W:0);if(mpp&&(pw<20||pw>2000)){o.textContent="Maßstab prüfen: Der Plan ist "+Math.round(pw).toLocaleString("de-AT")+" m breit. Straßenfläche in m² angeben, Skaliergriff ziehen oder Passpunkte setzen.";draw(null);return}
-if(!mpp){o.textContent="Für den Maßstab die Straßenfläche in m² angeben oder den Plan auf der Karte im Maßstab anpassen.";draw(null);return}
+const mpp=mppv();const pw=mpp*(typeof W!=="undefined"?W:0);if(mpp&&(pw<20||pw>2000)){o.textContent="Massstab prüfen: Der Plan ist "+Math.round(pw).toLocaleString("de-AT")+" m breit. Strassenfläche in m² angeben, Skaliergriff ziehen oder Passpunkte setzen.";draw(null);return}
+if(!mpp){o.textContent="Für den Massstab die Strassenfläche in m² angeben oder den Plan auf der Karte im Massstab anpassen.";draw(null);return}
 const ds=q("aD").value,nr=((360-ov.rot)%360+360)%360,gh=+q("aH").value,ka=Math.min(+q("aK").value,gh-1),hc=(gh+ka)/2,cv=(gh-ka)/2,t=+q("aT").value;TG={gh,ka};q("aHv").textContent=String(gh).replace(".",",")+" m";q("aKv").textContent=String(ka).replace(".",",")+" m";
 const r=shade(t,ds,nr,hc,mpp,true,cv),pts=curve(ds,nr,hc,mpp,cv);
 const rows=pts.filter(p=>p.h%1===0).map(p=>`<tr><td>${hhmm(p.h)}</td><td>${p.alt.toFixed(0)}°</td><td>${p.az.toFixed(0)}°</td><td>${p.f==null?"Sonne zu tief":pc(p.f)}</td></tr>`).join("");
-o.innerHTML=`<div class="advk">${r.f==null?"–":pc(r.f)}<small>Beschattete Straßenfläche ${hhmm(t)}${!areaMpp()&&!ov.touched?" · Planbreite angenommen: "+Math.round(pw)+" m":""}</small></div>${curveSvg(pts,t)}<details class="dd advd"><summary>Werte je Stunde</summary><table class="advt"><thead><tr><th>Uhrzeit</th><th>Sonnenhöhe</th><th>Azimut</th><th>beschattet</th></tr></thead><tbody>${rows}</tbody></table></details>`;
+o.innerHTML=`<div class="advk">${r.f==null?"–":pc(r.f)}<small>Beschattete Strassenfläche ${hhmm(t)}${!areaMpp()&&!ov.touched?" · Planbreite angenommen: "+Math.round(pw)+" m":""}</small></div>${curveSvg(pts,t)}<details class="dd advd"><summary>Werte je Stunde</summary><table class="advt"><thead><tr><th>Uhrzeit</th><th>Sonnenhöhe</th><th>Azimut</th><th>beschattet</th></tr></thead><tbody>${rows}</tbody></table></details>`;
 draw(r)}
 function draw(r){const c=q("aSv"),sh=q("aSh");q("aTv").textContent=hhmm(+q("aT").value);
 if(!r||!r.m||typeof W==="undefined"||!W){sh.hidden=true;sh.removeAttribute("src");SHK=null;window.ADVSH=null;if(D)drawOv();return}
@@ -928,7 +1245,7 @@ function areaMpp(){const A=+(document.getElementById("area").value),n=typeof LAS
 const BW={P411:0,B112:10,B311:5,B312:9,B313:12,B321:4,B322:8,B323:11};let bSel={a:0,h:0,t:0};
 const bCd=t=>{const ty=t.bt!=null?t.bt:bSel.t;if(ty===1)return"B112";const a=t.ba!=null?t.ba:bSel.a,h=t.bh!=null?t.bh:bSel.h;return"B3"+(h?2:1)+(a+1)};
 const bNm={B112:"Gebüsch",B311:"Baum einheimisch jung",B312:"Baum einheimisch mittel",B313:"Baum einheimisch alt",B321:"Baum gebietsfremd jung",B322:"Baum gebietsfremd mittel",B323:"Baum gebietsfremd alt"};
-function bio(){const o=document.getElementById("bOut");if(!o)return;const m=typeof metrics==="function"?metrics():null,mp=typeof mppv==="function"?mppv():0;if(!m||!mp||!LAST||!LAST.A){o.textContent="Erst Entwurf laden und prüfen, Maßstab über Straßenfläche oder Karte setzen.";return}
+function bio(){const o=document.getElementById("bOut");if(!o)return;const m=typeof metrics==="function"?metrics():null,mp=typeof mppv==="function"?mppv():0;if(!m||!mp||!LAST||!LAST.A){o.textContent="Erst Entwurf laden und prüfen, Massstab über Strassenfläche oder Karte setzen.";return}
 const A=LAST.A*mp*mp,kr=Math.min(1,m.ue)*A,vs=Math.max(0,Math.min(m.vers,1-m.ue))*A,rest=Math.max(0,A-kr-vs),it=(typeof circ!=="undefined"&&circ)||[],tot=it.reduce((s,t)=>s+t.r*t.r,0),by={};
 if(it.length&&tot>0)it.forEach(t=>{const c=bCd(t);by[c]=(by[c]||0)+kr*t.r*t.r/tot});else by[bCd({})]=kr;
 const cs=Object.keys(by).sort(),pk=cs.reduce((s,c)=>s+by[c]*BW[c],0),f=v=>Math.round(v).toLocaleString("de-AT"),d=v=>v.toLocaleString("de-AT",{maximumFractionDigits:2});
@@ -943,18 +1260,18 @@ function fitZoom(){const m=areaMpp();if(!m||!ov.ds)return false;loc.z=clampZ(Mat
 function mapDraw(){const m=q("aMap"),w=m.clientWidth,h=m.clientHeight;if(!w||!h)return;
 const pl=q("aPl"),u=planUrl();
 if(u&&document.body.classList.contains("adv")){if(!ov.ds)ov.ds=Math.min(.62*w/W,.62*h/H);if(!ov.on){ov.on=true;if(!fitZoom())assumeZoom();ov.touched=false}}else ov.on=false;
-const zf=loc.z,zi=Math.round(zf);
+const zf=loc.z,zi=Math.min(19,Math.round(zf));
 const need=new Set(),zs=[zi];if(TL.size)TL.forEach(t=>{if(!zs.includes(t.z))zs.push(t.z)});
 zs.forEach(z=>{const f=2**(zf-z),[cx,cy]=px(loc.lat,loc.lon,z),n=2**z,hw=w/2/f,hh=h/2/f;if(z!==zi&&!TL.size)return;
 for(let ty=Math.floor((cy-hh)/T);ty<=Math.floor((cy+hh)/T);ty++)for(let tx=Math.floor((cx-hw)/T);tx<=Math.floor((cx+hw)/T);tx++){if(ty<0||ty>=n)continue;const k=z+"/"+(((tx%n)+n)%n)+"/"+ty+"/"+tx;let t=TL.get(k);
-if(!t){if(z!==zi)continue;const i=new Image();i.alt="";i.draggable=false;i.style.opacity=0;i.style.zIndex=z;i.onload=()=>{i.style.opacity=1};i.src=`https://tile.openstreetmap.org/${z}/${((tx%n)+n)%n}/${ty}.png`;m.insertBefore(i,m.firstChild);t={i,z};TL.set(k,t)}
+if(!t){if(z!==zi)continue;const i=new Image();i.alt="";i.draggable=false;i.style.opacity=0;i.style.zIndex=z;i.onload=()=>{i.style.opacity=1;window.__tileOk=(window.__tileOk||0)+1;const n=document.getElementById("aTileErr");if(n)n.hidden=true};i.onerror=()=>{window.__tileErr=(window.__tileErr||0)+1;if(!window.__tileOk&&window.__tileErr>3){const n=document.getElementById("aTileErr");if(n)n.hidden=false}};i.src=`https://tile.openstreetmap.org/${z}/${((tx%n)+n)%n}/${ty}.png`;m.insertBefore(i,m.firstChild);t={i,z};TL.set(k,t)}
 t.i.style.left=(w/2+(tx*T-cx)*f).toFixed(2)+"px";t.i.style.top=(h/2+(ty*T-cy)*f).toFixed(2)+"px";t.i.style.width=t.i.style.height=(T*f).toFixed(2)+"px";need.add(k)}});
 TL.forEach((t,k)=>{if(!need.has(k)){t.i.remove();TL.delete(k)}});
-clearTimeout(tlT);tlT=setTimeout(()=>{TL.forEach((t,k)=>{if(t.z!==Math.round(loc.z)){t.i.remove();TL.delete(k)}})},500);
+clearTimeout(tlT);tlT=setTimeout(()=>{TL.forEach((t,k)=>{if(t.z!==Math.min(19,Math.round(loc.z))){t.i.remove();TL.delete(k)}})},500);
 if(ov.on){ov.lat=loc.lat;ov.lon=loc.lon;ov.mpp=ov.ds*mpx(loc.lat,zf);pl.src!==u&&(pl.src=u);pl.style.width=(W*ov.ds)+"px";pl.style.height=(H*ov.ds)+"px";pl.hidden=false;pl.style.opacity=GP.step>=3?0:q("aOp").value;pl.style.transform=`translate(-50%,-50%) rotate(${ov.rot}deg)`;const sh=q("aSh");sh.hidden=!SHK;sh.style.width=pl.style.width;sh.style.height=pl.style.height;sh.style.transform=pl.style.transform}else{pl.hidden=true;q("aSh").hidden=true}
 q("aArr").setAttribute("transform","rotate("+(((360-ov.rot)%360+360)%360)+")");const sc=q("aSc"),mm=mpx(loc.lat,zf);if(mm>0){const mx=90*mm,e=10**Math.floor(Math.log10(mx)),n=[5,2,1].map(k=>k*e).find(v=>v<=mx),w=n/mm;sc.hidden=false;sc.firstChild.style.width=w.toFixed(0)+"px";sc.lastChild.textContent=n>=1000?String(n/1000).replace(".",",")+" km":n+" m"}
 info();drawGp();atDraw()}
-function info(){const s=ov.on?`Planmitte: ${loc.lat.toFixed(5)} N, ${loc.lon.toFixed(5)} O · Maßstab ${ov.mpp.toFixed(3).replace(".",",")} m je Pixel · Planbreite ${Math.round(ov.mpp*W)} m · Norden im Plan ${((360-ov.rot)%360+360)%360}°.`:`Kartenmitte: ${loc.lat.toFixed(5)} N, ${loc.lon.toFixed(5)} O (Zoomstufe ${loc.z.toFixed(1).replace(".",",")}). Plan laden, dann erscheint er hier in der Mitte.`;q("aPos").textContent=s;q("aFit").hidden=!(ov.on&&areaMpp())}
+function info(){const s=ov.on?`Planmitte: ${loc.lat.toFixed(5)} N, ${loc.lon.toFixed(5)} O · Massstab ${ov.mpp.toFixed(3).replace(".",",")} m je Pixel · Planbreite ${Math.round(ov.mpp*W)} m · Norden im Plan ${((360-ov.rot)%360+360)%360}°.`:`Kartenmitte: ${loc.lat.toFixed(5)} N, ${loc.lon.toFixed(5)} O (Zoomstufe ${loc.z.toFixed(1).replace(".",",")}). Plan laden, dann erscheint er hier in der Mitte.`;q("aPos").textContent=s;q("aFit").hidden=!(ov.on&&areaMpp())}
 function syncUi(){q("aRot").value=ov.rot;q("aRotv").textContent=ov.rot+"°"}
 const M=q("aMap");let mvT=null;const PT=new Map();let drag=null,pin=null;
 const moving=()=>{M.classList.add("mv");clearTimeout(mvT);mvT=setTimeout(()=>{M.classList.remove("mv");if(!PT.size)calc()},350)};
@@ -971,7 +1288,7 @@ q("aOp").oninput=()=>{q("aPl").style.opacity=q("aOp").value};
 async function search(){const t=q("aQ").value.trim();if(!t)return;q("aPos").textContent="Ort wird gesucht …";try{const r=await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&q="+encodeURIComponent(t),{headers:{"Accept":"application/json"}});const j=await r.json();if(!j.length){q("aPos").textContent="Ort nicht gefunden. Anderen Namen versuchen.";return}loc.lat=+j[0].lat;loc.lon=+j[0].lon;loc.z=18;loc.set=true;autoFit();mapDraw();calc()}catch(e){q("aPos").textContent="Ortssuche nicht erreichbar. Karte von Hand verschieben."}}
 q("aGo").onclick=search;q("aQ").addEventListener("keydown",e=>{if(e.key==="Enter")search()});
 
-/* Verortung mit zwei Passpunkten (Ähnlichkeitstransformation: Maßstab, Drehung, Lage) */
+/* Verortung mit zwei Passpunkten (Ähnlichkeitstransformation: Massstab, Drehung, Lage) */
 function georef(P1,P2,M1,M2){const Z=20,a=px(M1[0],M1[1],Z),b=px(M2[0],M2[1],Z),dp=[P2[0]-P1[0],P2[1]-P1[1]],dm=[b[0]-a[0],b[1]-a[1]],lp=Math.hypot(dp[0],dp[1]),lm=Math.hypot(dm[0],dm[1]);if(!lp||!lm)return null;
 const k=lm/lp,rot=Math.atan2(dm[1],dm[0])-Math.atan2(dp[1],dp[0]),c=Math.cos(rot),s=Math.sin(rot),v=[P1[0]-W/2,P1[1]-H/2],mc=[a[0]-k*(c*v[0]-s*v[1]),a[1]-k*(s*v[0]+c*v[1])],[lat,lon]=ll(mc[0],mc[1],Z),mpp=k*mpx(lat,Z);
 let rd=rot/D2R;rd=((rd%360)+540)%360-180;return{lat,lon,mpp,rot:rd,z:Z-Math.log2(k/ov.ds)}}
@@ -987,7 +1304,7 @@ function drawGp(){M.querySelectorAll(".gpm").forEach(n=>n.remove());if(!GP.step&
 if(GP.step<3)GP.p.forEach((p,i)=>{const c=Math.cos(ov.rot*D2R),s=Math.sin(ov.rot*D2R),vx=(p[0]-W/2)*ov.ds,vy=(p[1]-H/2)*ov.ds;add(w/2+c*vx-s*vy,h/2+s*vx+c*vy,i+1)});
 const[cx,cy]=px(loc.lat,loc.lon,loc.z);GP.m.forEach((m,i)=>{const[X,Y]=px(m[0],m[1],loc.z);add(w/2+X-cx,h/2+Y-cy,i+1)})}
 M.addEventListener("pointerup",e=>{if(GP.step&&!e.target.closest(".zm")&&M._dn&&Math.hypot(e.clientX-M._dn[0],e.clientY-M._dn[1])<5)gpClick(e)});M.addEventListener("pointerdown",e=>{M._dn=[e.clientX,e.clientY]});
-/* Baumgröße: Klick oder Rahmen wählt Bäume, Chips setzen die Gesamthöhe (je Baum oder für alle) */
+/* Baumgrösse: Klick oder Rahmen wählt Bäume, Chips setzen die Gesamthöhe (je Baum oder für alle) */
 const ATS=new Set();let atB=null;
 const atOn=()=>document.body.classList.contains("adv")&&(q("as2").open||q("as5").open)&&!GP.step&&ov.on;
 function a2s(x,y,w,h){const c=Math.cos(ov.rot*D2R),s=Math.sin(ov.rot*D2R),vx=(x-W/2)*ov.ds,vy=(y-H/2)*ov.ds;return[w/2+c*vx-s*vy,h/2+s*vx+c*vy]}
@@ -1031,4 +1348,213 @@ const _s=window.summary;if(typeof _s==="function"){}
 new MutationObserver(()=>{if(document.body.classList.contains("adv")){const k0=ov.key;planUrl();if(ov.key!==k0)mapDraw();calc()}}).observe(q("out"),{childList:true,subtree:true,characterData:true});
 })();
 document.addEventListener("mouseover",e=>{const li=e.target.closest&&e.target.closest(".pl li[data-k]");document.querySelectorAll(".dn").forEach(d=>{d.classList.remove("h-k","h-s","h-r","h-u","h-v")});if(li){const d=li.closest(".dn");if(d)d.classList.add("h-"+li.dataset.k)}});
-</script><script data-goatcounter="https://urban-paul.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>
+</script><script data-goatcounter="https://urban-paul.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><script>
+/* Hero: Beispielstrasse in der Draufsicht. Heute → Entwurf (Scan) → Bäume wachsen 0–40 Jahre.
+   Alle Werte werden aus der gezeichneten Geometrie berechnet (Raster 4 px = 0,4 m). */
+(function(){
+"use strict";
+const host=document.getElementById("hs");if(!host)return;
+const NS="http://www.w3.org/2000/svg",W=1200,H=340,PX=10; // 10 px = 1 m
+const Y={bN:70,sN:110,pN:135,fS:205,pS:230,sS:270}; // Gebäudekante N, Bord N, Fahrbahn N, Fahrbahn S, Bord S, Gebäudekante S
+const RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+/* deterministischer Zufall */
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646};
+
+/* ---------- Inhalt ---------- */
+const DRIVE_N=[[232,264],[842,874]],DRIVE_S=[[468,500]];
+const OLD=[{x:330,y:217.5},{x:705,y:217.5},{x:1045,y:217.5}]; // Bestandsbäume in Baumscheiben
+const NEW=[70,190,310,430,550,670,790,1030,1150].map(x=>({x,y:122.5})).concat([150,530,890,1160].map(x=>({x,y:217.5})));
+NEW.forEach(t=>{t.rmax=33+rnd()*7;t.rot=rnd()*360;t.n=true});
+OLD.forEach(t=>{t.r0=24;t.rmax=40+rnd()*3;t.rot=rnd()*360;t.n=false});
+const inDrive=(x,list)=>list.some(([a,b])=>x>=a&&x<=b);
+const rNew=(t,age)=>12+(t.rmax-12)*(1-Math.exp(-age/12));
+const rOld=(t,age)=>t.r0+(t.rmax-t.r0)*(1-Math.exp(-age/20));
+
+/* ---------- Zeichnung ---------- */
+host.setAttribute("viewBox",`0 0 ${W} ${H}`);host.setAttribute("preserveAspectRatio","xMidYMid slice");
+const defs=el("defs",{},host);
+const hatch=el("pattern",{id:"hz-hatch",width:7,height:7,patternUnits:"userSpaceOnUse",patternTransform:"rotate(45)"},defs);
+el("line",{x1:0,y1:0,x2:0,y2:7,class:"h-hatch"},hatch);
+const dots=el("pattern",{id:"hz-bed",width:9,height:9,patternUnits:"userSpaceOnUse"},defs);
+el("circle",{cx:2,cy:2,r:1.1,class:"h-beddot"},dots);el("circle",{cx:6.5,cy:6.5,r:.9,class:"h-beddot"},dots);
+const joints=el("pattern",{id:"hz-pave",width:20,height:20,patternUnits:"userSpaceOnUse"},defs);
+el("path",{d:"M0 .5H20M.5 0V20",class:"h-joint"},joints);
+const cg=el("radialGradient",{id:"hz-cg",cx:.36,cy:.34,r:.8},defs);[[0,"h-cg0"],[.62,"h-cg1"],[1,"h-cg2"]].forEach(([o,c])=>el("stop",{offset:o,class:c},cg));
+const blur=el("filter",{id:"hz-blur",x:"-20%",y:"-20%",width:"140%",height:"140%"},defs);el("feGaussianBlur",{stdDeviation:3},blur);
+const cpE=el("clipPath",{id:"hz-cpE"},defs),cpH=el("clipPath",{id:"hz-cpH"},defs);
+const rE=el("rect",{x:0,y:0,width:0,height:H},cpE),rH=el("rect",{x:0,y:0,width:W,height:H},cpH);
+
+/* Kronen-Grundform: leicht unruhiger Kreis, Radius 1 */
+let cp="";for(let i=0;i<=36;i++){const a=i/36*Math.PI*2,r=1+.045*Math.sin(a*5+1)+.03*Math.sin(a*9);cp+=(i?"L":"M")+(Math.cos(a)*r).toFixed(3)+" "+(Math.sin(a)*r).toFixed(3)}cp+="Z";
+let br="";for(let i=0;i<6;i++){const a=i/6*Math.PI*2+.3;br+=`M${(Math.cos(a)*.16).toFixed(3)} ${(Math.sin(a)*.16).toFixed(3)}L${(Math.cos(a+.15)*.66).toFixed(3)} ${(Math.sin(a+.15)*.66).toFixed(3)}`}
+
+el("rect",{x:0,y:0,width:W,height:H,class:"h-paper"},host);
+/* Gebäude */
+function blocks(y0,h,cuts){let x=-10;const out=[];cuts.concat([[W+20,W+30]]).forEach(([a,b])=>{out.push([x,a]);x=b});out.forEach(([a,b])=>{
+  let xx=a;while(xx<b){const w=Math.min(b-xx,90+rnd()*90);el("rect",{x:xx,y:y0,width:w,height:h,class:"h-bldg"},host);el("rect",{x:xx,y:y0,width:w,height:h,fill:"url(#hz-hatch)"},host);xx+=w}})}
+blocks(-2,Y.bN+2,DRIVE_N.map(([a,b])=>[a+2,b-2]));blocks(Y.sS,H-Y.sS+2,DRIVE_S.map(([a,b])=>[a+2,b-2]));
+DRIVE_N.concat(DRIVE_S).forEach(([a,b],i)=>el("rect",{x:a+2,y:i<2?0:Y.sS,width:b-a-4,height:Y.bN,class:"h-pave"},host));
+/* Gehsteige */
+[[Y.bN,Y.sN],[Y.pS,Y.sS]].forEach(([a,b])=>{el("rect",{x:0,y:a,width:W,height:b-a,class:"h-pave"},host);el("rect",{x:0,y:a,width:W,height:b-a,fill:"url(#hz-pave)"},host)});
+/* Fahrbahn */
+el("rect",{x:0,y:Y.pN,width:W,height:Y.fS-Y.pN,class:"h-asph"},host);
+const yc=(Y.pN+Y.fS)/2;el("line",{x1:0,y1:yc,x2:432,y2:yc,class:"h-lane"},host);el("line",{x1:572,y1:yc,x2:W,y2:yc,class:"h-lane"},host);
+el("text",{x:502,y:yc+4.5,class:"h-name","text-anchor":"middle"},host).textContent="Beispielstrasse";
+
+/* Ebene Heute (rechts vom Scan) */
+const gH=el("g",{"clip-path":"url(#hz-cpH)"},host);
+[[Y.sN,Y.pN],[Y.fS,Y.pS]].forEach(([a,b])=>el("rect",{x:0,y:a,width:W,height:b-a,class:"h-park"},gH));
+for(let x=0;x<=W;x+=55){el("line",{x1:x,y1:Y.sN,x2:x,y2:Y.sN+5,class:"h-tick"},gH);el("line",{x1:x,y1:Y.pS-5,x2:x,y2:Y.pS,class:"h-tick"},gH)}
+const cars=["#C9CED1","#8F989E","#2F3A44","#ECECE8","#6E7B86","#ECECE8","#3B5E7E","#B8B2A6","#C9CED1","#9C3B30","#5a6168"];
+function park(y,skip){for(let x=6;x<W-40;x+=55){if(skip(x))continue;const c=cars[Math.floor(rnd()*cars.length)],g=el("g",{transform:`translate(${x+3+rnd()*5} ${y})`},gH);
+  el("rect",{x:0,y:3,width:44,height:19,rx:5,fill:c,class:"h-car"},g);el("rect",{x:9,y:5,width:8,height:15,rx:2,class:"h-glass"},g);el("rect",{x:30,y:5,width:6,height:15,rx:2,class:"h-glass"},g)}}
+park(Y.sN,x=>inDrive(x+22,DRIVE_N)||rnd()<.12);park(Y.fS,x=>inDrive(x+22,DRIVE_S)||OLD.some(t=>Math.abs(x+22-t.x)<40)||rnd()<.12);
+OLD.forEach(t=>el("rect",{x:t.x-12.5,y:Y.fS,width:25,height:25,class:"h-pit"},gH));
+
+/* Ebene Entwurf (links vom Scan) */
+const gE=el("g",{"clip-path":"url(#hz-cpE)"},host);
+[[Y.sN,Y.pN,DRIVE_N],[Y.fS,Y.pS,DRIVE_S]].forEach(([a,b,dr])=>{let x=0;dr.concat([[W,W]]).forEach(([p,q])=>{el("rect",{x,y:a,width:p-x,height:b-a,class:"h-bed"},gE);el("rect",{x,y:a,width:p-x,height:b-a,fill:"url(#hz-bed)"},gE);el("rect",{x:p,y:a,width:q-p,height:b-a,class:"h-park"},gE);x=q})});
+
+/* Leben auf der Strasse: fahrende Autos, Velos, zu Fuss Gehende, Vögel (nur Darstellung, fliesst nicht in die Werte ein) */
+const lifeG=el("g",{class:"h-life"},host);
+const PAL=["#3d4650","#6d7a86","#a7471f","#2f5d7a","#7a6a52","#4d6b43","#8c8f93","#5b3f5e"];
+const pick=a=>a[Math.floor(rnd()*a.length)];
+function mkCar(dir){const g=el("g",{},lifeG),c=pick(cars);
+  el("rect",{x:-20,y:-7.5,width:44,height:19,rx:5,class:"h-cshadow"},g);
+  const b=el("g",{},g);el("rect",{x:-22,y:-9.5,width:44,height:19,rx:5,fill:c,class:"h-car"},b);el("rect",{x:-5,y:-7.5,width:13,height:15,rx:2.5,fill:"#fff",opacity:.12},b);el("rect",{x:-13,y:-7.5,width:8,height:15,rx:2,class:"h-glass"},b);el("rect",{x:8,y:-7.5,width:6,height:15,rx:2,class:"h-glass"},b);el("rect",{x:19.5,y:-8,width:2,height:3.5,rx:1,class:"h-lamp"},b);el("rect",{x:19.5,y:4.5,width:2,height:3.5,rx:1,class:"h-lamp"},b);
+  return{g,dir}}
+function mkBike(dir){const g=el("g",{},lifeG);
+  el("ellipse",{cx:3,cy:3,rx:9,ry:3.2,class:"h-pshadow"},g);
+  el("line",{x1:-8.5,y1:0,x2:8.5,y2:0,class:"h-bike"},g);el("line",{x1:5,y1:-3.2,x2:5,y2:3.2,class:"h-bike"},g);
+  el("ellipse",{cx:-1,cy:0,rx:3.6,ry:5.6,fill:pick(PAL)},g);el("circle",{cx:.8,cy:0,r:2.6,fill:pick(HAIR)},g);
+  return{g,dir}}
+const HAIR=["#2b211b","#4a3426","#7a5a3a","#c9a56a","#8e8a86","#1e1e22"];
+function mkPed(dir){const g=el("g",{},lifeG);
+  el("ellipse",{cx:2.4,cy:2.2,rx:4,ry:6.2,class:"h-pshadow"},g);
+  const b=el("g",{},g);el("ellipse",{cx:0,cy:0,rx:3.4,ry:6,fill:pick(PAL)},b);el("ellipse",{cx:-.6,cy:0,rx:1.6,ry:4.2,fill:"#fff",opacity:.14},b);el("circle",{cx:.7,cy:0,r:2.7,fill:pick(HAIR)},b);
+  return{g,b,dir}}
+const birdG=document.createElementNS(NS,"g");birdG.setAttribute("class","h-birds");
+function mkBird(){const g=el("g",{},birdG),sh=el("path",{d:"M-1 0L-6 -7L1 -1.2L4 0L1 1.2L-6 7Z",class:"h-bshadow"},g),b=el("g",{},g);
+  el("ellipse",{cx:0,cy:0,rx:4.6,ry:1.5,class:"h-bird"},b);const w=el("path",{d:"M-1 0C-2 -4 -5 -8 -8 -9C-4 -6 -1 -3 1.5 -.8ZM-1 0C-2 4 -5 8 -8 9C-4 6 -1 3 1.5 .8Z",class:"h-bird"},b);
+  return{g,b,w,sh}}
+const L={cars:[],bikes:[],peds:[],birds:[],next:3};
+[[-1,153.5,-46],[1,186.5,50]].forEach(([d,y,v])=>{let x=rnd()*300;for(let i=0;i<3;i++){const c=mkCar(d);c.y=y;c.v=v*(0.95+rnd()*.1);c.x=x;x+=260+rnd()*200;L.cars.push(c)}});
+[[-1,140,-21],[1,200,23]].forEach(([d,y,v])=>{for(let i=0;i<2;i++){const b=mkBike(d);b.y=y;b.v=v*(0.9+rnd()*.2);b.x=rnd()*W;L.bikes.push(b)}});
+[[Y.bN+7,Y.sN-7],[Y.pS+7,Y.sS-7]].forEach(([a,b])=>{for(let i=0;i<8;i++){const d=rnd()<.5?-1:1,p=mkPed(d);p.y0=a+rnd()*(b-a);p.v=d*(8+rnd()*6);p.x=rnd()*W;p.ph=rnd()*6;L.peds.push(p)}});
+function lifePos(t,dt){
+  L.cars.concat(L.bikes).forEach(o=>{o.x+=o.v*dt;if(o.x>W+60)o.x-=W+120;if(o.x<-60)o.x+=W+120;o.g.setAttribute("transform",`translate(${o.x.toFixed(1)} ${o.y}) rotate(${o.dir<0?180:0})`)});
+  L.peds.forEach(o=>{o.x+=o.v*dt;if(o.x>W+20)o.x-=W+40;if(o.x<-20)o.x+=W+40;const y=o.y0+Math.sin(t*.4+o.ph)*1.5;o.g.setAttribute("transform",`translate(${o.x.toFixed(1)} ${y.toFixed(1)}) rotate(${o.dir<0?180:0})`);o.b.setAttribute("transform",`rotate(${(Math.sin(t*7+o.ph)*7).toFixed(1)})`)});
+  L.next-=dt;if(L.next<=0&&L.birds.length<6){L.next=6+rnd()*7;const fromL=rnd()<.5,y0=40+rnd()*(H-80),vx=(fromL?1:-1)*(85+rnd()*25),vy=(rnd()-.5)*40;for(let i=0;i<2+Math.floor(rnd()*2);i++){const b=mkBird();b.x=fromL?-30-i*26:W+30+i*26;b.y=y0+(i%2?14:-10)*i;b.vx=vx;b.vy=vy;b.ph=rnd()*6;L.birds.push(b)}}
+  L.birds=L.birds.filter(o=>{o.x+=o.vx*dt;o.y+=o.vy*dt;if(o.x<-80||o.x>W+80||o.y<-40||o.y>H+40){o.g.remove();return false}
+    const a=Math.atan2(o.vy,o.vx)*180/Math.PI;o.b.setAttribute("transform",`translate(${o.x.toFixed(1)} ${o.y.toFixed(1)}) rotate(${a.toFixed(1)})`);
+    o.sh.setAttribute("transform",`translate(${(o.x+26).toFixed(1)} ${(o.y+22).toFixed(1)}) rotate(${a.toFixed(1)})`);
+    o.w.setAttribute("transform",`scale(1 ${(.35+.65*Math.abs(Math.sin(t*9+o.ph))).toFixed(2)})`);return true})}
+
+/* Bäume */
+const shadowG=el("g",{filter:"url(#hz-blur)",class:"h-shadows"},host);
+const treeG=el("g",{},host),ringG=el("g",{},host);
+function mkTree(t){t.sh=el("ellipse",{class:"h-shadow"},shadowG);t.g=el("g",{class:"h-tree"},treeG);
+  el("path",{d:cp,class:"h-crown",transform:`rotate(${t.rot})`,fill:"url(#hz-cg)"},t.g);el("path",{d:br,class:"h-branch",transform:`rotate(${t.rot})`},t.g);el("circle",{r:.07,class:"h-trunk"},t.g);
+  t.ring=el("circle",{class:"h-ring"},ringG)}
+OLD.forEach(mkTree);NEW.forEach(mkTree);
+
+host.appendChild(birdG);
+/* Scanlinie */
+const scanG=el("g",{class:"h-scan"},host);el("rect",{x:-90,y:0,width:90,height:H,fill:"url(#hz-sg)"},scanG);
+const sg=el("linearGradient",{id:"hz-sg",x1:0,x2:1},defs);el("stop",{offset:0,"stop-color":"var(--h-ring)","stop-opacity":0},sg);el("stop",{offset:1,"stop-color":"var(--h-ring)","stop-opacity":.16},sg);
+el("line",{x1:0,y1:0,x2:0,y2:H,class:"h-scanline"},scanG);
+
+/* Nordpfeil und Massstab */
+const ng=el("g",{transform:`translate(${W-40} ${H-38})`,class:"h-north"},host);
+el("circle",{r:15,class:"h-northc"},ng);el("path",{d:"M0 -11L6 7L0 3L-6 7Z",class:"h-northa"},ng);
+const sb=el("g",{transform:`translate(24 ${H-24})`,class:"h-scale"},host);
+el("rect",{x:0,y:-5,width:200,height:5,class:"h-sbw"},sb);el("rect",{x:0,y:-5,width:50,height:5,class:"h-sbk"},sb);el("rect",{x:100,y:-5,width:100,height:5,class:"h-sbk"},sb);
+[[0,"0"],[50,"5"],[100,"10"],[200,"20 m"]].forEach(([x,t])=>{const e=el("text",{x,y:-11,class:"h-sbt"},sb);e.textContent=t;if(x)e.setAttribute("text-anchor",x===200?"end":"middle")});
+
+/* ---------- Rechnung aus der Zeichnung ---------- */
+const ST=5,pts=[];for(let y=Y.bN+ST/2;y<Y.sS;y+=ST)for(let x=ST/2;x<W;x+=ST)pts.push(x,y);
+const NP=pts.length/2;
+function ground(x,y,ent){ // [versiegelt 0/1, Abflussbeiwert]
+  if(y<Y.sN||y>=Y.pS)return[1,.7];
+  if(y>=Y.pN&&y<Y.fS)return[1,.9];
+  const north=y<Y.pN;
+  if(ent){if(inDrive(x,north?DRIVE_N:DRIVE_S))return[1,.9];return[0,.1]}
+  if(!north&&OLD.some(t=>Math.abs(x-t.x)<12.5))return[0,.1];
+  return[1,.9]}
+const S={scan:0,age:0,mode:"h"};
+function radii(){OLD.forEach(t=>t.r=rOld(t,S.age));NEW.forEach(t=>t.r=rNew(t,S.age))}
+function calc(){let can=0,seal=0,psi=0;const s=S.scan;
+  for(let i=0;i<NP;i++){const x=pts[2*i],y=pts[2*i+1],ent=x<s;const g=ground(x,y,ent);seal+=g[0];psi+=g[1];
+    let c=false;for(const t of OLD){const dx=x-t.x,r=ent?t.r:t.rh;if(dx>r||dx<-r)continue;const dy=y-t.y;if(dx*dx+dy*dy<r*r){c=true;break}}
+    if(!c&&ent)for(const t of NEW){if(t.x>s)continue;const dx=x-t.x;if(dx>t.r||dx<-t.r)continue;const dy=y-t.y;if(dx*dx+dy*dy<t.r*t.r){c=true;break}}
+    if(c)can++}
+  return{can:can/NP*100,seal:seal/NP*100,rain:psi/NP*100}}
+
+/* ---------- Darstellung ---------- */
+const $=id=>document.getElementById(id);
+const oCan=$("hk"),oSeal=$("hv"),oRain=$("hr"),oBar=$("hkb"),oAge=$("hage"),oAgeV=$("hagev"),bH=$("hmH"),bE=$("hmE");
+const fmt=v=>Math.round(v).toLocaleString("de-AT");const tW=document.getElementById("hkw"),tZ=document.getElementById("hkz");
+let lastC=0,lastV=null;
+function draw(fast){radii();const s=S.scan;
+  rE.setAttribute("width",Math.max(0,s));rH.setAttribute("x",s);rH.setAttribute("width",Math.max(0,W-s));
+  scanG.setAttribute("transform",`translate(${s} 0)`);scanG.style.opacity=(s>0&&s<W)?1:0;
+  const all=OLD.concat(NEW);
+  all.forEach(t=>{const vis=!t.n||t.x<s,r=(!t.n&&t.x>=s)?t.rh:t.r;
+    t.g.style.display=t.sh.style.display=vis?"":"none";if(!vis){t.ring.style.opacity=0;return}
+    t.g.setAttribute("transform",`translate(${t.x} ${t.y}) scale(${r})`);
+    t.sh.setAttribute("cx",t.x+r*.22);t.sh.setAttribute("cy",t.y+r*.2);t.sh.setAttribute("rx",r*.98);t.sh.setAttribute("ry",r*.9);
+    t.ring.setAttribute("cx",t.x);t.ring.setAttribute("cy",t.y);t.ring.setAttribute("r",r+3.5);
+    const on=S.rings&&t.x<s;t.ring.style.opacity=on?1:0});
+  const now=performance.now();if(fast&&lastV&&now-lastC<120)return;lastC=now;const v=lastV=calc();oCan.textContent=fmt(v.can);oSeal.textContent=fmt(v.seal);oRain.textContent=fmt(v.rain);
+  oBar.style.width=Math.min(100,v.can/40*100)+"%";if(tW)tW.classList.toggle("ok",v.can>=20);if(tZ)tZ.classList.toggle("ok",v.can>=25);
+  const heute=s<=0;oAge.value=heute?0:S.age;oAgeV.textContent=heute?"–":S.age===0?"gepflanzt":(Math.round(S.age)+(Math.round(S.age)===1?" Jahr":" Jahre"));oAge.closest(".ctl").classList.toggle("off",heute);
+  const ent=s>=W;bH.setAttribute("aria-pressed",String(!ent&&s<=0));bE.setAttribute("aria-pressed",String(ent));
+  host.setAttribute("aria-label",`Beispielstrasse ${ent?"im Entwurf, Bäume "+Math.round(S.age)+" Jahre nach Pflanzung":"heute"}: Kronendeckung ${fmt(v.can)} %, versiegelt ${fmt(v.seal)} %, ${fmt(v.rain)} von 100 Litern Regen fliessen in den Kanal.`)}
+OLD.forEach(t=>t.rh=t.r0);
+
+/* ---------- Ablauf ---------- */
+let raf=null;
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+function tween(ms,fn,done){const t0=performance.now();const step=now=>{const k=Math.min(1,(now-t0)/ms);fn(k);draw(k<1);if(k<1)raf=requestAnimationFrame(step);else{raf=null;done&&done()}};raf=requestAnimationFrame(step)}
+function stop(){if(raf)cancelAnimationFrame(raf);raf=null}
+function play(){stop();S.scan=0;S.age=0;S.rings=true;draw();
+  setTimeout(()=>tween(2300,k=>{S.scan=ease(k)*W},()=>setTimeout(()=>tween(5200,k=>{S.age=40*(1-Math.pow(1-k,1.6))}),350)),700)}
+function setMode(e){stop();S.rings=true;S.scan=e?W:0;if(!e)S.age=0;else if(S.age===0)S.age=40;draw()}
+bH.onclick=()=>setMode(false);bE.onclick=()=>setMode(true);
+oAge.oninput=()=>{stop();S.rings=true;S.scan=W;S.age=+oAge.value;draw()};
+const rp=$("hplay");if(rp)rp.onclick=()=>{if(RM){setMode(true);return}play()};
+
+/* Start: einmal abspielen, sobald sichtbar */
+if(RM){S.scan=W;S.age=40;S.rings=true;draw()}
+else{S.scan=0;S.age=0;S.rings=true;draw();
+  const io="IntersectionObserver"in window?new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();play()}},{threshold:.35}):null;
+  if(io)io.observe(host);else play()}
+
+/* Laufendes Leben, nur wenn sichtbar */
+let lraf=null,lt=null,onScreen=true,T0=performance.now();
+function lifeLoop(now){if(lt==null)lt=now;const dt=Math.min(.05,(now-lt)/1000);lt=now;lifePos((now-T0)/1000,dt);lraf=requestAnimationFrame(lifeLoop)}
+function lifeRun(){const go=onScreen&&!document.hidden&&!RM;if(go&&!lraf){lt=null;lraf=requestAnimationFrame(lifeLoop)}else if(!go&&lraf){cancelAnimationFrame(lraf);lraf=null}}
+lifePos(0,0);
+if("IntersectionObserver"in window)new IntersectionObserver(es=>{onScreen=es.some(e=>e.isIntersecting);lifeRun()}).observe(host);
+document.addEventListener("visibilitychange",lifeRun);lifeRun();
+window.__hero={play,setMode,state:S,calc:()=>{radii();return calc()},life:L};
+})();
+
+</script><script>
+/* Plan per Drag & Drop laden, nach dem Laden zur Arbeitsfläche springen */
+(function(){
+const fb=document.getElementById("fb");if(!fb)return;
+let dc=0;const isF=e=>e.dataTransfer&&Array.from(e.dataTransfer.types||[]).includes("Files");
+window.addEventListener("dragenter",e=>{if(!isF(e))return;dc++;e.preventDefault();document.body.classList.add("dragging")});
+window.addEventListener("dragover",e=>{if(isF(e))e.preventDefault()});
+window.addEventListener("dragleave",e=>{if(!isF(e))return;if(--dc<=0){dc=0;document.body.classList.remove("dragging")}});
+window.addEventListener("drop",e=>{dc=0;document.body.classList.remove("dragging");if(!isF(e))return;e.preventDefault();
+  const f=Array.from(e.dataTransfer.files||[]).find(x=>/^image\//.test(x.type));if(!f)return;
+  const dt=new DataTransfer();dt.items.add(f);fb.files=dt.files;fb.dispatchEvent(new Event("change",{bubbles:true}))});
+fb.addEventListener("change",()=>{const t0=Date.now(),w=document.getElementById("work");
+  const go=()=>{if(document.body.dataset.stage!=="0"&&w&&w.offsetParent){if(w.getBoundingClientRect().top>window.innerHeight*.6)w.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});return}
+    if(Date.now()-t0<15000)setTimeout(go,250)};setTimeout(go,300)});
+})();
+
+</script></body></html>

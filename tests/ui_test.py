@@ -35,7 +35,7 @@ def run(p, vp, scheme, mobile):
     # Anleitung 1-2-3: eingeklappt, weich aufklappbar, Zustand wird gemerkt
     check(pg.get_attribute("#howb", "aria-expanded") == "false" and pg.evaluate("document.querySelector('#howp').getBoundingClientRect().height") < 2, f"[{tag}] Anleitung zu Beginn eingeklappt")
     check(pg.inner_text("#howb").strip().startswith("So geht"), f"[{tag}] Anleitung: Zeile 'So geht's'")
-    check("Entwurf laden" in pg.inner_text("#sec1 h2") and "Entwurf oder Plan in der Draufsicht, PNG oder JPG" in pg.inner_text("label.req"), f"[{tag}] Schritt 1 heißt 'Entwurf laden', Hinweis am Knopf")
+    check("Entwurf laden" in pg.inner_text("#sec1 h2") and "Entwurf oder Plan in der Draufsicht, PNG oder JPG" in pg.inner_text("label.req"), f"[{tag}] Schritt 1 heisst 'Entwurf laden', Hinweis am Knopf")
     check("beta" in pg.inner_text("#mB").lower() and "alpha" in pg.inner_text("#mA").lower() and "Alpha" in pg.get_attribute("#eA", "aria-label") and "Beta" in pg.get_attribute("#eB", "aria-label"), f"[{tag}] Kennzeichen: Basic Beta, Advanced Alpha")
     pg.click("#howb"); pg.wait_for_timeout(700)
     check(pg.get_attribute("#howb", "aria-expanded") == "true" and pg.evaluate("document.querySelector('#howp').getBoundingClientRect().height") > 20, f"[{tag}] Anleitung klappt auf")
@@ -63,10 +63,10 @@ def run(p, vp, scheme, mobile):
     check(pg.evaluate("circ.length") == n0, f"[{tag}] Zurück nimmt gesetzten Baum zurück")
     check(pg.locator("#undo").is_disabled(), f"[{tag}] Zurück wieder ausgegraut")
 
-    # Straße: Pinsel, Umriss
+    # Strasse: Pinsel, Umriss
     pg.click('#ptb .tb[data-p="p3"]'); pg.wait_for_timeout(200)
     ids = pg.evaluate("[...document.querySelectorAll('#sub .fm:not([hidden]) button')].map(b=>b.id)")
-    check(ids == ["sAdd", "sDel", "sWand", "aStart"], f"[{tag}] Straße: Pinsel, Radierer, Anklicken, Umriss ({ids})")
+    check(ids == ["sAdd", "sDel", "sWand", "aStart"], f"[{tag}] Strasse: Pinsel, Radierer, Anklicken, Umriss ({ids})")
     e0 = pg.evaluate("stE.length")
     x1, y1 = pt(pg, .3, .4); x2, y2 = pt(pg, .5, .45)
     pg.click("#sAdd"); pg.mouse.move(x1, y1); pg.mouse.down(); pg.mouse.move((x1 + x2) / 2, (y1 + y2) / 2, steps=5); pg.mouse.move(x2, y2, steps=5); pg.mouse.up(); pg.wait_for_timeout(500)
@@ -78,7 +78,7 @@ def run(p, vp, scheme, mobile):
     for fx, fy in [(.1, .3), (.9, .3), (.9, .7), (.1, .7)]:
         pg.mouse.click(*pt(pg, fx, fy)); pg.wait_for_timeout(80)
     pg.mouse.click(*pt(pg, .1, .3)); pg.wait_for_timeout(500)
-    check(pg.evaluate("areas.length") == a0 + 1, f"[{tag}] Umriss schließt per Klick auf ersten Punkt")
+    check(pg.evaluate("areas.length") == a0 + 1, f"[{tag}] Umriss schliesst per Klick auf ersten Punkt")
     pg.click("#undo"); pg.wait_for_timeout(400)
     check(pg.evaluate("areas.length") == a0, f"[{tag}] Zurück nach Umriss")
 
@@ -90,7 +90,7 @@ def run(p, vp, scheme, mobile):
     for fx, fy in [(.2, .5), (.4, .5), (.4, .62)]:
         pg.mouse.click(*pt(pg, fx, fy)); pg.wait_for_timeout(80)
     pg.mouse.dblclick(*pt(pg, .2, .62)); pg.wait_for_timeout(500)
-    check(pg.evaluate("zones.length") == z0 + 1, f"[{tag}] Fläche schließt per Doppelklick")
+    check(pg.evaluate("zones.length") == z0 + 1, f"[{tag}] Fläche schliesst per Doppelklick")
     pg.click("#undo"); pg.wait_for_timeout(400)
     check(pg.evaluate("zones.length") == z0, f"[{tag}] Zurück nach Fläche")
     pg.click("#wStart"); pg.mouse.click(*pt(pg, .5, .95)); pg.wait_for_timeout(600)
@@ -140,7 +140,7 @@ def run(p, vp, scheme, mobile):
     pp = pg.evaluate("(()=>{const s=document.querySelector('#out .pie svg');return{pat:s.querySelectorAll('pattern').length,badge:s.querySelectorAll('.bd circle[r=\"18\"]').length,fills:[...s.querySelectorAll('.sg')].map(e=>e.getAttribute('stroke')),cars:s.querySelectorAll('.sy[data-k=v]').length,line:s.querySelectorAll('.bd path[stroke=\"#f5d547\"],.bd circle[stroke=\"#f5d547\"]').length,park:s.querySelectorAll('.bd path[stroke=\"#fff\"]').length,sym:s.querySelectorAll('.sy').length,side:s.querySelectorAll('use').length}})()")
     check(pp["pat"] == 5 and pp["badge"] == 0, f"[{tag}] Torte: 5 Muster, keine Plaketten ({pp['pat']}/{pp['badge']})")
     check(any(f.startswith("url(#p") for f in pp["fills"]) and any(f.startswith("url(#pv") for f in pp["fills"]), f"[{tag}] Torte: Segmente mit Muster {pp['fills']}")
-    check(pp["cars"] >= 1 and pp["line"] == 1 and pp["park"] >= 2, f"[{tag}] Torte: Straße mit Mittellinie, Stellplatzmarkierung und {pp['cars']} stehenden Autos")
+    check(pp["cars"] >= 1 and pp["line"] == 1 and pp["park"] >= 2, f"[{tag}] Torte: Strasse mit Mittellinie, Stellplatzmarkierung und {pp['cars']} stehenden Autos")
     check(pp["sym"] >= 3 and pp["side"] >= 5, f"[{tag}] Torte 2,5D: {pp['sym']} stehende Symbole, Seitenkante aus {pp['side']} Lagen")
     rr = pg.evaluate("(()=>{const r=document.querySelector('#out .pie svg .sg').getBoundingClientRect();return r.height/r.width})()")
     check(rr >= 0.75, f"[{tag}] Torte: Seitenverhältnis des Rings {rr:.2f} >= 0,75")
@@ -197,14 +197,14 @@ def run(p, vp, scheme, mobile):
     ob = pg.evaluate("[...document.querySelectorAll('#k2 .bgb')].map(e=>+e.style.opacity)")
     check(len(ob) == 4 and ob == sorted(ob) and ob[0] < ob[-1], f"[{tag}] Regenbänder hell bei 0, dunkel bei 100 {ob}")
 
-    # Kronen außerhalb der Straße werden ganz gezeichnet
+    # Kronen ausserhalb der Strasse werden ganz gezeichnet
     pg.click('#ptb .tb[data-p="p3"]'); pg.click("#aStart")
     for fx, fy in [(.05, .3), (.45, .3), (.45, .7), (.05, .7)]:
         pg.mouse.click(*pt(pg, fx, fy)); pg.wait_for_timeout(80)
     pg.mouse.click(*pt(pg, .05, .3)); pg.wait_for_timeout(600)
     ue0 = pg.evaluate("metrics().ue")
     arcs = pg.evaluate("""()=>{let n=0;const o=CanvasRenderingContext2D.prototype.arc;CanvasRenderingContext2D.prototype.arc=function(x,y,r,...a){if(circ.some(c=>Math.abs(c.r-r)<1e-6&&Math.abs(c.x-x)<1e-6&&Math.abs(c.y-y)<1e-6))n++;return o.call(this,x,y,r,...a)};drawOv();CanvasRenderingContext2D.prototype.arc=o;return [n,circ.length,vis().length]}""")
-    check(arcs[1] > arcs[2] and arcs[0] >= arcs[1], f"[{tag}] Kronen außerhalb der Straße gezeichnet (Bögen {arcs[0]}, Kronen {arcs[1]}, gerechnet {arcs[2]})")
+    check(arcs[1] > arcs[2] and arcs[0] >= arcs[1], f"[{tag}] Kronen ausserhalb der Strasse gezeichnet (Bögen {arcs[0]}, Kronen {arcs[1]}, gerechnet {arcs[2]})")
     check(abs(pg.evaluate("metrics().ue") - ue0) < 1e-12, f"[{tag}] Kennwert unverändert durch Zeichnen")
     pg.click("#undo"); pg.wait_for_timeout(400); pg.keyboard.press("Escape")
 
@@ -298,21 +298,21 @@ def run(p, vp, scheme, mobile):
     gr = pg.evaluate("""(()=>{const lat0=48.2,lon0=16.37,mpp=.08,rot=30*Math.PI/180,Wd=W,Hd=H,c=Math.cos(rot),s=Math.sin(rot);
       const fw=P=>{const vx=(P[0]-Wd/2)*mpp,vy=(P[1]-Hd/2)*mpp,x=c*vx-s*vy,y=s*vx+c*vy;return [lat0-y/111132,lon0+x/(111320*Math.cos(lat0*Math.PI/180))]};
       const P1=[200,300],P2=[900,500],g=__adv.georef(P1,P2,fw(P1),fw(P2));return {g,mpp}})()""")
-    check(abs(gr["g"]["mpp"] / gr["mpp"] - 1) < .02 and abs(gr["g"]["rot"] - 30) < 1 and abs(gr["g"]["lat"] - 48.2) < 2e-4, f"[{tag}] Passpunkte: Maßstab {gr['g']['mpp']:.4f} (0,08), Drehung {gr['g']['rot']:.2f} (30°), Lage")
+    check(abs(gr["g"]["mpp"] / gr["mpp"] - 1) < .02 and abs(gr["g"]["rot"] - 30) < 1 and abs(gr["g"]["lat"] - 48.2) < 2e-4, f"[{tag}] Passpunkte: Massstab {gr['g']['mpp']:.4f} (0,08), Drehung {gr['g']['rot']:.2f} (30°), Lage")
     check(pg.locator("#aGp").count() == 1, f"[{tag}] Passpunkt-Knopf vorhanden")
     check(pg.locator("#aK").count() == 1 and pg.locator("#aH").count() == 1, f"[{tag}] Advanced: Baumhöhe und Kronenansatz einstellbar")
     pg.evaluate("__adv.setLoc(48.2082,16.3738)"); pg.wait_for_timeout(400)
     pw0 = pg.evaluate("(()=>{const o=__adv.getOv();return o.mpp*W})()")
-    check(20 <= pw0 <= 2000, f"[{tag}] Verorten ohne Straßenfläche: Planbreite plausibel ({pw0:.0f} m)")
+    check(20 <= pw0 <= 2000, f"[{tag}] Verorten ohne Strassenfläche: Planbreite plausibel ({pw0:.0f} m)")
     pg.evaluate("document.getElementById('as3').open=true"); pg.evaluate("__adv.setZ(8)"); pg.wait_for_timeout(300)
-    check("Maßstab prüfen" in pg.inner_text("#aOut") and "Beschattete" not in pg.inner_text("#aOut"), f"[{tag}] Planbreite unplausibel: Hinweis, keine Schattenzahl")
+    check("Massstab prüfen" in pg.inner_text("#aOut") and "Beschattete" not in pg.inner_text("#aOut"), f"[{tag}] Planbreite unplausibel: Hinweis, keine Schattenzahl")
     pg.evaluate("(()=>{const a=document.getElementById('area');a.value=2300;a.dispatchEvent(new Event('input',{bubbles:true}));document.getElementById('aFit').click()})()"); pg.wait_for_timeout(500)
     pg.evaluate("__adv.setLoc(48.2082,16.3738)"); pg.evaluate("(()=>{const a=document.getElementById('area');a.value=2300;a.dispatchEvent(new Event('input',{bubbles:true}))})()"); pg.wait_for_timeout(900)
     pg.evaluate("document.getElementById('as3').open=true"); pg.wait_for_timeout(300)
     ao = pg.inner_text("#aOut")
-    check("Beschattete Straßenfläche 15:00" in ao and pg.locator("#aOut svg.acv").count() == 1 and pg.evaluate("!document.getElementById('aSh').hidden"), f"[{tag}] Advanced: Kennzahl 15:00, Tageskurve und Schatten auf dem Plan")
+    check("Beschattete Strassenfläche 15:00" in ao and pg.locator("#aOut svg.acv").count() == 1 and pg.evaluate("!document.getElementById('aSh').hidden"), f"[{tag}] Advanced: Kennzahl 15:00, Tageskurve und Schatten auf dem Plan")
     pg.evaluate("(()=>{const t=document.getElementById('aT');t.value=10;t.dispatchEvent(new Event('input',{bubbles:true}))})()")
-    check("Straßenfläche 10:00" in pg.inner_text("#aOut"), f"[{tag}] Uhrzeit-Schieber ändert Kennzahl")
+    check("Strassenfläche 10:00" in pg.inner_text("#aOut"), f"[{tag}] Uhrzeit-Schieber ändert Kennzahl")
     fb = pg.locator(".fitw button")
     if fb.is_visible():
         check(fb.evaluate("e=>e.scrollHeight<=e.clientHeight+1"), f"[{tag}] Knopf 'Zoom passend' ohne überlaufenden Text")
@@ -330,7 +330,7 @@ def run(p, vp, scheme, mobile):
     ml = {"b": "k"}; check(all(abs(ch[k] - lg.get(ml.get(k, k), 0)) <= 0.11 for k in ch), f"[{tag}] Chips und Torte gleich {ch} {lg}")
     dbl = pg.evaluate("[LAST.S.r/LAST.A*100, LAST.P.r/LAST.A*100]")
     check(dbl[0] > dbl[1] + 0.2, f"[{tag}] Beet unter Krone zählt nicht doppelt (Begrünung {dbl[0]:.1f} > Draufsicht {dbl[1]:.1f})")
-    check(not pg.evaluate("!!document.querySelector('#vchips [data-w=street],#vchips [data-w=h]')"), f"[{tag}] Straßenfläche und Außerhalb nicht mehr als Chips")
+    check(not pg.evaluate("!!document.querySelector('#vchips [data-w=street],#vchips [data-w=h]')"), f"[{tag}] Strassenfläche und Ausserhalb nicht mehr als Chips")
     check(pg.locator("#urA").is_disabled() and "einzeichnen" in (pg.get_attribute("#urA", "title") or ""), f"[{tag}] Ganzer Ausschnitt ohne Eingriff ausgegraut mit Hinweis")
     pg.click('#ptb .tb[data-p="p3"]'); pg.click("#sAdd")
     x1, y1 = pt(pg, .3, .4); x2, y2 = pt(pg, .5, .45)
@@ -343,17 +343,17 @@ def run(p, vp, scheme, mobile):
     check("ganzer ausschnitt" in pg.inner_text("#out .kl").lower() and pg.evaluate("document.querySelector('#urA').getAttribute('aria-pressed')") == "true", f"[{tag}] Ergebnis nennt gewählten Raum")
     pg.evaluate("fillReport()"); check("Ganzer Ausschnitt" in pg.evaluate("document.getElementById('rep').innerText"), f"[{tag}] Bericht nennt Untersuchungsraum")
     pg.click("#urS"); pg.wait_for_timeout(400)
-    check(pg.evaluate("LAST.A") == A0 and pg.inner_text("#urp") == up0, f"[{tag}] Zurück auf Straßenraum stellt Werte wieder her")
+    check(pg.evaluate("LAST.A") == A0 and pg.inner_text("#urp") == up0, f"[{tag}] Zurück auf Strassenraum stellt Werte wieder her")
     pg.evaluate("zones.pop();circ.pop();buildArea();summary()")
 
-    # Park neben Straße: Radierer über den Grünstreifen, Ganzer Ausschnitt muss Fläche, Rasen und Kronen mehren
+    # Park neben Strasse: Radierer über den Grünstreifen, Ganzer Ausschnitt muss Fläche, Rasen und Kronen mehren
     if not pg.locator("#sDel").is_visible(): pg.click('#ptb .tb[data-p="p3"]'); pg.wait_for_timeout(200)
     e1 = pg.evaluate("stE.length"); xa, ya = pt(pg, .05, .41); xb, yb = pt(pg, .95, .41)
     pg.click("#sDel"); pg.mouse.move(xa, ya); pg.mouse.down(); pg.mouse.move(xb, yb, steps=20); pg.mouse.up(); pg.wait_for_timeout(500)
     s1 = pg.evaluate("[LAST.A,LAST.S.r+LAST.S.s,LAST.K]")
     pg.click("#urA"); pg.wait_for_timeout(500)
     s2 = pg.evaluate("[LAST.A,LAST.S.r+LAST.S.s,LAST.K]")
-    check(s2[0] > s1[0] and s2[1] > s1[1] and s2[2] >= s1[2], f"[{tag}] Ganzer Ausschnitt mit Park neben Straße: Fläche {s1[0]}->{s2[0]}, Grün {s1[1]}->{s2[1]}, Krone {s1[2]}->{s2[2]}")
+    check(s2[0] > s1[0] and s2[1] > s1[1] and s2[2] >= s1[2], f"[{tag}] Ganzer Ausschnitt mit Park neben Strasse: Fläche {s1[0]}->{s2[0]}, Grün {s1[1]}->{s2[1]}, Krone {s1[2]}->{s2[2]}")
     pg.click("#urS"); pg.wait_for_timeout(400)
     pg.click("#undo"); pg.wait_for_timeout(400)
     check(pg.evaluate("stE.length") == e1, f"[{tag}] Zurück nach Radierer")
@@ -367,7 +367,7 @@ def run(p, vp, scheme, mobile):
     rp = pg.evaluate("(()=>{const r=document.querySelector('#rep .rp'),i=r.querySelector('.ri img'),k=[...r.children].map(e=>e.className);return{nat:i?i.naturalWidth:0,order:k,fazit:(r.querySelector('.rs')||{}).textContent||'',sym:r.querySelectorAll('.rr .csy').length}})()")
     check(rp["nat"] > 100, f"[{tag}] Bericht enthält Planbild ({rp['nat']} px)")
     check(rp["order"].index("rs") > rp["order"].index("rq") and rp["order"][1] == "ri", f"[{tag}] Bericht: Planbild oben, Fazit unten {rp['order']}")
-    check("Wiener Zielwert für Straßen im Bestand (20 %)" in rp["fazit"], f"[{tag}] Fazit: flüssige Formulierung ({rp['fazit'][:90]})")
+    check("Wiener Zielwert für Strassen im Bestand (20 %)" in rp["fazit"], f"[{tag}] Fazit: flüssige Formulierung ({rp['fazit'][:90]})")
     check("Prozentpunkte" in rp["fazit"] and rp["sym"] == 1, f"[{tag}] Bericht: fazit mit Zielwert, Stadtsymbol ({rp['fazit'][:60]})")
     pg.emulate_media(media="screen")
     # Vergleich: zwei Pläne, Small Multiples, Bericht mit Vergleichsseite (zwei Seiten)
@@ -376,7 +376,7 @@ def run(p, vp, scheme, mobile):
     pg.click("#cadd"); pg.wait_for_timeout(400)
     check(pg.evaluate("document.querySelectorAll('#ctab .cmr .bg').length")==6, f"[{tag}] Small Multiples: 3 Kennwerte x 2 Pläne")
     pg.evaluate("CL.forEach(c=>c.a=0);cRender()")
-    check(pg.evaluate("![...document.querySelectorAll('#ctab th')].some(t=>/ m²$/.test(t.textContent))"), f"[{tag}] Bilanz in m² nur mit Straßenfläche (hier ohne: keine Zeilen)")
+    check(pg.evaluate("![...document.querySelectorAll('#ctab th')].some(t=>/ m²$/.test(t.textContent))"), f"[{tag}] Bilanz in m² nur mit Strassenfläche (hier ohne: keine Zeilen)")
     pg.evaluate("CL.forEach((c,i)=>c.a=2000+i*500);cRender()")
     check(pg.evaluate("[...document.querySelectorAll('#ctab th')].filter(t=>/ m²$/.test(t.textContent)).length")==3 and "+" in pg.inner_text("#ctab tbody tr:has(th:text-is('Versiegelt m²'))"), f"[{tag}] Bilanz in m²: drei Zeilen mit Differenz")
     pg.evaluate("CL.forEach(c=>c.a=0);cRender()")
@@ -410,7 +410,6 @@ def run(p, vp, scheme, mobile):
 with sync_playwright() as p:
     for vp, sc, mob in [] if os.environ.get("LEAK") else [c for c in [((1440, 900), "light", False), ((1440, 900), "dark", False), ((390, 844), "light", True), ((390, 844), "dark", True)] if not os.environ.get("ONLY") or str(c[0][0])==os.environ["ONLY"]]:
         run(p, vp, sc, mob)
-print("\nErgebnis:", "BESTANDEN" if not fails else f"{len(fails)} Fehler")
 def leak_test(p):
     """Anklicken darf nicht durch dünne Brücken in Nachbarflächen laufen (Version 1.66)."""
     from PIL import Image, ImageDraw
@@ -426,19 +425,19 @@ def leak_test(p):
     br = p.chromium.launch(); pg = br.new_page(viewport={"width": 1440, "height": 900}); pg.goto(URL)
     pg.set_input_files("#fb", lp); pg.wait_for_timeout(2500)
     r = pg.evaluate("""()=>{const m=wand(60,60,30);let a=0,o=0;for(let p=0;p<m.length;p++)if(m[p]){a++;const x=p%W,y=(p/W)|0;if(!(x>=18&&x<=142&&y>=18&&y<=122))o++}return [a,o]}""")
-    check(r[0] > 11500 and r[1] / max(r[0], 1) < .05, f"[Anklicken] Dach gefüllt ({r[0]} px), außerhalb {r[1]} px (< 5 %)")
+    check(r[0] > 11500 and r[1] / max(r[0], 1) < .05, f"[Anklicken] Dach gefüllt ({r[0]} px), ausserhalb {r[1]} px (< 5 %)")
     # Ziehen füllt jedes berührte Dach
     dr = pg.evaluate("()=>{const n0=zones.length;wdgAdd(60,60);wdgAdd(60,60);return zones.length-n0}")
     check(dr == 1, 'Ziehen: bereits gefüllte Stelle wird nicht doppelt gefüllt')
     sh = pg.evaluate("parseFloat($('#urp').textContent.replace(',','.'))")
     check(pg.evaluate("$('#urh').hidden") == (not sh > 75), f"[Hinweis Dächer] Untersuchungsraum {sh} %, Hinweis {'sichtbar' if sh > 75 else 'versteckt'} korrekt")
-    check(pg.get_attribute('.zch[data-z="h"]', "title") == "Außerhalb, z. B. Gebäude", "[Chip] Außerhalb, z. B. Gebäude")
+    check(pg.get_attribute('.zch[data-z="h"]', "title") == "Ausserhalb, z. B. Gebäude", "[Chip] Ausserhalb, z. B. Gebäude")
     if sh > 75:
         pg.click("#urh2")
-        check(pg.evaluate("document.querySelector('.zch[data-z=\"h\"]').getAttribute('aria-checked')") == "true", "[Hinweis] zweite Möglichkeit wählt Außerhalb")
+        check(pg.evaluate("document.querySelector('.zch[data-z=\"h\"]').getAttribute('aria-checked')") == "true", "[Hinweis] zweite Möglichkeit wählt Ausserhalb")
         pg.click("#urh")
-        check(pg.evaluate("document.querySelector('#sWand').classList.contains('on')"), "[Hinweis] Klick startet Straße › Anklicken")
-    # Straße › Anklicken: Klick fügt Fläche zur Straße hinzu, Zurück macht es rückgängig, Ziehen füllt nicht doppelt
+        check(pg.evaluate("document.querySelector('#sWand').classList.contains('on')"), "[Hinweis] Klick startet Strasse › Anklicken")
+    # Strasse › Anklicken: Klick fügt Fläche zur Strasse hinzu, Zurück macht es rückgängig, Ziehen füllt nicht doppelt
     pg.evaluate("setTool('#sWand')")
     box = pg.locator("#ov").bounding_box(); k = box["width"] / pg.evaluate("W")
     pg.evaluate("document.querySelector('#ov').scrollIntoView({block:'center'})"); box = pg.locator("#ov").bounding_box()
@@ -446,14 +445,14 @@ def leak_test(p):
     e0 = pg.evaluate("stE.length"); a0 = pg.evaluate("(()=>{const m=stGet();let a=0;for(let i=0;i<m.length;i++)a+=m[i];return a})()")
     pg.mouse.click(box["x"] + 60 * k, box["y"] + 60 * k); pg.wait_for_timeout(600)
     a1 = pg.evaluate("(()=>{const m=stGet();let a=0;for(let i=0;i<m.length;i++)a+=m[i];return a})()")
-    check(pg.evaluate("stE.length") == e0 + 1 and a1 - a0 > 11000, f"[Straße Anklicken] Dach als Straße gefüllt (+{a1 - a0} px)")
-    check(pg.evaluate("()=>{const n=stE.length;wdg={s:true};wdgAdd(60,60);const d=stE.length-n;wdg=null;return d}") == 0, "[Straße Anklicken] Ziehen: bereits gefüllte Stelle wird nicht doppelt gefüllt")
+    check(pg.evaluate("stE.length") == e0 + 1 and a1 - a0 > 11000, f"[Strasse Anklicken] Dach als Strasse gefüllt (+{a1 - a0} px)")
+    check(pg.evaluate("()=>{const n=stE.length;wdg={s:true};wdgAdd(60,60);const d=stE.length-n;wdg=null;return d}") == 0, "[Strasse Anklicken] Ziehen: bereits gefüllte Stelle wird nicht doppelt gefüllt")
     pg.click("#undo"); pg.wait_for_timeout(400)
-    check(pg.evaluate("stE.length") == e0, "[Straße Anklicken] Zurück")
+    check(pg.evaluate("stE.length") == e0, "[Strasse Anklicken] Zurück")
     br.close()
 
 def ur_test(p):
-    """Pauls Ablauf (Version 1.75): Straßenwerkzeuge im Modus 'Ganzer Ausschnitt', Fläche ändert den Untersuchungsraum nie."""
+    """Pauls Ablauf (Version 1.75): Strassenwerkzeuge im Modus 'Ganzer Ausschnitt', Fläche ändert den Untersuchungsraum nie."""
     br = p.chromium.launch(); pg = br.new_page(viewport={"width": 1440, "height": 900}); pg.goto(URL)
     pg.set_input_files("#fb", PLAN); pg.wait_for_timeout(2500)
     urp = lambda: pg.evaluate("parseFloat($('#urp').textContent.replace(',','.'))")
@@ -467,22 +466,55 @@ def ur_test(p):
         pg.mouse.move(box["x"] + box["width"] * .1, box["y"] + box["height"] * fy); pg.mouse.down()
         pg.mouse.move(box["x"] + box["width"] * .9, box["y"] + box["height"] * fy, steps=8); pg.mouse.up(); pg.wait_for_timeout(200)
     pg.wait_for_timeout(400)
-    check(pg.evaluate("UR") == "s", "[Radierer] schaltet im Modus 'Ganzer Ausschnitt' auf Straße um")
-    check(pg.evaluate("$('#swn').hidden") is False and "umgestellt" in pg.inner_text("#swn"), "[Radierer] Hinweis 'Auf Straße umgestellt'")
+    check(pg.evaluate("UR") == "s", "[Radierer] schaltet im Modus 'Ganzer Ausschnitt' auf Strasse um")
+    check(pg.evaluate("$('#swn').hidden") is False and "umgestellt" in pg.inner_text("#swn"), "[Radierer] Hinweis 'Auf Strasse umgestellt'")
     u1 = urp()
     check(u1 < u0 - 1, f"[Radierer] Untersuchungsraum sinkt ({u0} → {u1} %)")
     pg.click("#urA"); pg.wait_for_timeout(300)
     pg.evaluate("setTool('#sWand')")
     pg.mouse.click(box["x"] + box["width"] * .5, box["y"] + box["height"] * .5); pg.wait_for_timeout(600)
-    check(pg.evaluate("UR") == "s", "[Anklicken] schaltet im Modus 'Ganzer Ausschnitt' auf Straße um")
+    check(pg.evaluate("UR") == "s", "[Anklicken] schaltet im Modus 'Ganzer Ausschnitt' auf Strasse um")
     # Fläche darf den Untersuchungsraum nie verändern
     u2 = urp()
     pg.evaluate("()=>{zones.push({t:'v',p:[[0,0],[W*.25,0],[W*.25,H*.25],[0,H*.25]]});buildArea();summary()}"); pg.wait_for_timeout(500)
     check(abs(urp() - u2) < .05, f"[Fläche] Versiegelt-Polygon ändert den Untersuchungsraum nicht ({u2} → {urp()} %)")
     br.close()
 
+def design_test(p):
+    """Gestaltung 1.94: Hero, kein Logo, kein Kronenplan, Schweizer Schreibung, Karte unter dem Plan."""
+    import io
+    br = p.chromium.launch(); pg = br.new_page(viewport={"width": 1440, "height": 900})
+    tiles = []
+    def tile(r):
+        tiles.append(r.request.url)
+        r.fulfill(status=200, content_type="image/png", body=bytes.fromhex("89504e470d0a1a0a0000000d4948445200000001000000010806000000"
+            "1f15c4890000000d49444154789c6360f8cfc0000003010100c9fe92ef0000000049454e44ae426082"))
+    pg.route("**/tile.openstreetmap.org/**", tile); pg.route("**/gc.zgo.at/**", lambda r: r.abort())
+    errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
+    pg.goto(URL); pg.wait_for_timeout(1500)
+    check(pg.locator(".mark,header .logo").count() == 0, "[Gestaltung] kein Logo oben links")
+    check(pg.locator("#hero h1").is_visible() and pg.locator("#hs").is_visible(), "[Gestaltung] Hero mit Strassen-Animation sichtbar")
+    check(pg.evaluate("!!(window.__hero&&__hero.life&&__hero.life.cars.length&&__hero.life.peds.length)"), "[Gestaltung] Autos und Personen in der Animation")
+    pg.evaluate("__hero.setMode(true)"); v = pg.evaluate("__hero.calc()")
+    check(20 < v["can"] < 40 and 60 < v["seal"] < 90, f"[Gestaltung] Hero-Werte aus der Zeichnung ({v['can']:.1f} % / {v['seal']:.1f} %)")
+    pg.evaluate("__hero.setMode(false)"); h = pg.evaluate("__hero.calc()")
+    check(h["can"] < 5 and h["seal"] > 95, f"[Gestaltung] Hero heute: wenig Krone, fast alles versiegelt ({h['can']:.1f} % / {h['seal']:.1f} %)")
+    check("Kronenplan" not in pg.inner_text("body"), "[Gestaltung] Kronenplan entfällt")
+    check("ß" not in pg.evaluate("document.body.innerText"), "[Gestaltung] Schweizer Schreibung (kein ß im sichtbaren Text)")
+    pg.set_input_files("#fb", PLAN); pg.wait_for_timeout(2500)
+    pg.click("#mA"); pg.wait_for_timeout(1500); pg.evaluate("__adv.setLoc(47.3769,8.5417)"); pg.wait_for_timeout(1200)
+    z = pg.evaluate("(()=>{const m=document.getElementById('aMap');const t=[...m.querySelectorAll('img')].filter(i=>i.id!=='aPl'&&i.id!=='aSh').map(i=>+getComputedStyle(i).zIndex||0);return [+getComputedStyle(document.getElementById('aPl')).zIndex,Math.max(0,...t),t.length]})()")
+    check(z[2] > 0 and z[0] > z[1], f"[Advanced] Plan liegt über den Kartenkacheln (Plan {z[0]}, Kacheln {z[1]})")
+    pg.evaluate("__adv.setZ(20)"); pg.wait_for_timeout(800)
+    zs = {int(u.split('/')[3]) for u in tiles}
+    check(zs and max(zs) <= 19, f"[Advanced] Kacheln höchstens Stufe 19 ({sorted(zs)[-3:]})")
+    check(not errs, f"[Gestaltung] keine Seitenfehler {errs[:2]}")
+    br.close()
+
 with sync_playwright() as p:
     ur_test(p)
+    design_test(p)
     leak_test(p)
 
+print("\nErgebnis:", "BESTANDEN" if not fails else f"{len(fails)} Fehler")
 sys.exit(1 if fails else 0)
