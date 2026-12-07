@@ -15,7 +15,8 @@ with sync_playwright() as p:
     pg.set_input_files("#fb",P1); pg.wait_for_timeout(2500)
     pg.locator("#ov").scroll_into_view_if_needed(); bb=pg.locator("#ov").bounding_box()
     cx,cy=pg.evaluate("[circ[0].x/W,circ[0].y/H]")
-    def click(fx,fy): pg.mouse.click(bb["x"]+bb["width"]*fx,bb["y"]+bb["height"]*fy); pg.wait_for_timeout(1200)
+    def click(fx,fy):
+        b2=pg.locator("#ov").bounding_box(); pg.mouse.click(b2["x"]+b2["width"]*fx,b2["y"]+b2["height"]*fy); pg.wait_for_timeout(1200)
     pg.click('#ptb .tb[data-p="p1"]'); pg.click("#bAll"); check(pg.evaluate("ed")=="trl","Anlernen: Werkzeug aktiv")
     click(cx,cy); check(pg.evaluate("TRN.length")==1 and pg.evaluate("TRN[0].cat")=="b","Krone angelernt")
     check(pg.evaluate("ed")=="trl","kein Sprung zur nächsten Kategorie")
@@ -25,6 +26,7 @@ with sync_playwright() as p:
     check(pg.evaluate("circ.length")>=5,"Kronen nach Anlernen erkannt")
     pg.click("#gearb"); pg.click("#ftr summary"); pg.fill("#trnm","Test"); pg.click("#trsv"); check(pg.evaluate("JSON.parse(localStorage.getItem('ssty')).length")==1,"Stil gespeichert")
     pg.set_input_files("#fb",P2); pg.wait_for_timeout(2500)
+    pg.wait_for_timeout(1500)
     check("Test" in pg.inner_text("#trh2") and pg.evaluate("TRN.length")==2,"Stil erkannt und angewendet")
     pg.click("#trh2 button"); check(pg.evaluate("TRN.length")==0,"Rückgängig entfernt Stil")
     pg.click("#trst button[data-a=d]"); check(pg.evaluate("JSON.parse(localStorage.getItem('ssty')).length")==0,"Stil gelöscht")

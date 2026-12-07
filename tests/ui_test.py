@@ -35,7 +35,7 @@ def run(p, vp, scheme, mobile):
     # Anleitung 1-2-3: eingeklappt, weich aufklappbar, Zustand wird gemerkt
     check(pg.get_attribute("#howb", "aria-expanded") == "false" and pg.evaluate("document.querySelector('#howp').getBoundingClientRect().height") < 2, f"[{tag}] Anleitung zu Beginn eingeklappt")
     check(pg.inner_text("#howb").strip().startswith("So geht"), f"[{tag}] Anleitung: Zeile 'So geht's'")
-    check("Entwurf laden" in pg.inner_text("#sec1 h2") and "Entwurf oder Plan in der Draufsicht, PNG oder JPG" in pg.inner_text("label.req"), f"[{tag}] Schritt 1 heisst 'Entwurf laden', Hinweis am Knopf")
+    check("Entwurf laden" in pg.inner_text("#sec1 h2") and "Entwurf oder Plan in der Draufsicht, PDF, PNG oder JPG" in pg.inner_text("label.req"), f"[{tag}] Schritt 1 heisst 'Entwurf laden', Hinweis am Knopf")
     check("beta" in pg.inner_text("#mB").lower() and "alpha" in pg.inner_text("#mA").lower() and "Alpha" in pg.get_attribute("#eA", "aria-label") and "Beta" in pg.get_attribute("#eB", "aria-label"), f"[{tag}] Kennzeichen: Basic Beta, Advanced Alpha")
     pg.click("#howb"); pg.wait_for_timeout(700)
     check(pg.get_attribute("#howb", "aria-expanded") == "true" and pg.evaluate("document.querySelector('#howp').getBoundingClientRect().height") > 20, f"[{tag}] Anleitung klappt auf")
@@ -174,7 +174,7 @@ def run(p, vp, scheme, mobile):
     check("bis zum ziel fehlen" in pg.evaluate("document.querySelector('#k1').innerText").lower(), f"[{tag}] Was fehlt bis zum Ziel sichtbar")
     # Ergebniskarten, Spalte, Flächentyp-Name
     check(pg.evaluate("document.querySelectorAll('#ev .bg').length")==3, f"[{tag}] Bullet Graphs für Kühlung, Regen, Natur (Lärm ohne Aussage ausgeblendet)")
-    check(pg.evaluate("!document.getElementById('bhint').hidden"), f"[{tag}] Hinweis Bestand speichern einmal über den Karten")
+    check(pg.evaluate("!document.getElementById('bhint')"), f"[{tag}] kein doppelter Vergleichshinweis über den Karten")
     check("Versiegelungsgrad" not in pg.evaluate("document.querySelector('#ev').innerText"), f"[{tag}] nur eine Versiegelungszahl")
     pg.evaluate("document.querySelector('#ev .resgrid').scrollIntoView()")
     dy = pg.evaluate("document.querySelector('.resl').getBoundingClientRect().top-document.querySelector('.resgrid').getBoundingClientRect().top")
@@ -391,7 +391,7 @@ def run(p, vp, scheme, mobile):
     ks = pg.evaluate("[...document.querySelectorAll('#ctab .ctb thead .cmk')].map(e=>e.textContent)")
     check(ks == ["A", "B"], f"[{tag}] Kennungen A/B in der Vergleichstabelle {ks}")
     g = pg.evaluate("(()=>{const r=q=>document.querySelector(q).getBoundingClientRect();return{k1:r('#k1').top,cm:r('#cmpl').top,bs:r('.bsv').top,pr:r('#prt').top,rl:r('.resl').right,cl:r('#cmpl').left,ou:r('#out').top}})()")
-    if mobile: check(g["ou"] < g["k1"] < g["bs"] < g["cm"] < g["pr"], f"[{tag}] Handy-Reihenfolge: Kennzahl, Karten, Bestand, Vergleich, Bericht")
+    if mobile: check(g["ou"] < g["k1"] < g["cm"] < g["pr"], f"[{tag}] Handy-Reihenfolge: Kennzahl, Karten, Vergleich, Bericht")
     else: check(g["cl"] >= g["rl"] - 1, f"[{tag}] Vergleich liegt in der rechten Spalte")
     def lum(c):
         v = [x / 255 for x in c]; v = [x / 12.92 if x <= .03928 else ((x + .055) / 1.055) ** 2.4 for x in v]; return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]
@@ -457,9 +457,10 @@ def ur_test(p):
     pg.set_input_files("#fb", PLAN); pg.wait_for_timeout(2500)
     urp = lambda: pg.evaluate("parseFloat($('#urp').textContent.replace(',','.'))")
     pg.evaluate("()=>{const b=[];for(let x=0;x<W;x+=6)for(let y=0;y<H*.3;y+=6)b.push([x,y]);stE.push({a:true,b});stV++;summary()}"); pg.wait_for_timeout(500)
+    pg.click("#urS"); pg.wait_for_timeout(400)
+    u0 = urp()  # Strasse vor dem Radieren (Baublöcke zählen seit 1.95 in beiden Modi als ausserhalb)
     pg.click("#urA"); pg.wait_for_timeout(400)
     check(pg.evaluate("UR") == "a", "[Ganzer Ausschnitt] gewählt")
-    u0 = urp()
     pg.evaluate("setTool('#sDel')"); pg.evaluate("document.querySelector('#ov').scrollIntoView({block:'center'})")
     box = pg.locator("#ov").bounding_box()
     for fy in (.6, .65, .7, .75, .8, .85):
