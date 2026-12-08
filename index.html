@@ -558,6 +558,7 @@ input[type=number],select,input[type=text],input[type=date]{border-radius:6px}
 .tcnt{color:var(--ink);font-weight:500}
 .bsv{display:none!important}
 @media print{.msf,.msl{display:none!important}}
+@media (min-width:701px){.sbm{width:88px}.sbm .fm button{padding:6px 6px;overflow-wrap:normal;word-break:keep-all;font-size:11px}}
 </style></head><body data-stage="0"><div id="turn" aria-hidden="true"></div><button type="button" class="edge noprint" id="eA" aria-label="Zu Advanced (Alpha) wechseln" title="Advanced (Alpha)"></button><button type="button" class="edge noprint" id="eB" aria-label="Zurück zu Basic (Beta)" title="Basic (Beta)"></button><main>
 <header class="top"><div class="mswitch noprint" role="group" aria-label="Modus"><button type="button" id="mB" aria-pressed="true">Basic <small class="bt">Beta</small></button><button type="button" id="mA" aria-pressed="false">Advanced <small class="bt">Alpha</small></button></div></header>
 <div class="hero" id="hero">
@@ -763,7 +764,7 @@ T.forEach(p=>{g.fillStyle="#2f8f4e";g.beginPath();g.arc(p[0],p[1],34,0,7);g.fill
 return c.toDataURL("image/png")}
 $("#ex").onclick=()=>{const i=new Image();i.onerror=()=>{$("#out").textContent="Beispielplan konnte nicht erzeugt werden."};i.onload=()=>{try{$("#fbn").textContent="Beispielplan";im.b=i;im.k=null;init();recompute();runDet();setTimeout(()=>{try{circ=EXT.map(p=>({x:p[0],y:p[1],r:34,man:true}));areas=[[[0,120],[W,120],[W,440],[0,440]]];sel=null;buildArea();summary();draw();drawOv()}catch(e){$("#out").textContent="Fehler: "+e.message}},1200)}catch(e){$("#out").textContent="Fehler: "+e.message}};i.src=exampleImage()};
 document.querySelectorAll("input.fi").forEach(e=>e.addEventListener("change",()=>{const n=$("#"+e.id+"n");if(n)n.textContent=e.files[0]?e.files[0].name:"Keine Datei gewählt"}));
-const VER="2.04";
+const VER="2.05";
 function repImg(){const sv={view,stTab,TXM,sel};view=null;stTab=true;TXM=null;sel=null;let u="";try{draw();const c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");x.drawImage($("#cv"),0,0);x.drawImage($("#ov"),0,0);u=c.toDataURL("image/jpeg",.88)}finally{view=sv.view;stTab=sv.stTab;TXM=sv.TXM;sel=sv.sel;draw()}return u}
 const citySym=k=>k[0]==="w"?'<svg class="csy" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#fff" stroke="#c9d1cc"/><path d="M1 20a19 19 0 0 1 38 0z" fill="#d52b1e"/></svg>':'<svg class="csy" viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="zc3"><circle cx="20" cy="20" r="19"/></clipPath></defs><circle cx="20" cy="20" r="19" fill="#fff" stroke="#c9d1cc"/><path d="M0 40L40 0V40z" fill="#0f5fb8" clip-path="url(#zc3)"/></svg>';
 function fillReport(){const R=$("#rep"),m=metrics();if(!m){R.innerHTML='<div class="rp"><p>Kein Plan ausgewertet.</p></div>';return}
