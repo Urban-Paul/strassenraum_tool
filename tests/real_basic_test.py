@@ -64,6 +64,18 @@ with sync_playwright() as p:
     check(not errs, f"[Seidengasse] keine Skriptfehler {errs[:2]}")
     pg.close()
 
+    # 1b  Pauls Plan vom 08.12.: Rasen und Baumscheiben in der Strasse zählen mit, auch nach „Strasse anklicken“
+    pg, errs = page(b)
+    pg.set_input_files("#fb", os.path.join(TD, "nutzer", "paul_2026-12-08_platz_baumscheiben.png")); pg.wait_for_timeout(6500)
+    pg.click('#ptb .tb[data-p="p3"]'); pg.wait_for_timeout(200); pg.click("#sWand"); pg.wait_for_timeout(200)
+    pg.evaluate("document.querySelector('#ov').scrollIntoView({block:'center'})"); bb = pg.locator("#ov").bounding_box()
+    pg.mouse.click(bb["x"] + bb["width"] * 300 / 997, bb["y"] + bb["height"] * 560 / 808); pg.wait_for_timeout(1500)
+    c = chips(pg)
+    tri = pg.evaluate("(()=>{const f=W/997,p=Math.round(420*f)*W+Math.round(150*f);return [catOf(idx[p]),SMASK[p]]})()")
+    check(tri == ["r", 1] and c["r"] >= 0.3, f"[Paul 08.12.] Rasen in der Strasse zählt nach 'Strasse anklicken' ({c['r']} %, Dreieck {tri})")
+    check(not errs, f"[Paul 08.12.] keine Skriptfehler {errs[:2]}")
+    pg.close()
+
     # 2  PDF laden (erste Seite), Hinweis bei mehreren Seiten
     pg, errs = page(b)
     pg.set_input_files("#fb", os.path.join(PD, "zwei_seiten_seidengasse_bernardgasse.pdf")); pg.wait_for_timeout(9000)
@@ -96,7 +108,8 @@ with sync_playwright() as p:
     check(pg.evaluate("document.querySelectorAll('#plst .plc').length") == 3 and "%" in pg.inner_text("#plst"), "[Pläne] Leiste mit A, B, C und Kronendeckung")
     pg.select_option("#tzw", "wsb"); pg.wait_for_timeout(600)
     check(pg.evaluate("document.querySelectorAll('#ctab .ctb thead .cmk').length") == 3, "[Vergleich] Tabelle mit A, B, C ohne Speichern")
-    check("Begrünung" in pg.inner_text("#k1 .begz") and "15 %" in pg.inner_text("#k1 .begz"), "[Wien] Begrünungsziel in der Mikroklima-Karte")
+    check(pg.locator("#k1b .bg").count() == 1 and "15 %" in pg.inner_text("#k1b") and pg.locator("#k1b .bgt").count() == 1, "[Wien] zweiter Balken Begrünung mit Zielmarke 15 %")
+    check("fehlen" not in pg.inner_text("#k1").lower(), "[Wien] kein Satz 'Bis zum Ziel fehlen'")
     pg.click('.plc[data-i="1"]'); pg.wait_for_timeout(5000)
     check(pg.evaluate("plCur()") == 1 and "Variante A" in pg.inner_text("#out .ks") and "Plan 1" not in pg.inner_text("#ev"), "[Pläne] B offen, Kennzahl im Vergleich zu Variante A")
     n0 = pg.evaluate("circ.length")

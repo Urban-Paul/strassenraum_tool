@@ -541,7 +541,7 @@ input[type=number],select,input[type=text],input[type=date]{border-radius:6px}
 /* Advanced: Plan und Schatten liegen über den Kartenkacheln (Kacheln haben z-index = Zoomstufe) */
 .adv-map #aPl,.adv-map #aSh{z-index:30}
 
-/* ---- Version 1.95 ---- */ .cmd{margin-top:10px}.cmd summary{cursor:pointer;font-size:14px;color:var(--ink2)} .plst{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;align-items:center}.plst[hidden]{display:none}
+/* ---- Version 1.95 ---- */ #urw{display:none!important}.k1h{font-size:13px;font-weight:600;margin:2px 0 4px;color:var(--ink2,inherit)}.k1b{margin-top:14px}.tadj{margin-left:4px} .cmd{margin-top:10px}.cmd summary{cursor:pointer;font-size:14px;color:var(--ink2)} .plst{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;align-items:center}.plst[hidden]{display:none}
 .plw{display:inline-flex;align-items:stretch;border:1px solid var(--line);border-radius:999px;background:var(--sheet);overflow:hidden}
 .plw.on{border-color:var(--ink);background:var(--ink);color:var(--paper)}
 .plc,.plx{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:40px;font-size:14px}
@@ -564,7 +564,7 @@ input[type=number],select,input[type=text],input[type=date]{border-radius:6px}
 <div class="hero" id="hero">
 <div class="hero-head">
 <h1>Wie zukunftsfähig ist der Strassenraum?</h1>
-<p class="sub"><b>Für Strassen, in denen Leben stattfindet.</b> Vorentwürfe laden und vergleichen: Baumkronen, Versiegelung und Regenwasser, gemessen an den Zielwerten von Wien und Zürich.</p>
+<p class="sub"><b>GIS-Funktionen, ganz einfach:</b> Vorentwürfe laden und vergleichen. Baumkronen, Versiegelung und Regenwasser, gemessen an den Zielwerten von Wien und Zürich.</p>
 <p class="sub subA">Plan verorten, Schatten der Baumkronen am Stichtag.</p>
 <div class="hero-cta noprint"><label for="fb" class="btn-load" id="heroLoad">Entwürfe laden</label><div class="howw noprint" id="howw"><button type="button" class="howb" id="howb" aria-expanded="false" aria-controls="howp"><span>So geht’s</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div></div>
 <p class="hero-note noprint">Bis zu vier Pläne auf einmal, PDF, PNG oder JPG. Die Pläne bleiben im Browser.</p>
@@ -579,7 +579,7 @@ input[type=number],select,input[type=text],input[type=date]{border-radius:6px}
 <div class="ctl noprint"><div class="seg" role="group" aria-label="Zustand"><button type="button" id="hmH" aria-pressed="false">Heute</button><button type="button" id="hmE" aria-pressed="true">Entwurf</button></div>
 <div class="agw"><label class="agl" for="hage"><span>Alter der neuen Bäume</span><b id="hagev">40 Jahre</b></label><input type="range" id="hage" min="0" max="40" step="1" value="40"></div>
 <button type="button" class="rpl" id="hplay" aria-label="Noch einmal abspielen" title="Noch einmal abspielen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg></button></div>
-<p class="cap noprint">Beispielstrasse, 120 × 20 m, Werte aus der Zeichnung. Wien misst die Kronen an rund 40 Jahre alten Bäumen.</p>
+<p class="cap noprint">Für Strassen, in denen Leben stattfindet.</p>
 </div>
 
 <section id="sec1"><div class="sh"><i>1</i><h2>Entwurf laden</h2></div>
@@ -745,7 +745,16 @@ if(any){openM(tl);for(const p of pix)if(tl[p])vc[p]=1}}}
 function plClassify(){const n=W*H;vc=new Uint8Array(n);for(let p=0,i=0;p<n;p++,i+=4){if(D[i+3]<20)continue;const r=D[i],g=D[i+1],b=D[i+2];if((r-45)**2+(g-106)**2+(b-45)**2<=6400)vc[p]=1;else if((r-178)**2+(g-214)**2+(b-147)**2<=900)vc[p]=2}}
 function classify(){if(!FT)return;if(PL){plClassify();return}if(PS){psClassify();return}const k=0,dl=.14-.06*k,sh=k*.5,n=W*H,{Hh,S,V,tx,bth,w2,thr}=FT,t=new Uint8Array(n),L=new Uint8Array(n);vc=new Uint8Array(n);
 for(let y=0;y<H;y++)for(let x=0;x<W;x++){const p=y*W+x;if(D[p*4+3]<20)continue;const h=Hh[p],s=S[p],v=V[p];if(!((h>=55&&h<=145&&s>=(PH?.18:.08)&&v>=(PH?.14:.2))||(h>=40&&h<55&&s>=.5)))continue;const bt=bth[Math.min(bth.length-1,(y>>2)*w2+(x>>2))];if((s>=.2&&v<=.895&&Math.log(tx[p]+1e-3)>=thr-sh)||(!PH&&s<.3&&v<=.8&&bt>=dl))t[p]=1;else if(s>=.2)L[p]=1}
-closeM(t);openM(t);if(!PH)roundBlobs(t,L);for(let p=0;p<n;p++)vc[p]=t[p]?1:L[p]?2:0}
+closeM(t);openM(t);if(!PH)roundBlobs(t,L);
+/* helles, flaches, kräftiges Grün neben Kronen (Baumscheiben, Rasen) ist Rasen, nicht Krone */
+if(!PH){const lab=new Int32Array(n),st=new Int32Array(n),lu=p=>D[p*4]+D[p*4+1]+D[p*4+2];let nl=0;
+  for(let s0=0;s0<n;s0++){if(!t[s0]||lab[s0])continue;nl++;let sp=0,a=0,dk=0;const mem=[];st[sp++]=s0;lab[s0]=nl;
+    while(sp){const p=st[--sp],x=p%W;mem.push(p);a++;if(V[p]<.55)dk++;for(const q of [x>0?p-1:-1,x<W-1?p+1:-1,p>=W?p-W:-1,p+W<n?p+W:-1])if(q>=0&&t[q]&&!lab[q]){lab[q]=nl;st[sp++]=q}}
+    if(dk<.3*a)continue;
+    for(const p of mem){const h=Hh[p],x=p%W;if(!(h>=60&&h<=150&&S[p]>=.18&&S[p]<=.6&&V[p]>=.75))continue;const l=lu(p);let fl=true;
+      for(const q of [x>0?p-1:-1,x<W-1?p+1:-1,p>=W?p-W:-1,p+W<n?p+W:-1])if(q>=0&&V[q]>=.75&&Math.abs(lu(q)-l)>90){fl=false;break}
+      if(fl){t[p]=0;L[p]=1}}}}
+for(let p=0;p<n;p++)vc[p]=t[p]?1:L[p]?2:0}
 function roundBlobs(t,L){const n=W*H,mx=Math.max(W,H),lab=new Int32Array(n),st=[];for(let s=0;s<n;s++){if(!L[s]||t[s]||lab[s])continue;let a=0,x0=W,x1=0,y0=H,y1=0,ok=true;lab[s]=1;st.length=0;st.push(s);const mem=[];while(st.length){const p=st.pop();mem.push(p);a++;const x=p%W,y=(p-x)/W;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;if(a>.03*n){ok=false}for(const q of [x>0?p-1:-1,x<W-1?p+1:-1,y>0?p-W:-1,y<H-1?p+W:-1]){if(q>=0&&L[q]&&!t[q]&&!lab[q]){lab[q]=1;st.push(q)}}if(!ok&&st.length>5e4)break}if(!ok)continue;const bw=x1-x0+1,bh=y1-y0+1,asp=bw/bh,fill=a/(bw*bh),dm=Math.max(bw,bh);if(dm<.01*mx||dm>.12*mx||asp<.8||asp>1.25||fill<.66||fill>.88)continue;for(const p of mem)t[p]=1}}
 function topColors(n){const m=new Map();for(let i=0;i<D.length;i+=4){if(D[i+3]<20||vc[i>>2])continue;const k=(D[i]>>4)<<8|(D[i+1]>>4)<<4|(D[i+2]>>4);let o=m.get(k);if(!o){o=[0,0,0,0];m.set(k,o)}o[0]++;o[1]+=D[i];o[2]+=D[i+1];o[3]+=D[i+2]}return[...m.values()].sort((a,b)=>b[0]-a[0]).slice(0,n).map(o=>[Math.round(o[1]/o[0]),Math.round(o[2]/o[0]),Math.round(o[3]/o[0])])}
 function addColors(list){list.forEach(c=>{if(!pal.some(p=>dist(p.c,c)<14))pal.push({c,cat:guess(c)})})}
@@ -764,7 +773,7 @@ T.forEach(p=>{g.fillStyle="#2f8f4e";g.beginPath();g.arc(p[0],p[1],34,0,7);g.fill
 return c.toDataURL("image/png")}
 $("#ex").onclick=()=>{const i=new Image();i.onerror=()=>{$("#out").textContent="Beispielplan konnte nicht erzeugt werden."};i.onload=()=>{try{$("#fbn").textContent="Beispielplan";im.b=i;im.k=null;init();recompute();runDet();setTimeout(()=>{try{circ=EXT.map(p=>({x:p[0],y:p[1],r:34,man:true}));areas=[[[0,120],[W,120],[W,440],[0,440]]];sel=null;buildArea();summary();draw();drawOv()}catch(e){$("#out").textContent="Fehler: "+e.message}},1200)}catch(e){$("#out").textContent="Fehler: "+e.message}};i.src=exampleImage()};
 document.querySelectorAll("input.fi").forEach(e=>e.addEventListener("change",()=>{const n=$("#"+e.id+"n");if(n)n.textContent=e.files[0]?e.files[0].name:"Keine Datei gewählt"}));
-const VER="2.05";
+const VER="2.06";
 function repImg(){const sv={view,stTab,TXM,sel};view=null;stTab=true;TXM=null;sel=null;let u="";try{draw();const c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");x.drawImage($("#cv"),0,0);x.drawImage($("#ov"),0,0);u=c.toDataURL("image/jpeg",.88)}finally{view=sv.view;stTab=sv.stTab;TXM=sv.TXM;sel=sv.sel;draw()}return u}
 const citySym=k=>k[0]==="w"?'<svg class="csy" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#fff" stroke="#c9d1cc"/><path d="M1 20a19 19 0 0 1 38 0z" fill="#d52b1e"/></svg>':'<svg class="csy" viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="zc3"><circle cx="20" cy="20" r="19"/></clipPath></defs><circle cx="20" cy="20" r="19" fill="#fff" stroke="#c9d1cc"/><path d="M0 40L40 0V40z" fill="#0f5fb8" clip-path="url(#zc3)"/></svg>';
 function fillReport(){const R=$("#rep"),m=metrics();if(!m){R.innerHTML='<div class="rp"><p>Kein Plan ausgewertet.</p></div>';return}
@@ -875,7 +884,14 @@ let bL=null,b0=null;if(pal.some(q=>q.tr&&q.cat==="b")){b0=new Uint8Array(n);for(
 stE.forEach(e=>{if(e.w){const mm=wand(e.w[0],e.w[1],e.w[2],bL?null:r=>catOf(idx[r])==="b");if(bL){const bd=bL.bd,lab=new Set();for(let p=0;p<n;p++)if(mm[p]&&bd[p]){const y=(p/W)|0,x=p%W;for(let dy=-3;dy<=3;dy++)for(let dx=-3;dx<=3;dx++){const X=x+dx,Y=y+dy;if(X>=0&&X<W&&Y>=0&&Y<H&&bL[Y*W+X])lab.add(bL[Y*W+X])}}if(lab.size)for(let p=0;p<n;p++)if(b0[p]&&lab.has(bL[p])){const y=(p/W)|0,x=p%W;for(let dy=-3;dy<=3;dy++)for(let dx=-3;dx<=3;dx++){const X=x+dx,Y=y+dy;if(X>=0&&X<W&&Y>=0&&Y<H){const i=(Y*W+X)*4;if(D[i+3]>=20&&(D[i+1]>D[i]+4&&D[i+1]>D[i+2]||D[i]+D[i+1]+D[i+2]<330))mm[Y*W+X]=1}}}}for(let p=0;p<n;p++)if(mm[p])m[p]=e.a?1:0}else if(e.f){const x0=Math.round(e.f[0]),y0=Math.round(e.f[1]);if(x0<0||y0<0||x0>=W||y0>=H)return;const s0=y0*W+x0,tree=catOf(idx[s0])==="b",tmp=new Uint8Array(n);
 tmp[s0]=1;bfs(tmp,[s0],r=>lumA(r)>=LUMB||catOf(idx[r])==="b"&&(tree||true),Math.round(.14*mx));for(let p=0;p<n;p++)if(tmp[p])m[p]=e.a?1:0}
 else e.b.forEach(q=>{for(let y=Math.max(0,Math.floor(q[1]-br));y<=Math.min(H-1,Math.ceil(q[1]+br));y++)for(let x=Math.max(0,Math.floor(q[0]-br));x<=Math.min(W-1,Math.ceil(q[0]+br));x++)if((x-q[0])**2+(y-q[1])**2<=br*br)m[y*W+x]=e.a?1:0})});return m}
-function stGet(){const sig=pal.map(c=>c.cat+(c.user?1:0)).join("")+"|"+stV+"|"+W+"x"+H+"|"+cntB;if(!stC||stC.sig!==sig){let t0=performance.now();stC={sig,m:stApply(stBase())}}return stC.m}
+function fillIsl(m){/* Grüninseln in der Strasse (Baumscheiben, Rasen, Beete) gehören zum Strassenraum */
+  const n=W*H,lim=Math.round(.015*n),vg=p=>{const c=catOf(idx[p]);return c==="r"||c==="s"||c==="u"||c==="b"},lab=new Uint8Array(n),st=new Int32Array(n);
+  for(let s0=0;s0<n;s0++){if(m[s0]||lab[s0]||!vg(s0))continue;let sp=0,a=0,ed=0,es=0,big=false;const mem=[];st[sp++]=s0;lab[s0]=1;
+    while(sp){const p=st[--sp],x=p%W;mem.push(p);a++;if(a>lim)big=true;
+      for(const q of [x>0?p-1:-1,x<W-1?p+1:-1,p>=W?p-W:-1,p+W<n?p+W:-1]){if(q<0){ed++;continue}if(m[q]){ed++;es++;continue}if(!lab[q]&&vg(q)){lab[q]=1;st[sp++]=q}else if(!vg(q))ed++}}
+    if(!big&&es>=.5*ed)for(const p of mem)m[p]=1}
+  return m}
+function stGet(){const sig=pal.map(c=>c.cat+(c.user?1:0)).join("")+"|"+stV+"|"+W+"x"+H+"|"+cntB;if(!stC||stC.sig!==sig){let t0=performance.now();stC={sig,m:fillIsl(stApply(stBase()))}}return stC.m}
 function exc(c,rect){if(!D)return;if(!bx)bx=new Uint8Array(W*H);if(rect){for(let y=Math.max(0,Math.floor(rect[2]));y<=Math.min(H-1,Math.ceil(rect[3]));y++)for(let x=Math.max(0,Math.floor(rect[0]));x<=Math.min(W-1,Math.ceil(rect[1]));x++)bx[y*W+x]=1;return}const r=c.r*1.1+1;for(let y=Math.max(0,Math.floor(c.y-r));y<=Math.min(H-1,Math.ceil(c.y+r));y++)for(let x=Math.max(0,Math.floor(c.x-r));x<=Math.min(W-1,Math.ceil(c.x+r));x++)if((x-c.x)**2+(y-c.y)**2<=r*r)bx[y*W+x]=1}
 /* Flaechenverteilung als 3D-Torte in der Draufsicht (Versuch ab Version 1.41) */
 const PIEC={k:["Baumkrone","#1f7a4a"],s:["Büsche und Beete","#6f9a3c"],r:["Rasen und Wiese","#a9d46a"],u:["Boden und Sonstiges","#cdb48a"],v:["Versiegelt, sichtbar","#5b6168"]};
@@ -1071,7 +1087,7 @@ return{kurz,an}}
 let ok="na",t="Kein Zielwert gewählt";if(z){const r=m.ue*100/z[1];ok=r>=1?"ok":r>=.75?"md":"bd";const ad=z[0].startsWith("Wien")?"Wiener":"Zürcher";t=r>=1?ad+" Ziel erreicht":r>=.75?"Fast am "+ad+" Ziel":"Unter dem "+ad+" Ziel"}
 const CSY=k=>!z?"":(k[0]==="w"?'<svg class="csy" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#fff" stroke="#c9d1cc"/><path d="M1 20a19 19 0 0 1 38 0z" fill="#d52b1e"/></svg>':'<svg class="csy" viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="zc2"><circle cx="20" cy="20" r="19"/></clipPath></defs><circle cx="20" cy="20" r="19" fill="#fff" stroke="#c9d1cc"/><path d="M0 40L40 0V40z" fill="#0f5fb8" clip-path="url(#zc2)"/></svg>');
 {const T=z?z[1]:null,mx=Math.max(40,T?Math.ceil(T/10)*10:0);sv2("k1",bullet("k1",{min:0,max:mx,val:m.ue*100,base:B?B.ue*100:null,tgt:T,tgtT:z?"Zielwert "+z[0]+": "+T+" %":"",bands:T?[0,.75*T,T,mx]:[0,mx],ticks:[0,10,20,30,40,50,60].filter(x=>x<=mx),tfmt:v=>v+" %",aria:"Kronendeckung "+pp(m.ue)+(T?", Zielwert "+T+" %":"")}),z?`<span class="k1l">${CSY($("#tz").value)}<span><b>${pp(m.ue)}</b> von <b>${T} %</b> Ziel${B?` <small>(Variante A ${pp(B.ue)})</small>`:""}</span></span>`:`<b>${pp(m.ue)}</b> Kronendeckung${B?` <small>(Variante A ${pp(B.ue)})</small>`:""}`,ok,t)}
-const FZ=fehlt(m,z);if(FZ)$("#k1").insertAdjacentHTML("beforeend",`<p class="fehlt" title="${FZ.an}">${FZ.kurz.charAt(0).toUpperCase()+FZ.kurz.slice(1)}</p>`);
+const FZ=null;
 let h=`<div class="tiles">${tile(pp(m.ue),"Überschirmungsgrad",z?`Ziel ${z[1]} % <small>${z[0]}</small>`:"")}${tile(pp(m.beg),"Begrünungsgrad",z&&z[2]!=null?`Ziel ${z[2]} % <small>${z[0]}</small>`:"")}</div>`;
 if(B)h+=`<p class="mu" style="margin-top:6px">Variante A: Überschirmung ${pp(B.ue)} · Begrünung ${pp(B.beg)}</p>`;
 if(z&&z[2]==null)h+=`<p class="mu" style="margin-top:6px">Für Zürich liegt nur ein Zielwert für die Kronenfläche vor.</p>`;
@@ -1651,14 +1667,17 @@ const _crop=cropTo;cropTo=function(){init.crop=true;const r=_crop.apply(this,arg
 /* 4  Kennzahlen: Zahl der Bäume, fehlende Bäume mit Kronengrösse */
 {const _e=evalDims;evalDims=function(){const r=_e.apply(this,arguments);try{
   const ks=$q("#out .ks");if(ks&&circ&&circ.length&&!ks.querySelector(".tcnt")){const m=mppC();let t=`<span class="tcnt">${circ.length} ${circ.length===1?"Baum":"Bäume"} erkannt`;
-    if(m){const d=2*Math.sqrt(circ.reduce((a,c)=>a+c.r*c.r,0)/circ.length)*m;t+=`, Kronen im Mittel Ø ${fmtD(d,d<10?1:0)} m`}ks.insertAdjacentHTML("afterbegin",t+"</span><br>")}
+    if(m){const d=2*Math.sqrt(circ.reduce((a,c)=>a+c.r*c.r,0)/circ.length)*m;t+=`, Kronen im Mittel Ø ${fmtD(d,d<10?1:0)} m`}ks.insertAdjacentHTML("afterbegin",t+`</span> <button type="button" class="lk tadj noprint">anpassen</button><br>`);const ta=ks.querySelector(".tadj");if(ta)ta.onclick=()=>{$q("#work").scrollIntoView({behavior:"smooth",block:"start"});const b=$q('#ptb .tb[data-p="p1"]');if(b&&!b.classList.contains("on"))b.click();const w=$q("#bWand");if(w)w.click();const s=$q("#stat");if(s)s.textContent="Krone anklicken und mit Entf löschen, auf eine freie Stelle klicken setzt einen Baum."}}
   const k1=$q("#k1");const el=k1?[...k1.querySelectorAll("*")].reverse().find(e=>/grob <b>\d+<\/b> Bäume/.test(e.innerHTML)):null;
   if(el&&!/Ø|Kronengrösse/.test(el.innerHTML)&&circ.length){const m=mppC();const d=m?2*Math.sqrt(circ.reduce((a,c)=>a+c.r*c.r,0)/circ.length)*m:null;
     el.innerHTML=el.innerHTML.replace(/grob <b>(\d+)<\/b> Bäume/,d?`grob <b>$1</b> Bäume mit Ø ${fmtD(d,d<10?1:0)} m`:"grob <b>$1</b> Bäume in der Kronengrösse des Plans")}
   /* Wien: zweites Ziel Begrünung direkt in der Karte */
   const z=ZW[$q("#tz").value],m=metrics();
-  if(k1&&z&&z[2]!=null&&m&&!k1.querySelector(".begz")){const b=m.beg*100,f=z[2]-b;
-    k1.insertAdjacentHTML("beforeend",`<p class="fehlt begz">Begrünung <b>${fmtD(b,1)} %</b> von <b>${z[2]} %</b> Ziel${f>0?`, es fehlen <b>${fmtD(f,1)} Prozentpunkte</b>`:", erreicht"}</p>`)}
+  if(k1&&m&&!k1.querySelector("#k1b")){const b=m.beg*100,T=z&&z[2]!=null?z[2]:null,mx=Math.max(40,T?Math.ceil(T/10)*10:0),B0=BASE&&BASE.m;
+    k1.insertAdjacentHTML("afterbegin",`<div class="k1h">Kronendeckung</div>`);
+    const g=bullet("k1b",{min:0,max:mx,val:b,base:B0?B0.beg*100:null,tgt:T,tgtT:T!=null?"Zielwert "+z[0]+": "+T+" %":"",bands:T?[0,.75*T,T,mx]:[0,mx],ticks:[0,10,20,30,40,50,60].filter(x=>x<=mx),tfmt:v=>v+" %",aria:"Begrünung "+fmtD(b,1)+" %"+(T!=null?", Zielwert "+T+" %":"")});
+    const bl=k1.querySelector(".bgl");const html=`<div id="k1b" class="k1b"><div class="k1h">Begrünung</div>${g.h}<div class="bgl"><span><b>${fmtD(b,1)} %</b>${T!=null?` von <b>${T} %</b> Ziel`:""}${B0?` <small>(Variante A ${fmtD(B0.beg*100,1)} %)</small>`:""}</span></div></div>`;
+    if(bl)bl.insertAdjacentHTML("afterend",html);else k1.insertAdjacentHTML("beforeend",html);g.fin()}
   }catch(err){}return r}}
 
 /* 5  Pläne: jeder geladene Plan ist eine Variante, der Vergleich läuft von selbst.

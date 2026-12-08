@@ -171,9 +171,9 @@ def run(p, vp, scheme, mobile):
     check(pg.evaluate("document.querySelector('#k3').closest('.card').classList.contains('slim')"), f"[{tag}] Lärmkarte ohne Aussage schlank")
     pg.evaluate("document.querySelectorAll('#ev details').forEach(d=>d.open=false)"); pg.wait_for_timeout(200)
     check(pg.evaluate("document.querySelector('#k3').closest('.card').getBoundingClientRect().height")<(150 if mobile else 110), f"[{tag}] Lärmkarte niedrig")
-    check("bis zum ziel fehlen" in pg.evaluate("document.querySelector('#k1').innerText").lower(), f"[{tag}] Was fehlt bis zum Ziel sichtbar")
+    check(pg.evaluate("!!document.querySelector('#k1b .bg')") and "bis zum ziel fehlen" not in pg.evaluate("document.querySelector('#k1').innerText").lower(), f"[{tag}] Mikroklima: zweiter Balken Begrünung, kein Fehlt-Satz")
     # Ergebniskarten, Spalte, Flächentyp-Name
-    check(pg.evaluate("document.querySelectorAll('#ev .bg').length")==3, f"[{tag}] Bullet Graphs für Kühlung, Regen, Natur (Lärm ohne Aussage ausgeblendet)")
+    check(pg.evaluate("document.querySelectorAll('#ev .bg').length")==4, f"[{tag}] Bullet Graphs für Kronendeckung, Begrünung, Regen, Natur (Lärm ohne Aussage ausgeblendet)")
     check(pg.evaluate("!document.getElementById('bhint')"), f"[{tag}] kein doppelter Vergleichshinweis über den Karten")
     check("Versiegelungsgrad" not in pg.evaluate("document.querySelector('#ev').innerText"), f"[{tag}] nur eine Versiegelungszahl")
     pg.evaluate("document.querySelector('#ev .resgrid').scrollIntoView()")
